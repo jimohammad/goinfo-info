@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/site.css?v=20261215live">
 <link rel="stylesheet" href="/assets/css/inner.css?v=20261215live">
-<link rel="stylesheet" href="/assets/css/china.css?v=20261215full">
+<link rel="stylesheet" href="/assets/css/china.css?v=20261215stars">
 </head>
 <body class="gn-inner gn-replace cn-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
       <div>
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Study &amp; Careers · China</span>
         <h1 id="cn-title"><span class="cn-hero-icon" aria-hidden="true">🎓</span><span>China University <span class="grad">Directory</span></span></h1>
-        <p class="lede">Cross-referenced with <strong>Kuwait Etimaad (NBAQ) recognition status</strong>, Project 985, Project 211, and Double First-Class classifications.</p>
+        <p class="lede">Cross-referenced with <strong>Kuwait Etimaad (NBAQ) recognition status</strong>, Project 985, Project 211, and Double First-Class classifications. Now with <a href="#cn-ratings-help">student comfort star ratings</a> for students from Pakistan, India, Sri Lanka, Bangladesh and the GCC.</p>
         <div class="cn-hero-actions">
           <a class="btn btn-primary" href="#cn-results">Browse the directory</a>
           <a class="btn btn-ghost" href="#cn-filters">Filter universities</a>
@@ -95,8 +95,29 @@
               <option value="name-asc" selected>Name (A–Z)</option>
               <option value="kw-first">Kuwait Recognized First</option>
               <option value="rank-asc">National Rank (Highest First)</option>
+              <option value="comfort-desc">Student Comfort (Highest First)</option>
             </select>
           </div>
+        </div>
+        <div class="cn-fields cn-rating-fields">
+          <div>
+            <label for="minStars" class="cn-label">Minimum stars (student comfort)</label>
+            <select id="minStars" class="cn-select">
+              <option value="ALL">Any rating</option>
+              <option value="3">3.0 stars and up</option>
+              <option value="3.5">3.5 stars and up</option>
+              <option value="4">4.0 stars and up</option>
+              <option value="4.5">4.5 stars and up</option>
+            </select>
+          </div>
+          <div>
+            <label for="halalFilter" class="cn-label">Halal food</label>
+            <select id="halalFilter" class="cn-select">
+              <option value="ALL">All universities</option>
+              <option value="yes">Halal food available (rated)</option>
+            </select>
+          </div>
+          <p class="cn-halal-note"><strong>Halal note:</strong> Some Beijing universities changed halal canteen signage in 2025, so confirm with the university.</p>
         </div>
       </div>
     </div>
@@ -127,6 +148,7 @@
                   <th scope="col">City</th>
                   <th scope="col">Kuwait (NBAQ) Status</th>
                   <th scope="col">China Tiers</th>
+                  <th scope="col">Student Comfort ★</th>
                   <th scope="col" class="r">English Website</th>
                 </tr>
               </thead>
@@ -148,6 +170,21 @@
         <div class="item"><span class="cn-badge kw-removed"><span class="dot" aria-hidden="true"></span>Removed (X)</span><p>Removed / Marked X (30). “No longer listed”.</p></div>
         <div class="item"><span class="cn-badge kw-none">Not Listed</span><p>Not Listed by Kuwait. “Not on Kuwait list”.</p></div>
       </div>
+
+      <section class="cn-ratings-help cn-panel" id="cn-ratings-help" aria-labelledby="cn-ratings-help-title">
+        <h2 id="cn-ratings-help-title">How ratings work</h2>
+        <p>The <strong>student comfort</strong> stars are a quick guide for students from Pakistan, India, Sri Lanka, Bangladesh and the GCC countries. They are not official rankings. Each university gets up to four ratings, from 1 to 5 stars:</p>
+        <ul>
+          <li><strong>Climate:</strong> based on the city’s January average temperature, with a small penalty for long winters or very hot summers. The January mean is shown next to the stars.</li>
+          <li><strong>Halal food:</strong> 5 stars when the university, news or government sources confirm a halal canteen on campus; 3 stars when only third-party listings report one or official pages mention limited halal options. One extra star (max 5) where the city has a large Muslim community with well-known halal food.</li>
+          <li><strong>Accommodation:</strong> 3 stars when an international student dormitory is confirmed, plus 1 star each if room types, or a private bathroom or air-conditioning, are stated.</li>
+          <li><strong>Facilities:</strong> 1 star for each documented item: international student office, English-taught programmes, campus clinic or hospital, sports facilities, and an international airport within about 100 km.</li>
+        </ul>
+        <p>The <strong>Overall</strong> rating is the average of the criteria that have a rating, shown with “based on N of 4”. If fewer than 2 criteria are rated, there is no overall rating. “Not rated” (grey) means we found no reliable public evidence — not that the university lacks it. A small <span class="cn-3p">3rd-party</span> tag marks ratings that rely on third-party sources. Open “Evidence &amp; sources” under any university to see the notes and links.</p>
+        <p class="cn-halal-note"><strong>Halal note:</strong> Some Beijing universities changed halal canteen signage in 2025, so confirm with the university.</p>
+        <p class="cn-mil-note">Military universities (National University of Defense Technology, Naval Medical University, Air Force Medical University): May not admit regular international students — check first.</p>
+        <p class="cn-disclaimer"><strong>Guide ratings based on public information as of Dec 2026; verify with the university before applying.</strong></p>
+      </section>
     </div>
   </section>
 </main>
@@ -168,7 +205,8 @@
     <p>GoInfo — An initiative and project of Iqbal Sons. <span class="gn-counter" data-gn-counter hidden></span></p>
   </div>
 </footer>
-<script src="/assets/js/china.js?v=20261215full" defer></script>
+<script src="/assets/js/china-ratings.js?v=20261215stars" defer></script>
+<script src="/assets/js/china.js?v=20261215stars" defer></script>
 <script src="/assets/js/site.js?v=20261215live" defer></script>
 </body>
 </html>

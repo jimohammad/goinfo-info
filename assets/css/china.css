@@ -144,3 +144,49 @@
 
 /* entries without a rank (added with the full-list expansion, 15 Dec 2026) */
 .cn-rank.cn-rank-none{background:var(--cn-grey-bg);color:var(--cn-grey);font-weight:700}
+
+/* ---------- student comfort ratings (added 15 Dec 2026) ---------- */
+.cn-rating-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);align-items:end;margin-top:14px;padding-top:14px}
+.cn-halal-note{margin:0;align-self:center;font-size:.86rem;line-height:1.45;color:#6b4a00;background:var(--cn-amber-bg);border:1px solid var(--cn-amber-line);border-radius:12px;padding:10px 12px}
+@media (max-width:900px){.cn-rating-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.cn-rating-fields .cn-halal-note{grid-column:1/-1}}
+@media (max-width:520px){.cn-rating-fields{grid-template-columns:1fr}}
+
+.cn-rating{min-width:230px;font-size:.84rem;color:#2a3654}
+.cn-rating.in-card{min-width:0;border-top:1px dashed var(--line);padding-top:10px}
+.cn-rating-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:6px}
+.cn-rating-label{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.cn-ov{display:inline-flex;align-items:center;gap:5px}
+.cn-based{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.cn-stars{--p:0%;position:relative;display:inline-block;font-size:1.05rem;line-height:1;letter-spacing:1px;color:#d3d8e4;white-space:nowrap;font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+.cn-stars::before{content:"★★★★★"}
+.cn-stars .cn-stars-fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#f0a500}
+.cn-stars .cn-stars-fill::before{content:"★★★★★"}
+.cn-stars.sm{font-size:.86rem}
+.cn-stars-num{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:2px}
+.cn-nr{display:inline-block;font-size:.76rem;font-weight:700;color:var(--cn-grey);background:var(--cn-grey-bg);border:1px solid var(--cn-grey-line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.cn-crits{display:grid;gap:3px}
+.cn-crit{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cn-crit-k{color:var(--muted);font-weight:600;white-space:nowrap}
+.cn-crit-x{color:var(--faint);font-weight:600;font-size:.78rem}
+.cn-crit-v{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cn-crit-v .cn-stars-num{font-weight:700;font-size:.8rem;color:#3a4666}
+.cn-3p{font-size:.64rem;font-weight:700;letter-spacing:.02em;color:var(--cn-grey);border:1px solid var(--cn-grey-line);border-radius:6px;padding:0 4px;background:#fff;white-space:nowrap}
+.cn-mil-note{margin:6px 0 0;font-size:.78rem;line-height:1.4;color:var(--cn-red);background:var(--cn-red-bg);border:1px solid var(--cn-red-line);border-radius:8px;padding:5px 8px}
+.cn-ev-details{margin-top:6px}
+.cn-ev-details summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--brand-ink);width:max-content;max-width:100%;padding:2px 0}
+.cn-ev-details summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.cn-evidence{margin-top:6px;padding:8px 10px;background:#f7f9fd;border:1px solid var(--line);border-radius:10px;font-size:.78rem;line-height:1.45;color:#2a3654;max-width:420px}
+.cn-ev{margin:0 0 6px}
+.cn-ev strong{color:var(--ink)}
+.cn-ev-src a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:2px;margin-left:4px;word-break:break-all}
+.cn-ev-disc{margin:4px 0 0;color:var(--muted);font-style:italic}
+.cn-table td.cn-rating-cell{vertical-align:top;min-width:260px}
+
+.cn-ratings-help{margin-top:26px;padding:clamp(18px,3vw,26px)}
+.cn-ratings-help h2{margin:0 0 10px;font-size:1.25rem}
+.cn-ratings-help p{margin:0 0 10px;color:#2a3654;line-height:1.55}
+.cn-ratings-help ul{margin:0 0 12px;padding-left:20px;color:#2a3654;line-height:1.55}
+.cn-ratings-help li{margin:4px 0}
+.cn-ratings-help .cn-halal-note,.cn-ratings-help .cn-mil-note{font-size:.88rem;margin:0 0 10px}
+.cn-ratings-help .cn-disclaimer{margin:0;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.cn-hero .lede a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}

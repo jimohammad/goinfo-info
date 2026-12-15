@@ -207,11 +207,107 @@ const universities = [
             return typeof u.rank === 'number' ? `#${u.rank}` : '—';
         }
 
+
+        // ---- Student comfort guide ratings (added 15 Dec 2026) ----
+        // Data comes from /assets/js/china-ratings.js (window.CHINA_RATINGS).
+        const RATINGS = (window.CHINA_RATINGS && window.CHINA_RATINGS.universities) || {};
+        const MILITARY = new Set(['National University of Defense Technology', 'Naval Medical University', 'Air Force Medical University']);
+        const MILITARY_NOTE = 'May not admit regular international students — check first.';
+        const expandedRatings = new Set();
+
+        function ratingOf(u) { return RATINGS[u.name] || null; }
+
+        function fmtStars(v) {
+            return (Math.round(v * 10) / 10).toFixed(1);
+        }
+
+        // Visual stars (nearest half star) plus the exact value; text equivalent for screen readers.
+        function starsHtml(v, small) {
+            if (typeof v !== 'number') return `<span class="cn-nr">Not rated</span>`;
+            const pct = Math.max(0, Math.min(100, Math.round(v * 2) / 2 / 5 * 100));
+            const label = `${fmtStars(v)} out of 5 stars`;
+            return `<span class="cn-stars${small ? ' sm' : ''}" role="img" aria-label="${fmtStars(v)} out of 5 stars"><span class="cn-stars-fill" style="width:${pct}%" aria-hidden="true"></span></span><span class="cn-stars-num" aria-hidden="true">${fmtStars(v)}</span>`;
+        }
+
+        function tpTag(on) {
+            return on ? `<span class="cn-3p" title="Based on a third-party source">3rd-party</span>` : '';
+        }
+
+        function hostOf(url) {
+            try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; }
+        }
+
+        function sourceLinks(list) {
+            const arr = (list || []).filter(Boolean);
+            if (!arr.length) return '';
+            return `<span class="cn-ev-src">${arr.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(u))}${arr.length > 1 ? ` (${i + 1})` : ''}<span class="sr-only"> (opens in a new tab)</span></a>`).join(' ')}</span>`;
+        }
+
+        function deg(t) {
+            return typeof t === 'number' ? `${t < 0 ? '−' : ''}${Math.abs(t)} °C` : '';
+        }
+
+        function tempText(c) {
+            if (!c || typeof c.janMeanC !== 'number') return '';
+            return deg(c.janMeanC);
+        }
+
+        function criterionRow(label, stars, extra, third, note, sources, more) {
+            return `<div class="cn-crit"><span class="cn-crit-k">${label}${extra ? ` <span class="cn-crit-x">${extra}</span>` : ''}</span><span class="cn-crit-v">${starsHtml(stars, true)}${tpTag(third)}</span></div>`;
+        }
+
+        function evidenceBlock(r) {
+            const c = r.climate, h = r.halal, a = r.accommodation, f = r.facilities;
+            const item = (title, body, src) => `<div class="cn-ev"><strong>${title}</strong> ${body}${src}</div>`;
+            let clim = '';
+            if (c) {
+                const bits = [];
+                if (typeof c.janMeanC === 'number') bits.push(`January mean ${tempText(c)}`);
+                if (typeof c.janLowC === 'number' && typeof c.janHighC === 'number') bits.push(`January low/high ${deg(c.janLowC)} / ${deg(c.janHighC)}`);
+                if (typeof c.julHighC === 'number') bits.push(`July average high ${c.julHighC} °C`);
+                if (typeof c.monthsBelow0C === 'number') bits.push(`${c.monthsBelow0C} month${c.monthsBelow0C === 1 ? '' : 's'} with mean below 0 °C`);
+                clim = item('Climate:', esc(bits.join('; ')) + '.', sourceLinks([c.source]));
+            }
+            const halal = item('Halal food:', esc(h.note || '') + (h.cityBonus && h.cityNote ? ` ${esc(h.cityNote)} (+1 city bonus, max 5).` : ''), sourceLinks(h.sources));
+            const acc = item('Accommodation:', esc(a.note || ''), sourceLinks(a.sources));
+            const fac = item('Facilities:', esc(f.note || '') + '. A missing item means “not found in public sources”, not “not available”.', sourceLinks(f.sources));
+            return `<div class="cn-evidence">${clim}${halal}${acc}${fac}<p class="cn-ev-disc">Guide ratings based on public information as of Dec 2026; verify with the university before applying.</p></div>`;
+        }
+
+        function ratingBlock(u, where) {
+            const r = ratingOf(u);
+            if (!r) return '';
+            const open = expandedRatings.has(u.name);
+            const id = `cn-ev-${where}-${esc(u.name).replace(/[^A-Za-z0-9]+/g, '-')}`;
+            const overall = typeof r.overall === 'number'
+                ? `<span class="cn-ov">${starsHtml(r.overall, false)}</span><span class="cn-based">based on ${r.basedOn} of 4</span>`
+                : `<span class="cn-nr">Not rated</span><span class="cn-based">based on ${r.basedOn} of 4</span>`;
+            const c = r.climate;
+            return `<div class="cn-rating${where === 'card' ? ' in-card' : ''}">
+                <div class="cn-rating-head"><span class="cn-rating-label">Student comfort</span>${overall}</div>
+                <div class="cn-crits">
+                    ${criterionRow('Climate', c.stars, tempText(c) ? `Jan ${tempText(c)}` : '')}
+                    ${criterionRow('Halal food', r.halal.stars, '', r.halal.thirdParty)}
+                    ${criterionRow('Accommodation', r.accommodation.stars, '', r.accommodation.thirdParty)}
+                    ${criterionRow('Facilities', r.facilities.stars)}
+                </div>
+                ${MILITARY.has(u.name) ? `<p class="cn-mil-note">${MILITARY_NOTE}</p>` : ''}
+                <details class="cn-ev-details" data-uni="${esc(u.name)}"${open ? ' open' : ''}>
+                    <summary aria-controls="${id}">Evidence &amp; sources</summary>
+                    <div id="${id}">${evidenceBlock(r)}</div>
+                </details>
+            </div>`;
+        }
+
         function getFiltered() {
             const searchQuery = document.getElementById('search').value.toLowerCase();
             const selectedCity = document.getElementById('cityFilter').value;
             const selectedKw = document.getElementById('kwFilter').value;
             const sortBy = document.getElementById('sortBy').value;
+            const minStarsEl = document.getElementById('minStars');
+            const halalEl = document.getElementById('halalFilter');
+            const minStars = minStarsEl ? parseFloat(minStarsEl.value) : NaN;
+            const halalOnly = halalEl ? halalEl.value === 'yes' : false;
 
             let filtered = universities.filter(u => {
                 const matchesSearch = u.name.toLowerCase().includes(searchQuery);
@@ -223,7 +319,11 @@ const universities = [
                     if (!u[tierKey]) matchesTiers = false;
                 });
 
-                return matchesSearch && matchesCity && matchesKw && matchesTiers;
+                const r = ratingOf(u);
+                const matchesMin = isNaN(minStars) || (r && typeof r.overall === 'number' && r.overall >= minStars);
+                const matchesHalal = !halalOnly || (r && typeof r.halal.stars === 'number');
+
+                return matchesSearch && matchesCity && matchesKw && matchesTiers && matchesMin && matchesHalal;
             });
 
             filtered.sort((a, b) => {
@@ -232,6 +332,14 @@ const universities = [
                     return order[a.kwStatus] - order[b.kwStatus] || byRank(a, b);
                 }
                 if (sortBy === 'rank-asc') return byRank(a, b) || a.name.localeCompare(b.name);
+                if (sortBy === 'comfort-desc') {
+                    const ra = ratingOf(a), rb = ratingOf(b);
+                    const ao = ra && typeof ra.overall === 'number', bo = rb && typeof rb.overall === 'number';
+                    if (ao && bo) return (rb.overall - ra.overall) || ((rb.basedOn || 0) - (ra.basedOn || 0)) || a.name.localeCompare(b.name);
+                    if (ao) return -1;
+                    if (bo) return 1;
+                    return a.name.localeCompare(b.name);
+                }
                 if (sortBy === 'name-asc') return a.name.localeCompare(b.name);
             });
             return filtered;
@@ -266,6 +374,7 @@ const universities = [
                     <td><span class="city">${PIN}${esc(u.location)}</span></td>
                     <td>${kwBadge(u)}</td>
                     <td>${tierBadges(u)}</td>
+                    <td class="cn-rating-cell">${ratingBlock(u, 'row')}</td>
                     <td class="r">${visitLink(u)}</td>
                 `;
                 tbody.appendChild(row);
@@ -282,6 +391,7 @@ const universities = [
                     </div>
                     <div>${kwBadge(u)}</div>
                     <div>${tierBadges(u)}</div>
+                    ${ratingBlock(u, 'card')}
                     <div class="cn-card-foot">${visitLink(u)}</div>
                 `;
                 cards.appendChild(card);
@@ -326,6 +436,8 @@ const universities = [
             document.getElementById('cityFilter').value = 'ALL';
             document.getElementById('kwFilter').value = 'ALL';
             document.getElementById('sortBy').value = 'name-asc';
+            if (document.getElementById('minStars')) document.getElementById('minStars').value = 'ALL';
+            if (document.getElementById('halalFilter')) document.getElementById('halalFilter').value = 'ALL';
             renderTable();
         });
 
@@ -355,6 +467,16 @@ const universities = [
         document.getElementById('cityFilter').addEventListener('change', renderTable);
         document.getElementById('kwFilter').addEventListener('change', renderTable);
         document.getElementById('sortBy').addEventListener('change', renderTable);
+        if (document.getElementById('minStars')) document.getElementById('minStars').addEventListener('change', renderTable);
+        if (document.getElementById('halalFilter')) document.getElementById('halalFilter').addEventListener('change', renderTable);
+
+        // Remember which "Evidence & sources" panels are open across re-renders.
+        document.getElementById('cnResults').addEventListener('toggle', e => {
+            const d = e.target;
+            if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('cn-ev-details')) return;
+            const name = d.getAttribute('data-uni');
+            if (d.open) expandedRatings.add(name); else expandedRatings.delete(name);
+        }, true);
 
         // Init
         initCityFilter();

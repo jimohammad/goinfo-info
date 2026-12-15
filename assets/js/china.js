@@ -200,6 +200,19 @@ const universities = [
             return `<span class="cn-tiers-list">${b}</span>`;
         }
 
+        // Yearly intake months for international degree students (15 Dec 2026).
+        // Data: window.CHINA_INTAKES in china-ratings.js (intake text + source URL per university).
+        const INTAKES = (window.CHINA_INTAKES && window.CHINA_INTAKES.universities) || {};
+        const CAL = '<span class="cn-intake-ico" aria-hidden="true">🗓</span>';
+        function intakeLine(u) {
+            const it = INTAKES[u.name];
+            if (it && it.verified && it.intakes) {
+                const src = it.source ? ` <a class="cn-intake-src" href="${esc(it.source)}" target="_blank" rel="noopener noreferrer" aria-label="Intake source for ${esc(u.name)} (opens in a new tab)">source</a>` : '';
+                return `<span class="cn-intake">${CAL}<span><span class="cn-city-label">Intakes:</span> ${esc(it.intakes)}${src}</span></span>`;
+            }
+            return `<span class="cn-intake cn-intake-unknown">${CAL}<span><span class="cn-city-label">Intakes:</span> Check with university</span></span>`;
+        }
+
         function visitLink(u) {
             return `<a class="cn-visit" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit website of ${esc(u.name)} (opens in a new tab)">Visit Website ${EXT}</a>`;
         }
@@ -224,6 +237,9 @@ const universities = [
         const MILITARY = new Set(['National University of Defense Technology', 'Naval Medical University', 'Air Force Medical University']);
         const MILITARY_NOTE = 'May not admit regular international students — check first.';
         const expandedRatings = new Set();
+        const expandedDetails = new Set();
+        const phoneMQ = window.matchMedia('(max-width: 760px)');
+        function updateFilterCount() { if (typeof window.cnUpdateFilterCount === 'function') window.cnUpdateFilterCount(); }
 
         function ratingOf(u) { return RATINGS[u.name] || null; }
 
@@ -293,8 +309,12 @@ const universities = [
                 ? `<span class="cn-ov">${starsHtml(r.overall, false)}</span><span class="cn-based">based on ${r.basedOn} of 4</span>`
                 : `<span class="cn-nr">Not rated</span><span class="cn-based">based on ${r.basedOn} of 4</span>`;
             const c = r.climate;
+            const rdOpen = expandedDetails.has(u.name);
             return `<div class="cn-rating${where === 'card' ? ' in-card' : ''}">
                 <div class="cn-rating-head"><span class="cn-rating-label">Student comfort</span>${overall}</div>
+                <details class="cn-rating-more" data-uni="${esc(u.name)}"${rdOpen || !phoneMQ.matches ? ' open' : ''}>
+                <summary class="cn-rd-summary">Rating details &amp; evidence</summary>
+                <div class="cn-rd-body">
                 <div class="cn-crits">
                     ${criterionRow('Climate', c.stars, tempText(c) ? `Jan ${tempText(c)}` : '')}
                     ${criterionRow('Halal food', r.halal.stars, '', r.halal.thirdParty)}
@@ -305,6 +325,8 @@ const universities = [
                 <details class="cn-ev-details" data-uni="${esc(u.name)}"${open ? ' open' : ''}>
                     <summary aria-controls="${id}">Evidence &amp; sources</summary>
                     <div id="${id}">${evidenceBlock(r)}</div>
+                </details>
+                </div>
                 </details>
             </div>`;
         }
@@ -355,12 +377,25 @@ const universities = [
             return filtered;
         }
 
+        // Phones show the first 20 results, then 20 more per "Load more" tap.
+        // Search, filters and sorting always run over all universities first.
+        const PAGE = 20;
+        let shownLimit = PAGE;
+
         function renderTable() {
+            shownLimit = PAGE;
+            renderResults();
+        }
+
+        function renderResults() {
             const filtered = getFiltered();
             const tbody = document.getElementById('uniTableBody');
             const cards = document.getElementById('uniCards');
             const noResults = document.getElementById('noResults');
             const count = document.getElementById('cnCount');
+            const more = document.getElementById('cnMore');
+            const phone = phoneMQ.matches;
+            const view = results.getAttribute('data-view') === 'table' ? 'table' : 'cards';
             tbody.innerHTML = '';
             cards.innerHTML = '';
 
@@ -370,23 +405,41 @@ const universities = [
                     : `Showing ${filtered.length} of ${universities.length} universities`;
             }
 
+            const visible = phone ? filtered.slice(0, shownLimit) : filtered;
+            if (more) {
+                const paged = phone && filtered.length > PAGE;
+                more.hidden = !paged;
+                const btn = document.getElementById('cnLoadMore');
+                const note = document.getElementById('cnMoreNote');
+                if (btn) {
+                    btn.hidden = visible.length >= filtered.length;
+                    btn.textContent = `Load more (${Math.min(PAGE, filtered.length - visible.length)} more)`;
+                }
+                if (note) note.textContent = paged ? `Showing ${visible.length} of ${filtered.length}` : '';
+            }
+
             if (filtered.length === 0) {
                 noResults.hidden = false;
+                if (more) more.hidden = true;
+                updateFilterCount();
                 return;
             }
             noResults.hidden = true;
 
-            filtered.forEach(u => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
+            visible.forEach(u => {
+                if (view === 'table') {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
                     <td><span class="cn-rank${typeof u.rank === 'number' ? '' : ' cn-rank-none'}"${typeof u.rank === 'number' ? '' : ' aria-label="No rank"'}>${rankLabel(u)}</span></td>
                     <td class="name"><span class="cn-uni-name">${esc(u.name)}</span><span class="city">${PIN}<span class="cn-city-label">City:</span> ${esc(u.location)}</span>${airportLine(u)}</td>
                     <td>${kwBadge(u)}</td>
                     <td>${tierBadges(u)}</td>
                     <td class="cn-rating-cell">${ratingBlock(u, 'row')}</td>
-                    <td class="r">${visitLink(u)}</td>
+                    <td class="r">${visitLink(u)}${intakeLine(u)}</td>
                 `;
-                tbody.appendChild(row);
+                    tbody.appendChild(row);
+                    return;
+                }
 
                 const card = document.createElement('article');
                 card.className = `cn-card ${(KW[u.kwStatus] || KW.none).cls}`;
@@ -402,10 +455,11 @@ const universities = [
                     <div>${kwBadge(u)}</div>
                     <div>${tierBadges(u)}</div>
                     ${ratingBlock(u, 'card')}
-                    <div class="cn-card-foot">${visitLink(u)}</div>
+                    <div class="cn-card-foot">${visitLink(u)}${intakeLine(u)}</div>
                 `;
                 cards.appendChild(card);
             });
+            updateFilterCount();
         }
 
         function setTierButton(btn, on) {
@@ -453,15 +507,21 @@ const universities = [
 
         // View switch: table or cards (remembered in this browser)
         const results = document.getElementById('cnResults');
-        function applyView(view) {
+        function viewKey() { return phoneMQ.matches ? 'goinfo-china-view-phone' : 'goinfo-china-view'; }
+        function applyView(view, remember) {
             results.setAttribute('data-view', view);
             document.querySelectorAll('.cn-view button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)));
-            try { localStorage.setItem('goinfo-china-view', view); } catch (e) {}
+            if (remember) { try { localStorage.setItem(viewKey(), view); } catch (e) {} }
         }
-        document.querySelectorAll('.cn-view button').forEach(b => b.addEventListener('click', () => applyView(b.getAttribute('data-view'))));
-        let initialView = window.matchMedia('(max-width: 760px)').matches ? 'cards' : 'table';
-        try { const saved = localStorage.getItem('goinfo-china-view'); if (saved === 'cards' || saved === 'table') initialView = saved; } catch (e) {}
-        applyView(initialView);
+        function defaultView() {
+            // Phones: cards by default. Wider screens: table by default. A choice made on the
+            // same screen type is remembered (the old shared key is only read on wider screens).
+            let v = phoneMQ.matches ? 'cards' : 'table';
+            try { const saved = localStorage.getItem(viewKey()); if (saved === 'cards' || saved === 'table') v = saved; } catch (e) {}
+            return v;
+        }
+        document.querySelectorAll('.cn-view button').forEach(b => b.addEventListener('click', () => { applyView(b.getAttribute('data-view'), true); renderResults(); }));
+        applyView(defaultView(), false);
 
         // Summary numbers in the hero, counted from the same data
         document.querySelectorAll('[data-cn-stat]').forEach(el => {
@@ -483,6 +543,12 @@ const universities = [
         // Remember which "Evidence & sources" panels are open across re-renders.
         document.getElementById('cnResults').addEventListener('toggle', e => {
             const d = e.target;
+            if (d instanceof HTMLDetailsElement && d.classList.contains('cn-rating-more')) {
+                if (!phoneMQ.matches) return;
+                const n2 = d.getAttribute('data-uni');
+                if (d.open) expandedDetails.add(n2); else expandedDetails.delete(n2);
+                return;
+            }
             if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('cn-ev-details')) return;
             const name = d.getAttribute('data-uni');
             if (d.open) expandedRatings.add(name); else expandedRatings.delete(name);
@@ -492,3 +558,130 @@ const universities = [
         initCityFilter();
         renderTable();
         results.classList.add('cn-anim');
+
+        // ---- Mobile-first controls (15 Dec 2026): sticky search bar, Filters sheet,
+        // "Load more", and re-rendering when the screen crosses the phone breakpoint. ----
+        (function mobileControls() {
+            const panel = document.getElementById('cnFilterPanel');
+            const btn = document.getElementById('cnFiltersBtn');
+            const backdrop = document.getElementById('cnBackdrop');
+            const searchField = document.getElementById('cnSearchField');
+            const msearch = document.getElementById('cnMsearch');
+            const fields = document.querySelector('.cn-fields');
+            const header = document.querySelector('.gn-header');
+            const loadMore = document.getElementById('cnLoadMore');
+            let lastFocus = null;
+
+            function setHeaderH() {
+                if (header) document.documentElement.style.setProperty('--cn-header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+            }
+            setHeaderH();
+            window.addEventListener('resize', setHeaderH);
+
+            // On phones the search box lives in the sticky bar; on wider screens it goes back into the filter panel.
+            function placeSearch() {
+                if (!searchField || !msearch || !fields) return;
+                if (phoneMQ.matches) { if (searchField.parentElement !== msearch) msearch.appendChild(searchField); }
+                else if (searchField.parentElement !== fields) fields.insertBefore(searchField, fields.children[1] || null);
+            }
+
+            function activeFilterCount() {
+                let n = activeTiers.size;
+                const v = id => { const el = document.getElementById(id); return el ? el.value : 'ALL'; };
+                if (v('kwFilter') !== 'ALL') n++;
+                if (v('cityFilter') !== 'ALL') n++;
+                if (v('minStars') !== 'ALL') n++;
+                if (v('halalFilter') !== 'ALL') n++;
+                if (v('sortBy') !== 'name-asc') n++;
+                return n;
+            }
+            window.cnUpdateFilterCount = function () {
+                const c = document.getElementById('cnFiltersCount');
+                if (!c) return;
+                const n = activeFilterCount();
+                c.textContent = String(n);
+                c.hidden = n === 0;
+                if (btn) btn.setAttribute('aria-label', n ? `Filters, ${n} active` : 'Filters');
+            };
+
+            function openSheet() {
+                if (!panel || !phoneMQ.matches) return;
+                lastFocus = document.activeElement;
+                panel.classList.add('cn-open');
+                panel.setAttribute('role', 'dialog');
+                panel.setAttribute('aria-modal', 'true');
+                panel.setAttribute('aria-labelledby', 'cn-sheet-title');
+                if (backdrop) backdrop.hidden = false;
+                document.body.classList.add('cn-sheet-open');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                const close = document.getElementById('cnSheetClose');
+                if (close) close.focus();
+            }
+            function closeSheet(focusResults) {
+                if (!panel) return;
+                const wasOpen = panel.classList.contains('cn-open');
+                panel.classList.remove('cn-open');
+                panel.removeAttribute('role');
+                panel.removeAttribute('aria-modal');
+                panel.removeAttribute('aria-labelledby');
+                if (backdrop) backdrop.hidden = true;
+                document.body.classList.remove('cn-sheet-open');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (!wasOpen) return;
+                if (focusResults) {
+                    const r = document.getElementById('cn-results');
+                    if (r) { r.setAttribute('tabindex', '-1'); r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'start' }); }
+                } else if (lastFocus && lastFocus.focus) {
+                    lastFocus.focus({ preventScroll: true });
+                }
+            }
+            if (btn) btn.addEventListener('click', openSheet);
+            const closeBtn = document.getElementById('cnSheetClose');
+            if (closeBtn) closeBtn.addEventListener('click', () => closeSheet(false));
+            if (backdrop) backdrop.addEventListener('click', () => closeSheet(false));
+            const applyBtn = document.getElementById('cnSheetApply');
+            if (applyBtn) applyBtn.addEventListener('click', () => closeSheet(true));
+            const sheetReset = document.getElementById('cnSheetReset');
+            if (sheetReset) sheetReset.addEventListener('click', () => { const r = document.getElementById('cnResetAll'); if (r) r.click(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && panel && panel.classList.contains('cn-open')) closeSheet(false);
+            });
+            // Keep Tab focus inside the open sheet.
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Tab' || !panel || !panel.classList.contains('cn-open')) return;
+                const f = [...panel.querySelectorAll('button,select,input,a[href]')].filter(el => el.offsetParent !== null);
+                if (!f.length) return;
+                const first = f[0], last = f[f.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            });
+
+            if (loadMore) loadMore.addEventListener('click', () => {
+                const before = phoneMQ.matches && results.getAttribute('data-view') === 'table'
+                    ? document.querySelectorAll('#uniTableBody tr').length
+                    : document.querySelectorAll('#uniCards .cn-card').length;
+                shownLimit += PAGE;
+                renderResults();
+                const items = results.getAttribute('data-view') === 'table'
+                    ? document.querySelectorAll('#uniTableBody tr')
+                    : document.querySelectorAll('#uniCards .cn-card');
+                const next = items[before];
+                if (next) {
+                    const focusable = next.querySelector('.cn-uni-name, h3');
+                    next.setAttribute('tabindex', '-1');
+                    next.focus({ preventScroll: true });
+                }
+            });
+
+            function onBreakpointChange() {
+                closeSheet(false);
+                placeSearch();
+                applyView(defaultView(), false);
+                renderTable();
+            }
+            if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', onBreakpointChange);
+            else if (phoneMQ.addListener) phoneMQ.addListener(onBreakpointChange);
+
+            placeSearch();
+            updateFilterCount();
+        })();

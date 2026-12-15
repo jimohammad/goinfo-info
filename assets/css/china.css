@@ -214,3 +214,182 @@
 .cn-table td.name .city,.cn-card .city,
 .cn-table td.name .city .cn-city-label,.cn-card .city .cn-city-label,
 .cn-airport,.cn-airport .cn-city-label{font-weight:700;color:#3b4763}
+
+/* ======================================================================
+   Mobile-first layout (15 Dec 2026, "Plz make this page mobile first").
+   Base rules target phones (about 360-430px). Wider screens are enhanced
+   with min-width queries: 560px, 761px (tablet / desktop filters and table
+   default), 1001px (3-column cards), 1101px (two-column hero).
+   ====================================================================== */
+
+/* ---------- hero: compact on phones so the list appears quickly ---------- */
+.cn-hero{padding:12px 0 6px}
+.cn-hero h1{margin:8px 0 6px;gap:10px;font-size:1.7rem;line-height:1.15}
+.cn-hero h1 .cn-hero-icon{width:40px;height:40px;border-radius:13px;font-size:1.35rem}
+.cn-hero .lede{font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cn-hero-actions{display:none}
+.cn-hero-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.cn-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cn-stat{padding:7px 4px;border-radius:12px;text-align:center}
+.cn-stat .n{font-size:1.25rem}
+.cn-stat .l{margin-top:2px;font-size:.68rem;line-height:1.2}
+.cn-section{padding:8px 0}
+
+/* ---------- sticky search bar + Filters button (phones) ---------- */
+.no-js .cn-mbar-wrap,.no-js .cn-sheet-head,.no-js .cn-sheet-foot{display:none}
+.cn-mbar-wrap{position:sticky;top:var(--cn-header-h,69px);z-index:40}
+.cn-mbar{display:flex;align-items:center;gap:8px;margin:4px 0 2px;padding:6px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.cn-mbar .cn-msearch{flex:1 1 auto;min-width:0}
+.cn-mbar .cn-msearch .cn-label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.cn-mbar .cn-input{min-height:46px;font-size:16px}
+.cn-filters-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand-ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.cn-filters-btn svg{width:18px;height:18px}
+.cn-filters-btn .cn-fcount{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;font-size:.78rem;font-weight:800}
+.cn-filters-btn .cn-fcount[hidden]{display:none}
+
+/* ---------- filters as a bottom sheet (phones) ---------- */
+.cn-filters{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.cn-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cn-sheet-head h2{font-size:1.15rem!important}
+.cn-sheet-close{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.cn-sheet-foot{display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cn-sheet-foot .btn{flex:1 1 0;min-height:48px;justify-content:center}
+.cn-filters-head{display:none}
+.js .cn-filters{position:fixed;left:0;right:0;bottom:0;z-index:120;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;box-shadow:0 -20px 50px -20px rgba(15,27,61,.45);transform:translateY(105%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.js .cn-filters.cn-open{transform:none;visibility:visible;transition:transform .25s var(--ease),visibility 0s}
+.cn-backdrop{position:fixed;inset:0;z-index:110;background:rgba(15,27,61,.45)}
+.cn-backdrop[hidden]{display:none}
+body.cn-sheet-open{overflow:hidden}
+.cn-filters-head,.cn-sheet-head{flex-wrap:wrap}
+.cn-chip{min-height:46px}
+.cn-page .gn-icon-btn{width:44px;height:44px}
+.cn-clear{min-height:44px;padding:8px 6px;font-size:.9rem}
+.cn-input,.cn-select{min-height:48px;font-size:16px}
+.cn-fields{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px;padding-top:14px}
+.cn-rating-fields{grid-template-columns:minmax(0,1fr);margin-top:12px;padding-top:12px}
+
+/* ---------- results toolbar ---------- */
+.cn-toolbar{margin:10px 0 10px;gap:8px}
+.cn-toolbar h2{font-size:1.2rem}
+.cn-count{font-size:.9rem}
+.cn-view button{min-height:44px;padding:6px 12px}
+
+/* ---------- cards: one column, tidy stacked lines ---------- */
+.cn-cards{grid-template-columns:minmax(0,1fr);gap:12px}
+.cn-card{gap:10px;padding:16px 14px 14px;font-size:1rem}
+.cn-card h3{font-size:1.1rem}
+.cn-card .city,.cn-card .cn-airport,.cn-card .cn-intake{display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.cn-card .city{font-size:.95rem}
+.cn-card .cn-airport,.cn-card .cn-intake{font-size:.9rem}
+.cn-card .city svg,.cn-card .cn-airport svg{margin-top:3px}
+.cn-visit{min-height:44px;padding:8px 14px;font-size:.92rem}
+.cn-card-foot{flex-direction:column;align-items:stretch;gap:8px;padding-top:4px}
+.cn-card-foot .cn-visit{justify-content:center}
+.cn-card-foot .cn-intake{justify-content:flex-start}
+
+/* rating: overall stars stay visible; breakdown + evidence collapse on phones */
+.cn-rating{min-width:0;font-size:.92rem}
+.cn-rating-label{font-size:.72rem}
+.cn-based{font-size:.8rem}
+.cn-rd-summary{display:flex;align-items:center;min-height:44px;margin-top:2px;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--brand-ink);list-style:none}
+.cn-rd-summary::-webkit-details-marker{display:none}
+.cn-rd-summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .18s}
+.cn-rating-more[open]>.cn-rd-summary::before{transform:rotate(90deg)}
+.cn-rd-summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.cn-crit{min-height:26px}
+.cn-ev-details summary{display:flex;align-items:center;min-height:44px;font-size:.88rem}
+.cn-evidence{max-width:100%;font-size:.86rem}
+
+/* ---------- "Load more" (phones render 20 at a time) ---------- */
+.cn-more{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 4px}
+.cn-more[hidden]{display:none}
+.cn-more-btn{min-height:48px;min-width:200px;justify-content:center;font-size:1rem}
+.cn-more-btn[hidden]{display:none}
+.cn-more-note{margin:0;font-size:.88rem;color:var(--muted);font-weight:600}
+
+/* ---------- legend ---------- */
+.cn-legend{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+
+/* keep a sticky results heading from hiding under the sticky bars */
+#cn-results{scroll-margin-top:calc(var(--cn-header-h,69px) + 70px)}
+
+/* ---------- intakes line (15 Dec 2026) ---------- */
+.cn-intake{display:flex;align-items:flex-start;gap:5px;margin-top:6px;font-size:.84rem;font-weight:700;line-height:1.35;color:#3b4763;text-align:left;white-space:normal}
+.cn-intake-ico{flex:none;line-height:1.35}
+.cn-intake .cn-city-label{font-weight:700;color:#3b4763;white-space:nowrap}
+.cn-intake-unknown{font-weight:600;color:var(--muted)}
+.cn-intake-unknown .cn-city-label{font-weight:600;color:var(--muted)}
+.cn-table td.r .cn-intake{justify-content:flex-end;max-width:30ch;margin-left:auto}
+.cn-table td.r .cn-intake>span{max-width:26ch}
+.cn-table td.r .cn-visit{vertical-align:top}
+.cn-ratings-help .cn-intake-note{font-size:.88rem;color:#2a3654}
+.cn-intake-src{margin-left:4px;font-size:.78rem;font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cn-card .cn-intake-src{display:inline-block;padding:4px 2px}
+
+/* ======================= ≥ 560px: large phones / small tablets ======================= */
+@media (min-width:560px){
+  .cn-stats{gap:10px}
+  .cn-stat{padding:10px 8px}
+  .cn-stat .l{font-size:.76rem}
+  .cn-hero h1{font-size:2rem}
+}
+
+/* ======================= ≥ 761px: tablet and desktop ======================= */
+@media (min-width:761px){
+  .cn-hero{padding:clamp(28px,5vw,60px) 0 clamp(24px,4vw,44px)}
+  .cn-hero h1{margin:16px 0 12px;gap:14px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1}
+  .cn-hero h1 .cn-hero-icon{width:56px;height:56px;border-radius:18px;font-size:1.8rem}
+  .cn-hero .lede{font-size:1.08rem;line-height:1.6;display:block;overflow:visible}
+  .cn-hero-actions{display:flex}
+  .cn-hero-grid{gap:32px}
+  .cn-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cn-stat{padding:16px 18px;border-radius:var(--radius);text-align:left}
+  .cn-stat .n{font-size:2rem}
+  .cn-stat .l{margin-top:4px;font-size:.86rem;line-height:1.4}
+  .cn-section{padding:clamp(18px,3vw,30px) 0}
+
+  .cn-mbar-wrap,.cn-mbar,.cn-sheet-head,.cn-sheet-foot,.cn-backdrop{display:none!important}
+  .cn-filters,.js .cn-filters{position:static;max-height:none;overflow:visible;transform:none;visibility:visible;border-radius:22px;box-shadow:var(--shadow-sm);padding:clamp(18px,3vw,26px);transition:none}
+  .cn-filters-head{display:flex}
+  body.cn-sheet-open{overflow:auto}
+  .cn-chip{min-height:42px}
+  .cn-page .gn-icon-btn{width:42px;height:42px}
+  .cn-clear{min-height:0;padding:6px 4px;font-size:.86rem}
+  .cn-input,.cn-select{min-height:46px;font-size:.95rem}
+  .cn-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px;padding-top:18px}
+  .cn-rating-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;padding-top:14px}
+  .cn-rating-fields .cn-halal-note{grid-column:1/-1}
+
+  .cn-toolbar{margin:22px 0 12px;gap:12px}
+  .cn-toolbar h2{font-size:1.35rem}
+  .cn-count{font-size:.92rem}
+  .cn-view button{min-height:36px}
+
+  .cn-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .cn-card{gap:12px;padding:18px 18px 16px}
+  .cn-card h3{font-size:1.05rem}
+  .cn-card .city{font-size:.88rem}
+  .cn-card .cn-airport{font-size:.8rem}
+  .cn-visit{min-height:36px;padding:6px 12px;font-size:.84rem}
+  .cn-card-foot{flex-direction:row;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;padding-top:6px}
+  .cn-rating{min-width:230px;font-size:.84rem}
+  .cn-rating.in-card{min-width:0}
+  .cn-rd-summary{display:none}
+  .cn-rating-more>.cn-rd-body{display:block!important}
+  .cn-ev-details summary{display:list-item;min-height:0;font-size:.78rem}
+  .cn-evidence{max-width:420px;font-size:.78rem}
+  .cn-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+}
+
+/* ======================= ≥ 1001px ======================= */
+@media (min-width:1001px){
+  .cn-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cn-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cn-rating-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
+  .cn-rating-fields .cn-halal-note{grid-column:auto}
+}
+
+/* ======================= ≥ 1101px: two-column hero ======================= */
+@media (min-width:1101px){
+  .cn-hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+}

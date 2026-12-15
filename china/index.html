@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="no-js">
+<script>document.documentElement.className=document.documentElement.className.replace(/\bno-js\b/,"js")</script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/site.css?v=20261215footer">
 <link rel="stylesheet" href="/assets/css/inner.css?v=20261215live">
-<link rel="stylesheet" href="/assets/css/china.css?v=20261215airport3">
+<link rel="stylesheet" href="/assets/css/china.css?v=20261215intake">
 </head>
 <body class="gn-inner gn-replace cn-page">
 <a class="skip" href="#main">Skip to content</a>
+<div class="cn-backdrop" id="cnBackdrop" hidden></div>
 <header class="gn-header">
   <div class="wrap gn-bar">
     <a class="gn-logo" href="/" aria-label="GoInfo home"><span class="gn-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a>
@@ -49,9 +51,20 @@
     </div>
   </section>
 
+  <div class="wrap cn-mbar-wrap">
+    <div class="cn-mbar" id="cnMbar">
+      <div class="cn-msearch" id="cnMsearch"></div>
+      <button type="button" class="cn-filters-btn" id="cnFiltersBtn" aria-expanded="false" aria-controls="cnFilterPanel" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span><span class="cn-fcount" id="cnFiltersCount" hidden>0</span></button>
+    </div>
+  </div>
+
   <section class="cn-section" id="cn-filters" aria-labelledby="cn-filters-title">
     <div class="wrap">
-      <div class="cn-panel cn-filters">
+      <div class="cn-panel cn-filters" id="cnFilterPanel">
+        <div class="cn-sheet-head">
+          <h2 id="cn-sheet-title">Filters &amp; sort</h2>
+          <button type="button" class="cn-sheet-close" id="cnSheetClose" aria-label="Close filters">×</button>
+        </div>
         <div class="cn-filters-head">
           <h2 id="cn-filters-title" style="font-size:1.2rem;margin:0">Find a university</h2>
           <button type="button" id="cnResetAll" class="cn-clear">Reset all filters</button>
@@ -76,7 +89,7 @@
               <option value="none">Not Listed by Kuwait</option>
             </select>
           </div>
-          <div>
+          <div id="cnSearchField">
             <label for="search" class="cn-label">Search Name</label>
             <div class="cn-search-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -119,6 +132,10 @@
           </div>
           <p class="cn-halal-note"><strong>Halal note:</strong> Some Beijing universities changed halal canteen signage in 2025, so confirm with the university.</p>
         </div>
+        <div class="cn-sheet-foot">
+          <button type="button" class="btn btn-ghost" id="cnSheetReset">Reset all filters</button>
+          <button type="button" class="btn btn-primary" id="cnSheetApply">Show results</button>
+        </div>
       </div>
     </div>
   </section>
@@ -158,6 +175,10 @@
           </div>
         </div>
         <div class="cn-cards cn-only-cards" id="uniCards" aria-label="China University Directory cards"></div>
+        <div class="cn-more" id="cnMore" hidden>
+          <button type="button" class="btn btn-primary cn-more-btn" id="cnLoadMore">Load more</button>
+          <p class="cn-more-note" id="cnMoreNote" aria-live="polite"></p>
+        </div>
         <div id="noResults" class="cn-panel cn-empty" hidden>
           <strong>No results</strong>
           No universities match your selected filter criteria.
@@ -182,6 +203,7 @@
         <p>The <strong>Overall</strong> rating is the average of the criteria that have a rating, shown with “based on N of 4”. If fewer than 2 criteria are rated, there is no overall rating. “Not rated” (grey) means we found no reliable public evidence — not that the university lacks it. A small <span class="cn-3p">3rd-party</span> tag marks ratings that rely on third-party sources. Open “Evidence &amp; sources” under any university to see the notes and links.</p>
         <p class="cn-halal-note"><strong>Halal note:</strong> Some Beijing universities changed halal canteen signage in 2025, so confirm with the university.</p>
         <p class="cn-mil-note">Military universities (National University of Defense Technology, Naval Medical University, Air Force Medical University): May not admit regular international students — check first.</p>
+        <p class="cn-intake-note"><strong>Intakes:</strong> Intake months from official admissions pages as of Dec 2026; deadlines vary by program. They cover degree programmes (bachelor’s, master’s, PhD), not language courses. Where a university’s own page does not list months, we used its CUCAS or admissions.cn Study in China programme listing; each intake line links to its source. “Check with university” means we found no public source.</p>
         <p class="cn-disclaimer"><strong>Guide ratings based on public information as of Dec 2026; verify with the university before applying.</strong></p>
       </section>
     </div>
@@ -204,8 +226,8 @@
     <p>GoInfo — An initiative and project of <span class="gn-footer-brand">Iqbal Sons</span>. <span class="gn-counter" data-gn-counter hidden></span></p>
   </div>
 </footer>
-<script src="/assets/js/china-ratings.js?v=20261215stars2" defer></script>
-<script src="/assets/js/china.js?v=20261215airport2" defer></script>
+<script src="/assets/js/china-ratings.js?v=20261215intake" defer></script>
+<script src="/assets/js/china.js?v=20261215intake" defer></script>
 <script src="/assets/js/site.js?v=20261215live" defer></script>
 </body>
 </html>

@@ -18,3 +18,16 @@ study/automotive/admin-config.php
 _root-backups/
 *.zip
 *.log
+
+# Server-only / private (recommended additions)
+chinookgrok/config.php
+chinookgrok/uploads/
+chinookgrok/.user.ini
+study/automotive/userlib.php
+study/automotive/.gitignore
+diary/
+_private-archive-*/
+.agents/
+new/
+backups/
+*.bak

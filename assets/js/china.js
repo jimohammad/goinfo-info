@@ -1,0 +1,362 @@
+const universities = [
+            { name: "Peking University", location: "Beijing", rank: 1, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://english.pku.edu.cn/" },
+            { name: "Tsinghua University", location: "Beijing", rank: 2, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://www.tsinghua.edu.cn/en/" },
+            { name: "Shanghai Jiao Tong University", location: "Shanghai", rank: 3, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://en.sjtu.edu.cn/" },
+            { name: "Fudan University", location: "Shanghai", rank: 4, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://www.fudan.edu.cn/en/" },
+            { name: "Zhejiang University", location: "Hangzhou", rank: 5, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://www.zju.edu.cn/english/" },
+            { name: "Nanjing University", location: "Nanjing", rank: 6, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://www.nju.edu.cn/en/" },
+            { name: "University of Science and Technology of China", location: "Hefei", rank: 7, kwStatus: "active", kwNote: "All majors except medical", is985: true, is211: true, isDFC: true, isC9: true, url: "https://en.ustc.edu.cn/" },
+            { name: "Renmin (People's) University of China", location: "Beijing", rank: 8, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.ruc.edu.cn/" },
+            { name: "Beihang University (BUAA)", location: "Beijing", rank: 9, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://ev.buaa.edu.cn/" },
+            { name: "China Agricultural University", location: "Beijing", rank: 10, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.cau.edu.cn/" },
+            { name: "Beijing Normal University", location: "Beijing", rank: 11, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.bnu.edu.cn/" },
+            { name: "Nankai University", location: "Tianjin", rank: 12, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.nankai.edu.cn/" },
+            { name: "Tianjin University", location: "Tianjin", rank: 13, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.tju.edu.cn/" },
+            { name: "Dalian University of Technology", location: "Dalian", rank: 14, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.dlut.edu.cn/" },
+            { name: "Jilin University", location: "Changchun", rank: 15, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.jlu.edu.cn/" },
+            { name: "Southeast University", location: "Nanjing", rank: 16, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www.seu.edu.cn/english/" },
+            { name: "Xiamen University", location: "Xiamen", rank: 17, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.xmu.edu.cn/" },
+            { name: "Shandong University", location: "Jinan", rank: 18, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www.en.sdu.edu.cn/" },
+            { name: "Wuhan University", location: "Wuhan", rank: 19, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.whu.edu.cn/" },
+            { name: "Central South University", location: "Changsha", rank: 20, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.csu.edu.cn/" },
+            { name: "Sun Yat-sen University", location: "Guangzhou", rank: 21, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www.sysu.edu.cn/sysuen/" },
+            { name: "South China University of Technology", location: "Guangzhou", rank: 22, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www.scut.edu.cn/en/" },
+            { name: "Sichuan University", location: "Chengdu", rank: 23, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.scu.edu.cn/" },
+            { name: "Xi'an Jiaotong University", location: "Xi'an", rank: 24, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: true, url: "https://en.xjtu.edu.cn/" },
+            { name: "Lanzhou University", location: "Lanzhou", rank: 25, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://global.lzu.edu.cn/" },
+            { name: "South China Agricultural University", location: "Guangzhou", rank: 26, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: false, isDFC: true, isC9: false, url: "https://english.scau.edu.cn/" },
+            { name: "Shanghai University", location: "Shanghai", rank: 27, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.shu.edu.cn/" },
+            { name: "Shanghai University of Finance and Economics", location: "Shanghai", rank: 28, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.sufe.edu.cn/" },
+            { name: "University of International Business and Economics", location: "Beijing", rank: 29, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.uibe.edu.cn/" },
+            { name: "University of Science and Technology Beijing", location: "Beijing", rank: 30, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.ustb.edu.cn/" },
+            { name: "Beijing Forestry University", location: "Beijing", rank: 31, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.bjfu.edu.cn/" },
+            { name: "Beijing University of Chemical Technology", location: "Beijing", rank: 32, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.buct.edu.cn/" },
+            { name: "China University of Political Science and Law", location: "Beijing", rank: 33, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.cupl.edu.cn/" },
+            { name: "East China University of Science and Technology", location: "Shanghai", rank: 34, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ecust.edu.cn/en/" },
+            { name: "Nanjing Agricultural University", location: "Nanjing", rank: 35, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.njau.edu.cn/" },
+            { name: "Peking Union Medical College", location: "Beijing", rank: 36, kwStatus: "removed", kwNote: "No longer listed", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.pumc.edu.cn/" },
+            { name: "Harbin Institute of Technology", location: "Harbin", rank: 37, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: true, url: "https://en.hit.edu.cn/" },
+            { name: "Huazhong University of Science and Technology", location: "Wuhan", rank: 38, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.hust.edu.cn/" },
+            { name: "Tongji University", location: "Shanghai", rank: 39, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.tongji.edu.cn/" },
+            { name: "Beijing Jiaotong University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.bjtu.edu.cn/" },
+            { name: "Beijing University of Technology", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.bjut.edu.cn/" },
+            { name: "Beijing Institute of Technology", location: "Beijing", rank: null, kwStatus: "removed", kwNote: "No longer listed", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.bit.edu.cn/" },
+            { name: "Beijing University of Posts and Telecommunications", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.bupt.edu.cn/" },
+            { name: "Beijing University of Chinese Medicine", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.bucm.edu.cn/" },
+            { name: "Capital Normal University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://eng.cnu.edu.cn/" },
+            { name: "Beijing Foreign Studies University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.bfsu.edu.cn/" },
+            { name: "Communication University of China", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.cuc.edu.cn/" },
+            { name: "Central University of Finance and Economics", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.cufe.edu.cn/" },
+            { name: "China Foreign Affairs University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.cfau.edu.cn/" },
+            { name: "People's Public Security University of China", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.ppsuc.edu.cn/" },
+            { name: "Beijing Sport University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.bsu.edu.cn/" },
+            { name: "Central Conservatory of Music", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ccom.edu.cn/" },
+            { name: "China Conservatory of Music", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.ccmusic.edu.cn/" },
+            { name: "Central Academy of Fine Arts", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://global.cafa.edu.cn/" },
+            { name: "Central Academy of Drama", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.chntheatre.edu.cn/" },
+            { name: "Minzu University of China", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www.muc.edu.cn/" },
+            { name: "Tiangong University", location: "Tianjin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.tiangong.edu.cn/" },
+            { name: "Tianjin Medical University", location: "Tianjin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.tmu.edu.cn/" },
+            { name: "Tianjin University of Traditional Chinese Medicine", location: "Tianjin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.tjutcm.edu.cn/" },
+            { name: "North China Electric Power University", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.ncepu.edu.cn/" },
+            { name: "Hebei University of Technology", location: "Tianjin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://eweb.hebut.edu.cn/" },
+            { name: "Shanxi University", location: "Taiyuan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.sxu.edu.cn/" },
+            { name: "Taiyuan University of Technology", location: "Taiyuan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.tyut.edu.cn/" },
+            { name: "Inner Mongolia University", location: "Hohhot", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.imu.edu.cn/" },
+            { name: "Liaoning University", location: "Shenyang", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.lnu.edu.cn/" },
+            { name: "Northeastern University", location: "Shenyang", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.neu.edu.cn/" },
+            { name: "Dalian Maritime University", location: "Dalian", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.dlmu.edu.cn/" },
+            { name: "Yanbian University", location: "Yanji", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ybu.edu.cn/" },
+            { name: "Northeast Normal University", location: "Changchun", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.nenu.edu.cn/" },
+            { name: "Harbin Engineering University", location: "Harbin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.hrbeu.edu.cn/" },
+            { name: "Northeast Agricultural University", location: "Harbin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.neau.edu.cn/" },
+            { name: "Northeast Forestry University", location: "Harbin", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.nefu.edu.cn/" },
+            { name: "Donghua University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.dhu.edu.cn/" },
+            { name: "Shanghai Ocean University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.shou.edu.cn/eng/" },
+            { name: "Shanghai University of Chinese Medicine", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.shutcm.edu.cn/" },
+            { name: "East China Normal University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.ecnu.edu.cn/" },
+            { name: "Shanghai International Studies University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.shisu.edu.cn/" },
+            { name: "Shanghai University of Sport", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.sus.edu.cn/" },
+            { name: "Shanghai Conservatory of Music", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.shcmusic.edu.cn/" },
+            { name: "Soochow University", location: "Suzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://eng.suda.edu.cn/" },
+            { name: "Nanjing University of Aeronautics and Astronautics", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.nuaa.edu.cn/" },
+            { name: "Nanjing University of Science and Technology", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.njust.edu.cn/" },
+            { name: "China University of Mining and Technology", location: "Xuzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://global.cumt.edu.cn/" },
+            { name: "Nanjing University of Posts and Telecommunications", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.njupt.edu.cn/en/" },
+            { name: "Hohai University", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.hhu.edu.cn/" },
+            { name: "Jiangnan University", location: "Wuxi", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.jiangnan.edu.cn/" },
+            { name: "Nanjing Forestry University", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://eng.njfu.edu.cn/" },
+            { name: "Nanjing University of Information Science and Technology", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://en.nuist.edu.cn/" },
+            { name: "Nanjing Medical University", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.njmu.edu.cn/" },
+            { name: "Nanjing University of Chinese Medicine", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.njucm.edu.cn/" },
+            { name: "China Pharmaceutical University", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.cpu.edu.cn/" },
+            { name: "Nanjing Normal University", location: "Nanjing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.njnu.edu.cn/" },
+            { name: "China Academy of Art", location: "Hangzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.caa.edu.cn/" },
+            { name: "Anhui University", location: "Hefei", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ahu.edu.cn/" },
+            { name: "Hefei University of Technology", location: "Hefei", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.hfut.edu.cn/" },
+            { name: "Fuzhou University", location: "Fuzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.fzu.edu.cn/" },
+            { name: "Nanchang University", location: "Nanchang", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ncu.edu.cn/" },
+            { name: "Ocean University of China", location: "Qingdao", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://eweb.ouc.edu.cn/" },
+            { name: "China University of Petroleum (East China)", location: "Qingdao", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.upc.edu.cn/" },
+            { name: "Zhengzhou University", location: "Zhengzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.zzu.edu.cn/" },
+            { name: "Henan University", location: "Kaifeng", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.henu.edu.cn/" },
+            { name: "China University of Geosciences (Wuhan)", location: "Wuhan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.cug.edu.cn/" },
+            { name: "Wuhan University of Technology", location: "Wuhan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.whut.edu.cn/" },
+            { name: "Huazhong Agricultural University", location: "Wuhan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.hzau.edu.cn/" },
+            { name: "Central China Normal University", location: "Wuhan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.ccnu.edu.cn/" },
+            { name: "Zhongnan University of Economics and Law", location: "Wuhan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.zuel.edu.cn/" },
+            { name: "Xiangtan University", location: "Xiangtan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.xtu.edu.cn/" },
+            { name: "Hunan University", location: "Changsha", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://www-en.hnu.edu.cn/" },
+            { name: "Hunan Normal University", location: "Changsha", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.hunnu.edu.cn/" },
+            { name: "Jinan University", location: "Guangzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.jnu.edu.cn/" },
+            { name: "Guangzhou Medical University", location: "Guangzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.gzhmu.edu.cn/" },
+            { name: "Guangzhou University of Chinese Medicine", location: "Guangzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.gzucm.edu.cn/" },
+            { name: "South China Normal University", location: "Guangzhou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.scnu.edu.cn/" },
+            { name: "Hainan University", location: "Haikou", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.hainanu.edu.cn/" },
+            { name: "Guangxi University", location: "Nanning", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.gxu.edu.cn/en/" },
+            { name: "Chongqing University", location: "Chongqing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.cqu.edu.cn/" },
+            { name: "Southwest Jiaotong University", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.swjtu.edu.cn/" },
+            { name: "University of Electronic Science and Technology of China", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.uestc.edu.cn/" },
+            { name: "Southwest Petroleum University", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.swpu.edu.cn/" },
+            { name: "Chengdu University of Technology", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.cdut.edu.cn/" },
+            { name: "Sichuan Agricultural University", location: "Ya'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.sicau.edu.cn/" },
+            { name: "Chengdu University of Traditional Chinese Medicine", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.cdutcm.edu.cn/" },
+            { name: "Southwest University", location: "Chongqing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.swu.edu.cn/" },
+            { name: "Southwestern University of Finance and Economics", location: "Chengdu", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://e.swufe.edu.cn/" },
+            { name: "Guizhou University", location: "Guiyang", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.gzu.edu.cn/" },
+            { name: "Yunnan University", location: "Kunming", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.ynu.edu.cn/" },
+            { name: "Tibet University", location: "Lhasa", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.xzu.edu.cn/" },
+            { name: "Northwest University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.nwu.edu.cn/index.htm" },
+            { name: "Northwestern Polytechnical University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.nwpu.edu.cn/" },
+            { name: "Xidian University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.xidian.edu.cn/" },
+            { name: "Chang'an University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.chd.edu.cn/" },
+            { name: "Northwest A&F University", location: "Yangling", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://en.nwsuaf.edu.cn/" },
+            { name: "Shaanxi Normal University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.snnu.edu.cn/" },
+            { name: "Qinghai University", location: "Xining", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.qhu.edu.cn/" },
+            { name: "Ningxia University", location: "Yinchuan", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.nxu.edu.cn/" },
+            { name: "Xinjiang University", location: "Ürümqi", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.xju.edu.cn/" },
+            { name: "Shihezi University", location: "Shihezi", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.shzu.edu.cn/" },
+            { name: "China University of Mining and Technology, Beijing", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://english.cumtb.edu.cn/" },
+            { name: "China University of Petroleum (Beijing)", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.cup.edu.cn/" },
+            { name: "China University of Geosciences (Beijing)", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://en.cugb.edu.cn/" },
+            { name: "Ningbo University", location: "Ningbo", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.nbu.edu.cn/" },
+            { name: "Southern University of Science and Technology", location: "Shenzhen", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.sustech.edu.cn/en/" },
+            { name: "ShanghaiTech University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://www.shanghaitech.edu.cn/eng/" },
+            { name: "University of Chinese Academy of Sciences", location: "Beijing", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: false, isDFC: true, isC9: false, url: "https://english.ucas.ac.cn/" },
+            { name: "National University of Defense Technology", location: "Changsha", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: true, is211: true, isDFC: true, isC9: false, url: "https://english.nudt.edu.cn/" },
+            { name: "Naval Medical University", location: "Shanghai", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.smmu.edu.cn/" },
+            { name: "Air Force Medical University", location: "Xi'an", rank: null, kwStatus: "none", kwNote: "Not on Kuwait list", is985: false, is211: true, isDFC: true, isC9: false, url: "https://www.fmmu.edu.cn/" }
+        ];
+        // ---- China University Directory behaviour (redesigned 15 Dec 2026) ----
+        // Same filtering, sorting and data as before; adds a card view, a result count,
+        // a "reset all" control and pressed-state attributes for accessibility.
+        const activeTiers = new Set();
+        const KW = {
+            active:  { cls: 'kw-active',  label: 'Kuwait Recognised' },
+            removed: { cls: 'kw-removed', label: 'Removed (X)' },
+            none:    { cls: 'kw-none',    label: 'Not Listed' }
+        };
+        const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+        const EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function initCityFilter() {
+            const citySelect = document.getElementById('cityFilter');
+            const cities = [...new Set(universities.map(u => u.location))].sort();
+            cities.forEach(city => {
+                const opt = document.createElement('option');
+                opt.value = city;
+                opt.textContent = city;
+                citySelect.appendChild(opt);
+            });
+        }
+
+        function kwBadge(u) {
+            const k = KW[u.kwStatus] || KW.none;
+            let html = `<span class="cn-badge ${k.cls}"><span class="dot" aria-hidden="true"></span>${k.label}</span>`;
+            if (u.kwStatus === 'active') html += `<span class="cn-note">${esc(u.kwNote)}</span>`;
+            return html;
+        }
+
+        function tierBadges(u) {
+            let b = '';
+            if (u.isC9) b += `<span class="cn-tier t-c9">C9</span>`;
+            if (u.is985) b += `<span class="cn-tier t-985">985</span>`;
+            if (u.is211) b += `<span class="cn-tier t-211">211</span>`;
+            if (u.isDFC) b += `<span class="cn-tier t-dfc">Double First-Class</span>`;
+            return `<span class="cn-tiers-list">${b}</span>`;
+        }
+
+        function visitLink(u) {
+            return `<a class="cn-visit" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit website of ${esc(u.name)} (opens in a new tab)">Visit Website ${EXT}</a>`;
+        }
+
+        // Rank comparison: entries without a rank (rank null) always go last.
+        function byRank(a, b) {
+            const ar = typeof a.rank === 'number', br = typeof b.rank === 'number';
+            if (ar && br) return a.rank - b.rank;
+            if (ar) return -1;
+            if (br) return 1;
+            return 0;
+        }
+
+        function rankLabel(u) {
+            return typeof u.rank === 'number' ? `#${u.rank}` : '—';
+        }
+
+        function getFiltered() {
+            const searchQuery = document.getElementById('search').value.toLowerCase();
+            const selectedCity = document.getElementById('cityFilter').value;
+            const selectedKw = document.getElementById('kwFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = universities.filter(u => {
+                const matchesSearch = u.name.toLowerCase().includes(searchQuery);
+                const matchesCity = selectedCity === 'ALL' || u.location === selectedCity;
+                const matchesKw = selectedKw === 'ALL' || u.kwStatus === selectedKw;
+
+                let matchesTiers = true;
+                activeTiers.forEach(tierKey => {
+                    if (!u[tierKey]) matchesTiers = false;
+                });
+
+                return matchesSearch && matchesCity && matchesKw && matchesTiers;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'kw-first') {
+                    const order = { active: 1, removed: 2, none: 3 };
+                    return order[a.kwStatus] - order[b.kwStatus] || byRank(a, b);
+                }
+                if (sortBy === 'rank-asc') return byRank(a, b) || a.name.localeCompare(b.name);
+                if (sortBy === 'name-asc') return a.name.localeCompare(b.name);
+            });
+            return filtered;
+        }
+
+        function renderTable() {
+            const filtered = getFiltered();
+            const tbody = document.getElementById('uniTableBody');
+            const cards = document.getElementById('uniCards');
+            const noResults = document.getElementById('noResults');
+            const count = document.getElementById('cnCount');
+            tbody.innerHTML = '';
+            cards.innerHTML = '';
+
+            if (count) {
+                count.textContent = filtered.length === universities.length
+                    ? `Showing all ${universities.length} universities`
+                    : `Showing ${filtered.length} of ${universities.length} universities`;
+            }
+
+            if (filtered.length === 0) {
+                noResults.hidden = false;
+                return;
+            }
+            noResults.hidden = true;
+
+            filtered.forEach(u => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="cn-rank${typeof u.rank === 'number' ? '' : ' cn-rank-none'}"${typeof u.rank === 'number' ? '' : ' aria-label="No rank"'}>${rankLabel(u)}</span></td>
+                    <td class="name">${esc(u.name)}</td>
+                    <td><span class="city">${PIN}${esc(u.location)}</span></td>
+                    <td>${kwBadge(u)}</td>
+                    <td>${tierBadges(u)}</td>
+                    <td class="r">${visitLink(u)}</td>
+                `;
+                tbody.appendChild(row);
+
+                const card = document.createElement('article');
+                card.className = `cn-card ${(KW[u.kwStatus] || KW.none).cls}`;
+                card.innerHTML = `
+                    <div class="cn-card-top">
+                        <div>
+                            <h3>${esc(u.name)}</h3>
+                            <span class="city">${PIN}${esc(u.location)}</span>
+                        </div>
+                        <span class="cn-rank${typeof u.rank === 'number' ? '' : ' cn-rank-none'}" title="Rank"${typeof u.rank === 'number' ? '' : ' aria-label="No rank"'}>${rankLabel(u)}</span>
+                    </div>
+                    <div>${kwBadge(u)}</div>
+                    <div>${tierBadges(u)}</div>
+                    <div class="cn-card-foot">${visitLink(u)}</div>
+                `;
+                cards.appendChild(card);
+            });
+        }
+
+        function setTierButton(btn, on) {
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+
+        // Toggle buttons logic
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tier = btn.getAttribute('data-tier');
+                if (activeTiers.has(tier)) {
+                    activeTiers.delete(tier);
+                    setTierButton(btn, false);
+                } else {
+                    activeTiers.add(tier);
+                    setTierButton(btn, true);
+                }
+                renderTable();
+            });
+        });
+
+        function clearTiers() {
+            activeTiers.clear();
+            document.querySelectorAll('.tier-btn').forEach(btn => setTierButton(btn, false));
+        }
+
+        // Clear button logic
+        document.getElementById('clearTiersBtn').addEventListener('click', () => {
+            clearTiers();
+            renderTable();
+        });
+
+        // Reset all filters (new control)
+        const resetAll = document.getElementById('cnResetAll');
+        if (resetAll) resetAll.addEventListener('click', () => {
+            clearTiers();
+            document.getElementById('search').value = '';
+            document.getElementById('cityFilter').value = 'ALL';
+            document.getElementById('kwFilter').value = 'ALL';
+            document.getElementById('sortBy').value = 'name-asc';
+            renderTable();
+        });
+
+        // View switch: table or cards (remembered in this browser)
+        const results = document.getElementById('cnResults');
+        function applyView(view) {
+            results.setAttribute('data-view', view);
+            document.querySelectorAll('.cn-view button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)));
+            try { localStorage.setItem('goinfo-china-view', view); } catch (e) {}
+        }
+        document.querySelectorAll('.cn-view button').forEach(b => b.addEventListener('click', () => applyView(b.getAttribute('data-view'))));
+        let initialView = window.matchMedia('(max-width: 760px)').matches ? 'cards' : 'table';
+        try { const saved = localStorage.getItem('goinfo-china-view'); if (saved === 'cards' || saved === 'table') initialView = saved; } catch (e) {}
+        applyView(initialView);
+
+        // Summary numbers in the hero, counted from the same data
+        document.querySelectorAll('[data-cn-stat]').forEach(el => {
+            const k = el.getAttribute('data-cn-stat');
+            const n = k === 'total' ? universities.length
+                : k === 'cities' ? new Set(universities.map(u => u.location)).size
+                : universities.filter(u => u.kwStatus === k).length;
+            el.textContent = String(n);
+        });
+
+        // Event Listeners
+        document.getElementById('search').addEventListener('input', renderTable);
+        document.getElementById('cityFilter').addEventListener('change', renderTable);
+        document.getElementById('kwFilter').addEventListener('change', renderTable);
+        document.getElementById('sortBy').addEventListener('change', renderTable);
+
+        // Init
+        initCityFilter();
+        renderTable();
+        results.classList.add('cn-anim');

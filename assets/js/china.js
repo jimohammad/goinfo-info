@@ -370,8 +370,7 @@ const universities = [
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td><span class="cn-rank${typeof u.rank === 'number' ? '' : ' cn-rank-none'}"${typeof u.rank === 'number' ? '' : ' aria-label="No rank"'}>${rankLabel(u)}</span></td>
-                    <td class="name">${esc(u.name)}</td>
-                    <td><span class="city">${PIN}${esc(u.location)}</span></td>
+                    <td class="name"><span class="cn-uni-name">${esc(u.name)}</span><span class="city"><span class="cn-sr">City: </span>${PIN}${esc(u.location)}</span></td>
                     <td>${kwBadge(u)}</td>
                     <td>${tierBadges(u)}</td>
                     <td class="cn-rating-cell">${ratingBlock(u, 'row')}</td>
@@ -385,7 +384,7 @@ const universities = [
                     <div class="cn-card-top">
                         <div>
                             <h3>${esc(u.name)}</h3>
-                            <span class="city">${PIN}${esc(u.location)}</span>
+                            <span class="city"><span class="cn-sr">City: </span>${PIN}${esc(u.location)}</span>
                         </div>
                         <span class="cn-rank${typeof u.rank === 'number' ? '' : ' cn-rank-none'}" title="Rank"${typeof u.rank === 'number' ? '' : ' aria-label="No rank"'}>${rankLabel(u)}</span>
                     </div>

@@ -190,3 +190,10 @@
 .cn-ratings-help .cn-halal-note,.cn-ratings-help .cn-mil-note{font-size:.88rem;margin:0 0 10px}
 .cn-ratings-help .cn-disclaimer{margin:0;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
 .cn-hero .lede a{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* city under the university name (15 Dec 2026) */
+.cn-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cn-table td.name .cn-uni-name{display:block}
+.cn-table td.name .city{display:flex;align-items:center;gap:5px;margin-top:3px;font-weight:500;font-size:.84rem;line-height:1.3;color:var(--muted);white-space:normal}
+.cn-table td.name .city svg{flex:none;width:13px;height:13px;color:var(--faint)}
+.cn-card .city{display:flex;align-items:center;gap:5px}

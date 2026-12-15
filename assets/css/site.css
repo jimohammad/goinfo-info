@@ -242,3 +242,10 @@ body.gn-inner{background:var(--bg)}
 .prose .prose-hero .kicker,.prose > .kicker{color:var(--brand-ink)}
 .prose h2{margin-top:1.5em}
 .prose{font-size:1.02rem}
+
+/* Footer: "Iqbal Sons" in a brand gradient (15 Dec 2026). Solid light fallback first; gradient text only where supported. */
+.gn-footer .gn-footer-brand{color:#dbe4f7;font-weight:700}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .gn-footer .gn-footer-brand{background-image:linear-gradient(90deg,#7cc4ff 0%,#a5b4fc 50%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+}
+@media (forced-colors:active){.gn-footer .gn-footer-brand{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}

@@ -200,3 +200,17 @@
 
 /* visible "City:" label after the pin (15 Dec 2026) */
 .cn-table td.name .city .cn-city-label,.cn-card .city .cn-city-label{font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* nearest international airport under the city line (15 Dec 2026; distances removed at Javid's request) */
+.cn-airport{display:flex;align-items:flex-start;gap:5px;margin-top:2px;font-weight:500;font-size:.8rem;line-height:1.35;color:var(--muted)}
+.cn-airport svg{flex:none;width:13px;height:13px;margin-top:2px;color:var(--faint)}
+.cn-airport .cn-city-label{font-weight:600;color:var(--muted)}
+.cn-table td.name .cn-airport{max-width:34ch}
+@media (max-width:640px){.cn-airport{font-size:.82rem}}
+
+/* more space between university name, city and airport; city and airport lines bold (15 Dec 2026) */
+.cn-table td.name .city,.cn-card .city{margin-top:7px}
+.cn-table td.name .cn-airport,.cn-card .cn-airport{margin-top:6px}
+.cn-table td.name .city,.cn-card .city,
+.cn-table td.name .city .cn-city-label,.cn-card .city .cn-city-label,
+.cn-airport,.cn-airport .cn-city-label{font-weight:700;color:#3b4763}

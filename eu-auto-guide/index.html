@@ -391,8 +391,8 @@ footer p{margin:0 0 6px;max-width:80ch}
 .home-link:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff}
 .home-kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="../assets/goinfo-inner-chrome.css"></head>
+<body><header class="gi2-header"><div class="gi2-wrap gi2-header-in"><a class="gi2-logo" href="../" aria-label="GoInfo home"><span class="gi2-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a><nav class="gi2-nav" aria-label="Main sections"><a href="../study/">Study & Careers</a><a href="../immigration/">Immigration & Visas</a><a href="../auto-ev/">Auto & EV Guides</a><a href="../apps/">Tools & Apps</a><a href="../about/">About</a></nav><a class="gi2-search" href="../search/">Search</a></div></header><nav class="gi2-crumbs" aria-label="Breadcrumb"><div class="gi2-wrap"><ol><li><a href="../">Home</a></li><li><a href="../auto-ev/">Auto & EV Guides</a></li><li aria-current="page">EU / Schengen</li></ol></div></nav>
 
 <header class="top">
   <div class="wrap">
@@ -1501,5 +1501,5 @@ $("#limits").innerHTML = LIMITS.map(l => `<li class="measure">${l}</li>`).join("
 $("#srcs").innerHTML = SOURCES.map((s,i) => `<li id="src-${i+1}"><span class="n">${i+1}</span><div><div style="font-weight:500">${esc(s[0])}</div><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[1])}</a></div></li>`).join("");
 </script>
 
-</body>
+<footer class="gi2-footbar"><div class="gi2-wrap gi2-footbar-in"><p>GoInfo v2.0 · December 2026 — An initiative and project of <strong>Iqbal Sons</strong>. <span class="gi2-counter" data-visitor-count hidden></span></p><nav aria-label="GoInfo sections"><a href="../study/">Study & Careers</a><a href="../immigration/">Immigration & Visas</a><a href="../auto-ev/">Auto & EV Guides</a><a href="../apps/">Tools & Apps</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../search/">Search</a></nav></div></footer><script src="../assets/goinfo-redesign.js" defer></script></body>
 </html>

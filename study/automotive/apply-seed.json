@@ -1,0 +1,149 @@
+{
+ "generated": "2026-12-11T16:49:09+0300",
+ "rows": [
+  {
+   "id": "ncat-oman-btec-hnc-hnd-automotive",
+   "group": "Top 5",
+   "rank": 1,
+   "score": 75.6,
+   "institution": "National College of Automotive Technology (NCAT)",
+   "programme": "Pearson BTEC Level 4 HNC / Level 5 HND in Automotive Engineering",
+   "country": "Oman",
+   "program_url": "https://ncat.edu.om/HND-automotive-engineering.php",
+   "fee": "OMR 300 per month (HND programme page). About OMR 3,600 for 12 months (arithmetic from the monthly rate).",
+   "deadline_note": "",
+   "start_note": "Not published on the pages checked.",
+   "english_note": "IELTS 5.0 minimum in each section for Engineering (2018 guide — confirm)",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  },
+  {
+   "id": "tiwa-aur30620",
+   "group": "Top 5",
+   "rank": 3,
+   "score": 68.9,
+   "institution": "TAFE International Western Australia (delivered by South Metropolitan TAFE)",
+   "programme": "Certificate III in Light Vehicle Mechanical Technology",
+   "country": "Australia",
+   "program_url": "https://www.tafeinternational.wa.edu.au/tafe-courses/aur30620-certificate-iii-light-vehicle-mechanical-technology",
+   "fee": "Tuition AUD 19,464 + resources AUD 3,590 + materials AUD 625 = AUD 23,679 indicative course total for listed intakes.",
+   "deadline_note": "",
+   "start_note": "Carlisle: Semester 1, 2027 and Semester 1, 2028. Kwinana: Semester 2, 2027. Further intakes may be listed in the online application.",
+   "english_note": "IELTS Academic 6.0, no band below 5.0 (or equivalent)",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  },
+  {
+   "id": "iowa-western-automotive-aas",
+   "group": "Top 5",
+   "rank": 4,
+   "score": 66.6,
+   "institution": "Iowa Western Community College",
+   "programme": "Automotive Technology, A.A.S.",
+   "country": "United States",
+   "program_url": "https://www.iwcc.edu/academic_programs/automotive-technology/automotive-technology-a-a-s/",
+   "fee": "Estimated USD 7,200 per year tuition and fees. Total estimated yearly expenses USD 18,200 (includes room and board USD 9,450 and books/supplies/fees USD 1,550).",
+   "deadline_note": "Fall: 1 July (international application deadline); spring: 1 November (not applicable to this programme for F-1 students)",
+   "start_note": "For F-1 students: FALL start only, and summer classes are required (official 2026–2027 F-1 programme list).",
+   "english_note": "IELTS 5.5 (5.0 each band), TOEFL iBT 60, Duolingo 90, or PTE Academic 44",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  },
+  {
+   "id": "boxhill-aur30620-aur40216-international",
+   "group": "Top 5",
+   "rank": 5,
+   "score": 66.1,
+   "institution": "Box Hill Institute",
+   "programme": "Certificate III in Light Vehicle Mechanical Technology + Certificate IV in Automotive Mechanical Diagnosis (international package; Diploma of Automotive Technology pathway)",
+   "country": "Australia",
+   "program_url": "https://www.boxhill.edu.au/courses/certificate-iv-in-automotive-mechanical-diagnosis-auin2-i/",
+   "fee": "2027 list: Cert III AUD 27,000; Cert IV AUD 11,210; Diploma AUD 11,210. Cert IV page also lists amenity AUD 312 and materials AUD 384 (estimated AUD 11,906 for that award).",
+   "deadline_note": "",
+   "start_note": "January and July (2027 international course list)",
+   "english_note": "IELTS 6.0 or ELICOS (2027 international course list)",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  },
+  {
+   "id": "toc-malaysia-dat",
+   "group": "Backup",
+   "rank": 7,
+   "score": 63.9,
+   "institution": "TOC Automotive College (The Otomotif College Sdn. Bhd.)",
+   "programme": "Diploma in Automotive Technology (DAT)",
+   "country": "Malaysia",
+   "program_url": "https://www.toc.edu.my/programmes/diploma-in-automotive-technology",
+   "fee": "Not published. Application fee MYR 2,500. Registration fee and personal bond were placeholders only.",
+   "deadline_note": "",
+   "start_note": "International admissions page lists intakes in February, May, July, September and December; exact dates are on a separate intake-dates link.",
+   "english_note": "IELTS 4.0 / TOEFL 397 or equivalent for non-Malaysian applicants",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  },
+  {
+   "id": "unitec-nzcae-l3",
+   "group": "Backup",
+   "rank": 8,
+   "score": 61.4,
+   "institution": "Unitec (Manukau Institute of Technology and Unitec)",
+   "programme": "New Zealand Certificate in Automotive Engineering (Level 3)",
+   "country": "New Zealand",
+   "program_url": "https://www.unitec.ac.nz/career-and-study-options/engineering/automotive-engineering/new-zealand-certificate-in-automotive-engineering/",
+   "fee": "NZD 27,207.20 approximate for 120 credits (programme page and 2027 international fees table).",
+   "deadline_note": "",
+   "start_note": "February or July. Semester 1 2027: 22 Feb – 27 Jun; Semester 2 2027: 19 Jul – 21 Nov. Application deadline not shown on the page.",
+   "english_note": "IELTS General or Academic at least 5.0 in each band (or NZQA-listed equivalent)",
+   "docs": [
+    "passport",
+    "photo",
+    "othm_cert",
+    "othm_transcript",
+    "english",
+    "statement",
+    "bank"
+   ],
+   "docs_note": "Typical set pre-ticked — confirm the exact list on the college portal"
+  }
+ ]
+}

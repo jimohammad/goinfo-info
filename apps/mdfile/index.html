@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkItDown Studio — Browser Document-to-Markdown Converter</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Client-Side Document Conversion Libraries via CDN -->
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth.js (DOCX -> HTML) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <!-- SheetJS / XLSX (XLSX, XLS, CSV) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- JSZip (PPTX XML parsing & Batch ZIP export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Turndown (HTML -> Markdown) + GFM Plugin -->
+  <script src="https://unpkg.com/turndown@7.1.3/dist/turndown.js"></script>
+  <script src="https://unpkg.com/turndown-plugin-gfm@1.0.2/dist/turndown-plugin-gfm.js"></script>
+  <!-- Marked.js (Markdown -> HTML Preview) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.1/marked.min.js"></script>
+  <!-- DOMPurify for safe Markdown preview rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
+  <!-- jsPDF for generating realistic binary PDF demo file on-the-fly -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    /* Markdown Preview Typography */
+    .markdown-body {
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .markdown-body h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .markdown-body h1:first-child { margin-top: 0; }
+    .markdown-body h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .markdown-body h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-top: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .markdown-body p {
+      margin-bottom: 0.9rem;
+    }
+    .markdown-body ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .markdown-body ol {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .markdown-body li {
+      margin-bottom: 0.3rem;
+    }
+    .markdown-body blockquote {
+      border-left: 3px solid #6366f1;
+      padding-left: 1rem;
+      margin: 1rem 0;
+      opacity: 0.85;
+      font-style: italic;
+    }
+    .markdown-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.3rem;
+      background: rgba(99, 102, 241, 0.14);
+    }
+    .markdown-body pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      display: block;
+    }
+    .markdown-body th, .markdown-body td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    .markdown-body th {
+      background: rgba(99, 102, 241, 0.1);
+      font-weight: 600;
+    }
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      margin: 1.5rem 0;
+    }
+
+    /* Raw Markdown Line Numbers & Syntax Highlight */
+    .code-line {
+      display: flex;
+      min-height: 1.45rem;
+    }
+    .code-line:hover {
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .line-num {
+      user-select: none;
+      min-width: 3rem;
+      padding-right: 0.85rem;
+      text-align: right;
+      opacity: 0.4;
+      font-size: 0.78rem;
+    }
+    .line-content {
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-brand-500/25 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight">MarkItDown <span class="text-brand-600 dark:text-brand-400">Studio</span></h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              100% Client-Side
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden md:block">
+            Inspired by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-400 hover:text-brand-500 transition-colors">microsoft/markitdown</a> — Convert Office & PDF docs to LLM-ready Markdown
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Python CLI & Server Setup Button -->
+        <button id="openCliModalBtn" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+          <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+          <span class="hidden sm:inline">Python CLI & Server</span>
+          <span class="sm:hidden">CLI</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+    
+    <!-- Top Section: Drag & Drop Zone + Sample Files + Conversion Options -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      
+      <!-- Drag & Drop / File Uploader (7 cols on lg) -->
+      <div class="lg:col-span-7 flex flex-col">
+        <div id="dropZone" class="relative group flex-1 flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-white dark:bg-slate-900/60 hover:bg-brand-50/40 dark:hover:bg-brand-950/20 transition-all cursor-pointer text-center">
+          <input id="fileInput" type="file" multiple accept=".pdf,.docx,.xlsx,.xls,.pptx,.html,.htm,.csv,.json,.xml,.txt,.md" class="hidden" />
+          
+          <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+          </div>
+          
+          <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100">
+            Drop your documents here, or <span class="text-brand-600 dark:text-brand-400 underline underline-offset-2">browse files</span>
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-lg">
+            Supports batch conversion of <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.pdf</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.docx</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.pptx</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.xlsx/.xls</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.html</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.csv</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.json</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.xml</span> <span class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">.txt</span>
+          </p>
+
+          <!-- Sample Files Bar -->
+          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 w-full flex flex-wrap items-center justify-center gap-2" onclick="event.stopPropagation()">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 mr-1">Try Sample:</span>
+            <button data-sample="docx" class="sample-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/20 transition-colors">
+              <span>📄</span> Financial_Report.docx
+            </button>
+            <button data-sample="pptx" class="sample-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-orange-500/10 hover:bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/20 transition-colors">
+              <span>📊</span> Q4_Pitch_Deck.pptx
+            </button>
+            <button data-sample="xlsx" class="sample-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 transition-colors">
+              <span>📗</span> Sales_Data.xlsx
+            </button>
+            <button data-sample="pdf" class="sample-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition-colors">
+              <span>📕</span> AI_Research_Paper.pdf
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversion Settings Panel (5 cols on lg) -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+              </svg>
+              Markdown Pipeline Settings
+            </h2>
+            <span class="text-[11px] text-slate-400">Live updates active doc</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Toggle 1: YAML Frontmatter -->
+            <label class="flex items-start justify-between gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <div>
+                <div class="text-xs font-medium text-slate-800 dark:text-slate-200">Include YAML Frontmatter</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Prepend filename, size, type, word & token counts</div>
+              </div>
+              <input type="checkbox" id="optFrontmatter" checked class="mt-0.5 w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+            </label>
+
+            <!-- Toggle 2: Page / Slide / Sheet Headers -->
+            <label class="flex items-start justify-between gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <div>
+                <div class="text-xs font-medium text-slate-800 dark:text-slate-200">Section & Page Markers</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Insert <code class="font-mono text-[10px]">## Page N</code>, <code class="font-mono text-[10px]">## Slide N</code>, and sheet headers</div>
+              </div>
+              <input type="checkbox" id="optMarkers" checked class="mt-0.5 w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+            </label>
+
+            <!-- Toggle 3: Clean Whitespace -->
+            <label class="flex items-start justify-between gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <div>
+                <div class="text-xs font-medium text-slate-800 dark:text-slate-200">Normalize & Compact Whitespace</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Collapse excess blank lines to optimize LLM context window</div>
+              </div>
+              <input type="checkbox" id="optCleanWhitespace" checked class="mt-0.5 w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>Zero server upload — files stay in RAM</span>
+          <span class="font-mono text-brand-600 dark:text-brand-400">~4 chars/token est.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Workspace Section: Sidebar Queue + Output Viewer -->
+    <section class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[540px]">
+      
+      <!-- Left Sidebar: File Queue (4 cols on lg) -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col overflow-hidden">
+        <!-- Sidebar Header -->
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-semibold">Conversion Queue</h3>
+            <span id="queueCountBadge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="downloadAllZipBtn" disabled class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 disabled:opacity-40 disabled:pointer-events-none text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+              </svg>
+              <span>ZIP All</span>
+            </button>
+            <button id="clearQueueBtn" disabled title="Clear all files" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- File List Container -->
+        <div id="fileQueueList" class="flex-1 overflow-y-auto p-3 space-y-2 max-h-[560px]">
+          <!-- Empty State -->
+          <div id="emptyQueueState" class="h-full min-h-[260px] flex flex-col items-center justify-center text-center p-6 text-slate-400">
+            <svg class="w-10 h-10 mb-2 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">No files in queue yet</p>
+            <p class="text-[11px] mt-1">Upload files above or click a sample document to begin.</p>
+          </div>
+        </div>
+
+        <!-- Batch Summary Footer -->
+        <div id="batchSummaryFooter" class="hidden px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 text-xs flex items-center justify-between text-slate-500 dark:text-slate-400">
+          <span id="batchTotalFiles">0 files</span>
+          <span id="batchTotalTokens" class="font-mono font-medium text-brand-600 dark:text-brand-400">0 tokens total</span>
+        </div>
+      </aside>
+
+      <!-- Right Workspace: Output Viewer (8 cols on lg) -->
+      <div class="lg:col-span-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col overflow-hidden">
+        
+        <!-- Output Toolbar -->
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <!-- View Mode Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
+            <button data-tab="raw" class="viewer-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+              Raw Markdown
+            </button>
+            <button data-tab="preview" class="viewer-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Rendered Preview
+            </button>
+            <button data-tab="stats" class="viewer-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Document Stats
+            </button>
+          </div>
+
+          <!-- Output Actions -->
+          <div class="flex items-center gap-2">
+            <span id="activeDocTitle" class="hidden xl:inline-block text-xs font-mono text-slate-500 dark:text-slate-400 max-w-[200px] truncate mr-1"></span>
+            
+            <button id="copyMarkdownBtn" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:pointer-events-none transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+              </svg>
+              <span id="copyBtnLabel">Copy MD</span>
+            </button>
+
+            <button id="downloadSingleBtn" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white shadow-sm shadow-brand-500/20 disabled:opacity-40 disabled:pointer-events-none transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+              </svg>
+              <span>Download .md</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Viewer Content Area -->
+        <div class="flex-1 relative overflow-hidden flex flex-col">
+          
+          <!-- Placeholder when no file selected -->
+          <div id="viewerEmptyState" class="flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-400">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center mb-3 text-slate-400">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+              </svg>
+            </div>
+            <h4 class="text-sm font-semibold text-slate-600 dark:text-slate-300">Ready to Convert Documents</h4>
+            <p class="text-xs max-w-md mt-1 text-slate-500 dark:text-slate-400">
+              Select or drop a PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, or text file to inspect its clean Markdown output and LLM token footprint.
+            </p>
+          </div>
+
+          <!-- Tab 1: Raw Markdown View -->
+          <div id="tabRawView" class="hidden flex-1 overflow-y-auto p-4 font-mono text-xs sm:text-[13px] bg-slate-50/50 dark:bg-slate-950/60 max-h-[580px]">
+            <div id="rawCodeContainer"></div>
+          </div>
+
+          <!-- Tab 2: Rendered Preview View -->
+          <div id="tabPreviewView" class="hidden flex-1 overflow-y-auto p-6 sm:p-8 max-h-[580px]">
+            <article id="renderedMarkdownContainer" class="markdown-body max-w-3xl mx-auto"></article>
+          </div>
+
+          <!-- Tab 3: Document Stats View -->
+          <div id="tabStatsView" class="hidden flex-1 overflow-y-auto p-6 max-h-[580px]">
+            <div class="max-w-3xl mx-auto space-y-6">
+              <div>
+                <h4 class="text-base font-semibold">LLM Context & Structure Analysis</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Metrics calculated from the generated Markdown output.</p>
+              </div>
+
+              <!-- Metric Cards Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Est. LLM Tokens</div>
+                  <div id="statTokens" class="text-2xl font-bold font-mono text-brand-600 dark:text-brand-400 mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">~4 chars / token</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Word Count</div>
+                  <div id="statWords" class="text-2xl font-bold font-mono mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Whitespace-delimited</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Characters</div>
+                  <div id="statChars" class="text-2xl font-bold font-mono mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Including whitespace</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Total Lines</div>
+                  <div id="statLines" class="text-2xl font-bold font-mono mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Newline count</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Markdown Headings</div>
+                  <div id="statHeadings" class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">H1–H6 sections</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Tables Detected</div>
+                  <div id="statTables" class="text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">0</div>
+                  <div class="text-[11px] text-slate-400 mt-1">GFM pipe tables</div>
+                </div>
+              </div>
+
+              <!-- Context Window Fit Bar -->
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/70 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-medium">Context Window Utilization (128k GPT-4o / Claude 3.5 / Gemini)</span>
+                  <span id="contextPctLabel" class="font-mono font-semibold text-brand-600 dark:text-brand-400">0.0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div id="contextProgressBar" class="h-full bg-gradient-to-r from-brand-500 to-indigo-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="sourceMetaDetails" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Python CLI & Server Setup Modal -->
+  <div id="cliModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Official Microsoft MarkItDown CLI & API</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Run Python-native conversion with OCR, audio transcription & LLM image captions</p>
+          </div>
+        </div>
+        <button id="closeCliModalBtn" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Install Official Package</span>
+            <button data-copy-target="codeInstall" class="copy-snippet-btn text-xs text-brand-600 dark:text-brand-400 hover:underline font-medium">Copy</button>
+          </div>
+          <pre id="codeInstall" class="p-3.5 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto border border-slate-800">pip install "markitdown[all]"</pre>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">2. CLI Usage Examples</span>
+            <button data-copy-target="codeCli" class="copy-snippet-btn text-xs text-brand-600 dark:text-brand-400 hover:underline font-medium">Copy</button>
+          </div>
+          <pre id="codeCli" class="p-3.5 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto border border-slate-800"># Convert a PDF or Office document directly to Markdown
+markitdown quarterly_report.pdf -o quarterly_report.md
+
+# Pipe from stdin
+cat presentation.pptx | markitdown > slides.md</pre>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">3. FastAPI Microservice Wrapper (server.py)</span>
+            <button data-copy-target="codeFastApi" class="copy-snippet-btn text-xs text-brand-600 dark:text-brand-400 hover:underline font-medium">Copy</button>
+          </div>
+          <pre id="codeFastApi" class="p-3.5 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto border border-slate-800">import os, tempfile
+from fastapi import FastAPI, UploadFile, File
+from markitdown import MarkItDown
+
+app = FastAPI(title="MarkItDown API")
+md = MarkItDown(enable_plugins=False)
+
+@app.post("/convert")
+async def convert_document(file: UploadFile = File(...)):
+    suffix = os.path.splitext(file.filename)[1]
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        tmp.write(await file.read())
+        tmp_path = tmp.name
+    try:
+        result = md.convert(tmp_path)
+        return {"filename": file.filename, "markdown": result.text_content}
+    finally:
+        os.remove(tmp_path)
+
+# Run with: uvicorn server:app --reload --port 8000</pre>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex items-center justify-between">
+        <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">
+          View microsoft/markitdown on GitHub →
+        </a>
+        <button id="closeCliModalBtn2" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Application State
+    const state = {
+      files: [], // { id, name, size, ext, status, errorMsg, rawBody, markdown, stats, processedAt }
+      selectedId: null,
+      activeTab: 'raw', // 'raw' | 'preview' | 'stats'
+      options: {
+        frontmatter: true,
+        markers: true,
+        cleanWhitespace: true,
+      }
+    };
+
+    // DOM Elements
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileQueueList = document.getElementById('fileQueueList');
+    const emptyQueueState = document.getElementById('emptyQueueState');
+    const queueCountBadge = document.getElementById('queueCountBadge');
+    const batchSummaryFooter = document.getElementById('batchSummaryFooter');
+    const batchTotalFiles = document.getElementById('batchTotalFiles');
+    const batchTotalTokens = document.getElementById('batchTotalTokens');
+    const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
+    const clearQueueBtn = document.getElementById('clearQueueBtn');
+
+    const viewerEmptyState = document.getElementById('viewerEmptyState');
+    const tabRawView = document.getElementById('tabRawView');
+    const tabPreviewView = document.getElementById('tabPreviewView');
+    const tabStatsView = document.getElementById('tabStatsView');
+    const rawCodeContainer = document.getElementById('rawCodeContainer');
+    const renderedMarkdownContainer = document.getElementById('renderedMarkdownContainer');
+    const activeDocTitle = document.getElementById('activeDocTitle');
+    const copyMarkdownBtn = document.getElementById('copyMarkdownBtn');
+    const copyBtnLabel = document.getElementById('copyBtnLabel');
+    const downloadSingleBtn = document.getElementById('downloadSingleBtn');
+
+    // Options checkboxes
+    const optFrontmatter = document.getElementById('optFrontmatter');
+    const optMarkers = document.getElementById('optMarkers');
+    const optCleanWhitespace = document.getElementById('optCleanWhitespace');
+
+    // Utility: Toast Notification (replaces alert)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Utility: Clipboard Copy with execCommand fallback
+    function copyTextToClipboard(text, onSuccess) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) onSuccess();
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => showToast('Failed to copy to clipboard', 'error'));
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Utility: Format Bytes
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    // Utility: File Extension & Badge Styling
+    function getFileMeta(filename) {
+      const ext = (filename.split('.').pop() || '').toLowerCase();
+      const map = {
+        pdf:  { label: 'PDF',  badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20', icon: '📕' },
+        docx: { label: 'DOCX', badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20', icon: '📄' },
+        xlsx: { label: 'XLSX', badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20', icon: '📗' },
+        xls:  { label: 'XLS',  badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20', icon: '📗' },
+        pptx: { label: 'PPTX', badge: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20', icon: '📊' },
+        html: { label: 'HTML', badge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20', icon: '🌐' },
+        htm:  { label: 'HTM',  badge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20', icon: '🌐' },
+        csv:  { label: 'CSV',  badge: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20', icon: '📋' },
+        json: { label: 'JSON', badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20', icon: '🔧' },
+        xml:  { label: 'XML',  badge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20', icon: '🗂️' },
+        txt:  { label: 'TXT',  badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20', icon: '📝' },
+        md:   { label: 'MD',   badge: 'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20', icon: '⬇️' },
+      };
+      return {
+        ext,
+        ...(map[ext] || { label: ext.toUpperCase() || 'FILE', badge: 'bg-slate-500/10 text-slate-500 border-slate-500/20', icon: '📁' })
+      };
+    }
+
+    // Create configured TurndownService instance
+    function createTurndown() {
+      const td = new TurndownService({
+        headingStyle: 'atx',
+        hr: '---',
+        bulletListMarker: '-',
+        codeBlockStyle: 'fenced'
+      });
+      if (window.turndownPluginGfm && turndownPluginGfm.gfm) {
+        td.use(turndownPluginGfm.gfm);
+      }
+      return td;
+    }
+
+    // =========================================================================
+    // CLIENT-SIDE PARSERS FOR EACH FILE FORMAT
+    // =========================================================================
+
+    // 1. PDF Parser (via pdf.js)
+    async function parsePdfBuffer(arrayBuffer, includeMarkers) {
+      const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+      const pdf = await loadingTask.promise;
+      const pagesOut = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        
+        // Reconstruct lines based on Y coordinates
+        const linesMap = [];
+        for (const item of textContent.items) {
+          if (!item.str || !item.str.trim()) continue;
+          const y = Math.round(item.transform[5]);
+          const x = item.transform[4];
+          const fontSize = Math.abs(item.transform[0]) || 12;
+
+          let lineObj = linesMap.find(l => Math.abs(l.y - y) <= 4);
+          if (!lineObj) {
+            lineObj = { y, items: [], maxFont: fontSize };
+            linesMap.push(lineObj);
+          }
+          lineObj.items.push({ x, str: item.str });
+          if (fontSize > lineObj.maxFont) lineObj.maxFont = fontSize;
+        }
+
+        // Sort top-to-bottom (higher Y is higher on page in PDF coordinate space)
+        linesMap.sort((a, b) => b.y - a.y);
+
+        const pageLines = linesMap.map(line => {
+          line.items.sort((a, b) => a.x - b.x);
+          const joined = line.items.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim();
+          // Heuristic heading detection based on font size
+          if (line.maxFont >= 18 && joined.length < 120) return `## ${joined}`;
+          if (line.maxFont >= 14.5 && joined.length < 120) return `### ${joined}`;
+          return joined;
+        });
+
+        const pageText = pageLines.join('\n\n');
+        if (pageText.trim()) {
+          if (includeMarkers) {
+            pagesOut.push(`## Page ${pageNum}\n\n${pageText}`);
+          } else {
+            pagesOut.push(pageText);
+          }
+        }
+      }
+
+      return pagesOut.join('\n\n---\n\n') || '_No extractable text found in PDF._';
+    }
+
+    // 2. Word (.docx) Parser (via Mammoth.js + Turndown)
+    async function parseDocxBuffer(arrayBuffer) {
+      const result = await mammoth.convertToHtml({ arrayBuffer });
+      const td = createTurndown();
+      const md = td.turndown(result.value || '');
+      return md || '_Empty DOCX document._';
+    }
+
+    // 3. Excel (.xlsx / .xls) & CSV Parser (via SheetJS)
+    async function parseSpreadsheetBuffer(arrayBuffer, includeMarkers) {
+      const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+      const sheetSections = [];
+
+      for (const sheetName of workbook.SheetNames) {
+        const worksheet = workbook.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+        const nonEmptyRows = rows.filter(r => r.some(cell => String(cell).trim() !== ''));
+
+        if (nonEmptyRows.length === 0) continue;
+
+        const maxCols = Math.max(...nonEmptyRows.map(r => r.length));
+        const normalizedRows = nonEmptyRows.map(r => {
+          const padded = [];
+          for (let c = 0; c < maxCols; c++) {
+            const val = r[c] !== undefined && r[c] !== null ? String(r[c]) : '';
+            padded.push(val.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim());
+          }
+          return padded;
+        });
+
+        const header = normalizedRows[0];
+        const separator = header.map(() => '---');
+        const bodyRows = normalizedRows.slice(1);
+
+        const mdTable = [
+          `| ${header.join(' | ')} |`,
+          `| ${separator.join(' | ')} |`,
+          ...bodyRows.map(r => `| ${r.join(' | ')} |`)
+        ].join('\n');
+
+        if (includeMarkers) {
+          sheetSections.push(`## Sheet: ${sheetName}\n\n${mdTable}`);
+        } else {
+          sheetSections.push(mdTable);
+        }
+      }
+
+      return sheetSections.join('\n\n---\n\n') || '_No tabular data found in workbook._';
+    }
+
+    // 4. PowerPoint (.pptx) Parser (via JSZip + DOMParser on slide XMLs)
+    async function parsePptxBuffer(arrayBuffer, includeMarkers) {
+      const zip = await JSZip.loadAsync(arrayBuffer);
+      const slidePaths = Object.keys(zip.files)
+        .filter(name => /^ppt\/slides\/slide\d+\.xml$/.test(name))
+        .sort((a, b) => {
+          const numA = parseInt(a.match(/slide(\d+)\.xml/)[1], 10);
+          const numB = parseInt(b.match(/slide(\d+)\.xml/)[1], 10);
+          return numA - numB;
+        });
+
+      const parser = new DOMParser();
+      const slidesMd = [];
+
+      for (let idx = 0; idx < slidePaths.length; idx++) {
+        const slidePath = slidePaths[idx];
+        const slideNum = idx + 1;
+        const xmlStr = await zip.files[slidePath].async('string');
+        const doc = parser.parseFromString(xmlStr, 'application/xml');
+
+        // Extract shapes (<p:sp>) in order
+        const paragraphsOut = [];
+        let slideTitle = '';
+        const spNodes = doc.getElementsByTagName('p:sp');
+
+        for (let i = 0; i < spNodes.length; i++) {
+          const sp = spNodes[i];
+          const ph = sp.getElementsByTagName('p:ph')[0];
+          const phType = ph ? ph.getAttribute('type') : null;
+          const isTitle = phType === 'title' || phType === 'ctrTitle';
+
+          const pNodes = sp.getElementsByTagName('a:p');
+          for (let pIdx = 0; pIdx < pNodes.length; pIdx++) {
+            const pNode = pNodes[pIdx];
+            const tNodes = pNode.getElementsByTagName('a:t');
+            let lineText = '';
+            for (let tIdx = 0; tIdx < tNodes.length; tIdx++) {
+              lineText += tNodes[tIdx].textContent || '';
+            }
+            lineText = lineText.trim();
+            if (!lineText) continue;
+
+            if (isTitle && !slideTitle) {
+              slideTitle = lineText;
+            } else {
+              const pPr = pNode.getElementsByTagName('a:pPr')[0];
+              const lvl = pPr && pPr.getAttribute('lvl') ? parseInt(pPr.getAttribute('lvl'), 10) : 0;
+              const indent = '  '.repeat(Math.max(0, lvl));
+              paragraphsOut.push(`${indent}- ${lineText}`);
+            }
+          }
+        }
+
+        // Also extract PowerPoint native tables (<a:tbl>) if present
+        const tblNodes = doc.getElementsByTagName('a:tbl');
+        for (let t = 0; t < tblNodes.length; t++) {
+          const trNodes = tblNodes[t].getElementsByTagName('a:tr');
+          const tableRows = [];
+          for (let r = 0; r < trNodes.length; r++) {
+            const tcNodes = trNodes[r].getElementsByTagName('a:tc');
+            const rowCells = [];
+            for (let c = 0; c < tcNodes.length; c++) {
+              const tTexts = Array.from(tcNodes[c].getElementsByTagName('a:t')).map(n => n.textContent).join(' ').trim();
+              rowCells.push(tTexts.replace(/\|/g, '\\|'));
+            }
+            if (rowCells.length) tableRows.push(rowCells);
+          }
+          if (tableRows.length > 0) {
+            const header = tableRows[0];
+            const sep = header.map(() => '---');
+            const mdTbl = [
+              `| ${header.join(' | ')} |`,
+              `| ${sep.join(' | ')} |`,
+              ...tableRows.slice(1).map(r => `| ${r.join(' | ')} |`)
+            ].join('\n');
+            paragraphsOut.push('\n' + mdTbl);
+          }
+        }
+
+        // Check for speaker notes (ppt/notesSlides/notesSlide{N}.xml)
+        const notesPath = `ppt/notesSlides/notesSlide${slideNum}.xml`;
+        let notesText = '';
+        if (zip.files[notesPath]) {
+          const notesXml = await zip.files[notesPath].async('string');
+          const notesDoc = parser.parseFromString(notesXml, 'application/xml');
+          const noteTexts = Array.from(notesDoc.getElementsByTagName('a:t'))
+            .map(n => n.textContent.trim())
+            .filter(t => t && !/^\d+$/.test(t));
+          if (noteTexts.length > 0) {
+            notesText = `\n> **Speaker Notes:** ${noteTexts.join(' ')}`;
+          }
+        }
+
+        const headerStr = includeMarkers
+          ? `## Slide ${slideNum}${slideTitle ? `: ${slideTitle}` : ''}`
+          : (slideTitle ? `### ${slideTitle}` : '');
+
+        const block = [headerStr, paragraphsOut.join('\n'), notesText].filter(Boolean).join('\n\n');
+        if (block.trim()) slidesMd.push(block);
+      }
+
+      return slidesMd.join('\n\n---\n\n') || '_No slides found in PPTX._';
+    }
+
+    // 5. HTML, JSON, XML, TXT Parsers
+    function parseTextBasedContent(text, ext) {
+      if (ext === 'html' || ext === 'htm') {
+        const td = createTurndown();
+        return td.turndown(text);
+      }
+      if (ext === 'json') {
+        try {
+          const parsed = JSON.parse(text);
+          return '```json\n' + JSON.stringify(parsed, null, 2) + '\n```';
+        } catch {
+          return '```json\n' + text + '\n```';
+        }
+      }
+      if (ext === 'xml') {
+        return '```xml\n' + text.trim() + '\n```';
+      }
+      return text;
+    }
+
+    // Assemble Final Markdown with Options & Compute Metrics
+    function assembleMarkdown(docItem) {
+      let body = docItem.rawBody || '';
+
+      if (state.options.cleanWhitespace) {
+        body = body
+          .replace(/[ \t]+$/gm, '')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+
+      // Compute stats on body first
+      const charCount = body.length;
+      const wordCount = body.trim() ? body.trim().split(/\s+/).length : 0;
+      const estTokens = Math.ceil(charCount / 4);
+
+      let finalMd = body;
+      if (state.options.frontmatter) {
+        const safeName = docItem.name.replace(/"/g, '\\"');
+        const frontmatterBlock = [
+          '---',
+          `source_file: "${safeName}"`,
+          `file_type: "${docItem.ext.toUpperCase()}"`,
+          `file_size: "${formatBytes(docItem.size)}"`,
+          `word_count: ${wordCount}`,
+          `estimated_tokens: ${estTokens}`,
+          `converted_by: "MarkItDown Studio"`,
+          '---',
+          ''
+        ].join('\n');
+        finalMd = frontmatterBlock + '\n' + body;
+      }
+
+      const totalChars = finalMd.length;
+      const totalWords = finalMd.trim() ? finalMd.trim().split(/\s+/).length : 0;
+      const totalTokens = Math.ceil(totalChars / 4);
+      const totalLines = finalMd ? finalMd.split('\n').length : 0;
+      const headingsCount = (finalMd.match(/^#{1,6}\s+.+$/gm) || []).length;
+      const tablesCount = (finalMd.match(/^\|[\s:-]+\|/gm) || []).length;
+
+      docItem.markdown = finalMd;
+      docItem.stats = {
+        chars: totalChars,
+        words: totalWords,
+        tokens: totalTokens,
+        lines: totalLines,
+        headings: headingsCount,
+        tables: tablesCount
+      };
+    }
+
+    // Core File Conversion Pipeline
+    async function processFileObject(fileObj) {
+      const id = 'doc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const meta = getFileMeta(fileObj.name);
+
+      const docItem = {
+        id,
+        name: fileObj.name,
+        size: fileObj.size,
+        ext: meta.ext,
+        status: 'processing',
+        errorMsg: null,
+        rawBody: '',
+        markdown: '',
+        stats: { chars: 0, words: 0, tokens: 0, lines: 0, headings: 0, tables: 0 },
+        fileBlob: fileObj
+      };
+
+      state.files.unshift(docItem);
+      if (!state.selectedId) state.selectedId = id;
+      renderQueue();
+      renderViewer();
+
+      try {
+        const buffer = await fileObj.arrayBuffer();
+        let rawMarkdown = '';
+
+        switch (meta.ext) {
+          case 'pdf':
+            rawMarkdown = await parsePdfBuffer(buffer, state.options.markers);
+            break;
+          case 'docx':
+            rawMarkdown = await parseDocxBuffer(buffer);
+            break;
+          case 'xlsx':
+          case 'xls':
+          case 'csv':
+            rawMarkdown = await parseSpreadsheetBuffer(buffer, state.options.markers);
+            break;
+          case 'pptx':
+            rawMarkdown = await parsePptxBuffer(buffer, state.options.markers);
+            break;
+          case 'html':
+          case 'htm':
+          case 'json':
+          case 'xml':
+          case 'txt':
+          case 'md': {
+            const decoder = new TextDecoder('utf-8');
+            rawMarkdown = parseTextBasedContent(decoder.decode(buffer), meta.ext);
+            break;
+          }
+          default:
+            throw new Error(`Unsupported file extension ".${meta.ext}".`);
+        }
+
+        docItem.rawBody = rawMarkdown;
+        docItem.status = 'done';
+        assembleMarkdown(docItem);
+      } catch (err) {
+        console.error('Conversion error:', err);
+        docItem.status = 'error';
+        docItem.errorMsg = err.message || 'Failed to parse document';
+      }
+
+      renderQueue();
+      if (state.selectedId === id) {
+        renderViewer();
+      }
+    }
+
+    // Re-run parsing if section markers option changes, or reassemble for frontmatter/whitespace
+    async function refreshAllDocuments(reparseNeeded = false) {
+      for (const doc of state.files) {
+        if (doc.status !== 'done') continue;
+        if (reparseNeeded && doc.fileBlob) {
+          const buffer = await doc.fileBlob.arrayBuffer();
+          if (doc.ext === 'pdf') doc.rawBody = await parsePdfBuffer(buffer, state.options.markers);
+          else if (['xlsx', 'xls', 'csv'].includes(doc.ext)) doc.rawBody = await parseSpreadsheetBuffer(buffer, state.options.markers);
+          else if (doc.ext === 'pptx') doc.rawBody = await parsePptxBuffer(buffer, state.options.markers);
+        }
+        assembleMarkdown(doc);
+      }
+      renderQueue();
+      renderViewer();
+    }
+
+    // =========================================================================
+    // SAMPLE DEMO FILES GENERATOR (Real Binary DOCX, PPTX, XLSX, PDF)
+    // =========================================================================
+    async function loadSampleDocument(type) {
+      try {
+        if (type === 'xlsx') {
+          const wb = XLSX.utils.book_new();
+          const q4Data = [
+            ['Region', 'Product Line', 'Units Sold', 'Revenue ($)', 'YoY Growth'],
+            ['North America', 'Cloud Enterprise', 1420, 4260000, '+24.5%'],
+            ['Europe (EMEA)', 'Cloud Enterprise', 980, 2940000, '+18.2%'],
+            ['Asia-Pacific', 'AI Copilot Suite', 1650, 3300000, '+41.0%'],
+            ['Latin America', 'Core Analytics', 540, 810000, '+12.8%'],
+            ['Total', 'All Lines', 4590, 11310000, '+26.4%']
+          ];
+          const ws1 = XLSX.utils.aoa_to_sheet(q4Data);
+          XLSX.utils.book_append_sheet(wb, ws1, 'Q4_Revenue_Summary');
+
+          const kpiData = [
+            ['Metric', 'Target', 'Actual', 'Status'],
+            ['Net Dollar Retention', '115%', '122%', 'Exceeds'],
+            ['Gross Margin', '78%', '81.4%', 'Exceeds'],
+            ['Customer Acquisition Cost', '$4,200', '$3,890', 'On Track']
+          ];
+          const ws2 = XLSX.utils.aoa_to_sheet(kpiData);
+          XLSX.utils.book_append_sheet(wb, ws2, 'SaaS_KPIs');
+
+          const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+          const file = new File([out], 'Sales_Data_Q4.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          await processFileObject(file);
+          showToast('Loaded sample Sales_Data_Q4.xlsx', 'success');
+        }
+        else if (type === 'pptx') {
+          const zip = new JSZip();
+          const slide1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+              <p:cSld><p:spTree>
+                <p:sp><p:nvSpPr><p:nvPr><p:ph type="ctrTitle"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>Q4 Product &amp; AI Strategy Deck</a:t></a:r></a:p></p:txBody></p:sp>
+                <p:sp><p:nvSpPr><p:nvPr/></p:nvSpPr><p:txBody>
+                  <a:p><a:r><a:t>Executive Briefing for Board of Directors</a:t></a:r></a:p>
+                  <a:p><a:r><a:t>Prepared by Product Engineering &amp; Applied AI Team</a:t></a:r></a:p>
+                </p:txBody></p:sp>
+              </p:spTree></p:cSld>
+            </p:sld>`;
+
+          const slide2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+              <p:cSld><p:spTree>
+                <p:sp><p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>Key Architectural Milestones</a:t></a:r></a:p></p:txBody></p:sp>
+                <p:sp><p:nvSpPr><p:nvPr/></p:nvSpPr><p:txBody>
+                  <a:p><a:pPr lvl="0"/><a:r><a:t>Unified RAG Ingestion Pipeline</a:t></a:r></a:p>
+                  <a:p><a:pPr lvl="1"/><a:r><a:t>Converts PDF, Word, Excel, and PowerPoint into structured Markdown</a:t></a:r></a:p>
+                  <a:p><a:pPr lvl="1"/><a:r><a:t>Reduces LLM token overhead by 38% compared to raw HTML/XML</a:t></a:r></a:p>
+                  <a:p><a:pPr lvl="0"/><a:r><a:t>Zero-Latency Client Processing</a:t></a:r></a:p>
+                  <a:p><a:pPr lvl="1"/><a:r><a:t>Browser-native WebAssembly &amp; JS parsers ensure strict data privacy</a:t></a:r></a:p>
+                </p:txBody></p:sp>
+              </p:spTree></p:cSld>
+            </p:sld>`;
+
+          const notes2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+              <p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>Emphasize that Markdown preserves heading hierarchy and tables for downstream semantic chunking.</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld>
+            </p:notes>`;
+
+          zip.file('ppt/slides/slide1.xml', slide1Xml);
+          zip.file('ppt/slides/slide2.xml', slide2Xml);
+          zip.file('ppt/notesSlides/notesSlide2.xml', notes2Xml);
+
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const file = new File([blob], 'Q4_Pitch_Deck.pptx', { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+          await processFileObject(file);
+          showToast('Loaded sample Q4_Pitch_Deck.pptx', 'success');
+        }
+        else if (type === 'docx') {
+          // Construct a valid minimal OOXML .docx archive using JSZip
+          const zip = new JSZip();
+          zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+              <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+              <Default Extension="xml" ContentType="application/xml"/>
+              <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+            </Types>`);
+          zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+              <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+            </Relationships>`);
+          zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+              <w:body>
+                <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Annual Financial &amp; Operations Report</w:t></w:r></w:p>
+                <w:p><w:r><w:t>Fiscal Year 2026 demonstrated record enterprise adoption across cloud infrastructure and AI developer tooling.</w:t></w:r></w:p>
+                <w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>1. Executive Highlights</w:t></w:r></w:p>
+                <w:p><w:r><w:t>Total Annual Recurring Revenue (ARR) reached $48.2M, representing a 31% year-over-year expansion driven by multi-year enterprise contracts.</w:t></w:r></w:p>
+                <w:tbl>
+                  <w:tr>
+                    <w:tc><w:p><w:r><w:t>Department</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>Budget Allocation</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>YoY Efficiency</w:t></w:r></w:p></w:tc>
+                  </w:tr>
+                  <w:tr>
+                    <w:tc><w:p><w:r><w:t>R&amp;D / AI Systems</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>$14.5M</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>+19.4%</w:t></w:r></w:p></w:tc>
+                  </w:tr>
+                  <w:tr>
+                    <w:tc><w:p><w:r><w:t>Cloud Infrastructure</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>$8.2M</w:t></w:r></w:p></w:tc>
+                    <w:tc><w:p><w:r><w:t>+27.1%</w:t></w:r></w:p></w:tc>
+                  </w:tr>
+                </w:tbl>
+                <w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>2. Strategic Outlook</w:t></w:r></w:p>
+                <w:p><w:r><w:t>Management anticipates continued margin expansion as automated document intelligence workflows scale across global customers.</w:t></w:r></w:p>
+              </w:body>
+            </w:document>`);
+
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const file = new File([blob], 'Financial_Report_2026.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+          await processFileObject(file);
+          showToast('Loaded sample Financial_Report_2026.docx', 'success');
+        }
+        else if (type === 'pdf') {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+          doc.setFontSize(20);
+          doc.text('Structured Markdown for LLM Ingestion', 20, 25);
+          doc.setFontSize(11);
+          doc.text('Authors: Applied AI Systems Research Group | 2026', 20, 35);
+          doc.setFontSize(15);
+          doc.text('1. Abstract', 20, 50);
+          doc.setFontSize(11);
+          doc.text('Large Language Models exhibit significantly higher retrieval accuracy when semi-structured', 20, 60);
+          doc.text('documents (PDF, DOCX, PPTX, XLSX) are normalized into clean Markdown syntax.', 20, 67);
+          doc.text('Markdown preserves structural hierarchy, pipe tables, and list nesting with minimal tokens.', 20, 74);
+
+          doc.addPage();
+          doc.setFontSize(15);
+          doc.text('2. Benchmark Evaluation Results', 20, 25);
+          doc.setFontSize(11);
+          doc.text('Across 1,200 enterprise documents, Markdown conversion improved RAG QA F1 scores by 14.2%', 20, 35);
+          doc.text('while cutting average context token consumption by 34.8% compared to raw XML extraction.', 20, 42);
+
+          const pdfBlob = doc.output('blob');
+          const file = new File([pdfBlob], 'AI_Research_Paper.pdf', { type: 'application/pdf' });
+          await processFileObject(file);
+          showToast('Loaded sample AI_Research_Paper.pdf', 'success');
+        }
+      } catch (err) {
+        showToast('Could not generate sample file: ' + err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // UI RENDERING FUNCTIONS
+    // =========================================================================
+
+    function renderQueue() {
+      const count = state.files.length;
+      queueCountBadge.textContent = count;
+
+      if (count === 0) {
+        emptyQueueState.classList.remove('hidden');
+        batchSummaryFooter.classList.add('hidden');
+        downloadAllZipBtn.disabled = true;
+        clearQueueBtn.disabled = true;
+        // Remove all file cards
+        Array.from(fileQueueList.children).forEach(child => {
+          if (child.id !== 'emptyQueueState') child.remove();
+        });
+        return;
+      }
+
+      emptyQueueState.classList.add('hidden');
+      batchSummaryFooter.classList.remove('hidden');
+      const doneFiles = state.files.filter(f => f.status === 'done');
+      downloadAllZipBtn.disabled = doneFiles.length === 0;
+      clearQueueBtn.disabled = false;
+
+      const totalTokens = doneFiles.reduce((acc, f) => acc + (f.stats?.tokens || 0), 0);
+      batchTotalFiles.textContent = `${doneFiles.length}/${count} converted`;
+      batchTotalTokens.textContent = `${totalTokens.toLocaleString()} tokens total`;
+
+      // Rebuild list
+      Array.from(fileQueueList.children).forEach(child => {
+        if (child.id !== 'emptyQueueState') child.remove();
+      });
+
+      state.files.forEach(doc => {
+        const meta = getFileMeta(doc.name);
+        const isSelected = doc.id === state.selectedId;
+
+        const card = document.createElement('div');
+        card.className = `group relative p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+          isSelected
+            ? 'bg-brand-50/80 dark:bg-brand-950/35 border-brand-500/60 shadow-sm'
+            : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+        }`;
+
+        card.onclick = () => {
+          state.selectedId = doc.id;
+          renderQueue();
+          renderViewer();
+        };
+
+        let statusHtml = '';
+        if (doc.status === 'processing') {
+          statusHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+            <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+            Parsing...
+          </span>`;
+        } else if (doc.status === 'error') {
+          statusHtml = `<span class="text-[11px] font-medium text-rose-600 dark:text-rose-400 truncate max-w-[160px]" title="${doc.errorMsg}">Error: ${doc.errorMsg}</span>`;
+        } else {
+          statusHtml = `<span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            ${doc.stats.words.toLocaleString()}w · <span class="text-brand-600 dark:text-brand-400 font-medium">${doc.stats.tokens.toLocaleString()} tok</span>
+          </span>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="w-9 h-9 rounded-lg border flex flex-col items-center justify-center shrink-0 ${meta.badge}">
+              <span class="text-sm leading-none">${meta.icon}</span>
+              <span class="text-[9px] font-bold tracking-tight mt-0.5">${meta.label}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate" title="${doc.name}">${doc.name}</div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[11px] text-slate-400">${formatBytes(doc.size)}</span>
+                <span class="text-slate-300 dark:text-slate-700">•</span>
+                ${statusHtml}
+              </div>
+            </div>
+          </div>
+          <button class="remove-doc-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all" title="Remove file">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        `;
+
+        card.querySelector('.remove-doc-btn').onclick = (e) => {
+          e.stopPropagation();
+          state.files = state.files.filter(f => f.id !== doc.id);
+          if (state.selectedId === doc.id) {
+            state.selectedId = state.files.length > 0 ? state.files[0].id : null;
+          }
+          renderQueue();
+          renderViewer();
+        };
+
+        fileQueueList.appendChild(card);
+      });
+    }
+
+    // Syntax highlight raw markdown lines safely
+    function renderHighlightedMarkdown(mdText) {
+      rawCodeContainer.innerHTML = '';
+      const lines = mdText.split('\n');
+      const frag = document.createDocumentFragment();
+      let inFrontmatter = false;
+      let inCodeFence = false;
+
+      lines.forEach((line, idx) => {
+        if (idx === 0 && line.trim() === '---') {
+          inFrontmatter = true;
+        } else if (inFrontmatter && line.trim() === '---') {
+          inFrontmatter = false;
+        } else if (line.trim().startsWith('```')) {
+          inCodeFence = !inCodeFence;
+        }
+
+        const row = document.createElement('div');
+        row.className = 'code-line';
+
+        const num = document.createElement('span');
+        num.className = 'line-num';
+        num.textContent = idx + 1;
+
+        const content = document.createElement('span');
+        content.className = 'line-content';
+
+        if (inFrontmatter || (idx === 0 && line.trim() === '---') || (line.trim() === '---' && idx < 12)) {
+          content.classList.add('text-purple-600', 'dark:text-purple-400');
+        } else if (inCodeFence || line.trim().startsWith('```')) {
+          content.classList.add('text-amber-600', 'dark:text-amber-300');
+        } else if (/^#{1,6}\s/.test(line)) {
+          content.classList.add('font-bold', 'text-brand-600', 'dark:text-brand-400');
+        } else if (line.trim().startsWith('|')) {
+          content.classList.add('text-emerald-700', 'dark:text-emerald-400');
+        } else if (line.trim().startsWith('>')) {
+          content.classList.add('italic', 'text-slate-500', 'dark:text-slate-400');
+        } else if (/^\s*[-*+]\s/.test(line) || /^\s*\d+\.\s/.test(line)) {
+          content.classList.add('text-sky-700', 'dark:text-sky-300');
+        }
+
+        content.textContent = line || ' ';
+        row.appendChild(num);
+        row.appendChild(content);
+        frag.appendChild(row);
+      });
+
+      rawCodeContainer.appendChild(frag);
+    }
+
+    function renderViewer() {
+      const selectedDoc = state.files.find(f => f.id === state.selectedId);
+
+      // Update Tab Pills styling
+      document.querySelectorAll('.viewer-tab').forEach(btn => {
+        const isTabActive = btn.dataset.tab === state.activeTab;
+        if (isTabActive) {
+          btn.className = 'viewer-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+        } else {
+          btn.className = 'viewer-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      if (!selectedDoc || selectedDoc.status !== 'done') {
+        viewerEmptyState.classList.remove('hidden');
+        tabRawView.classList.add('hidden');
+        tabPreviewView.classList.add('hidden');
+        tabStatsView.classList.add('hidden');
+        copyMarkdownBtn.disabled = true;
+        downloadSingleBtn.disabled = true;
+        activeDocTitle.textContent = '';
+
+        if (selectedDoc && selectedDoc.status === 'error') {
+          viewerEmptyState.querySelector('h4').textContent = 'Conversion Error';
+          viewerEmptyState.querySelector('p').textContent = selectedDoc.errorMsg;
+        } else if (selectedDoc && selectedDoc.status === 'processing') {
+          viewerEmptyState.querySelector('h4').textContent = `Converting ${selectedDoc.name}...`;
+          viewerEmptyState.querySelector('p').textContent = 'Extracting text, structure, and tables client-side.';
+        } else {
+          viewerEmptyState.querySelector('h4').textContent = 'Ready to Convert Documents';
+          viewerEmptyState.querySelector('p').textContent = 'Select or drop a PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, or text file to inspect its clean Markdown output and LLM token footprint.';
+        }
+        return;
+      }
+
+      viewerEmptyState.classList.add('hidden');
+      copyMarkdownBtn.disabled = false;
+      downloadSingleBtn.disabled = false;
+      activeDocTitle.textContent = selectedDoc.name.replace(/\.[^.]+$/, '') + '.md';
+
+      // Show active tab
+      tabRawView.classList.toggle('hidden', state.activeTab !== 'raw');
+      tabPreviewView.classList.toggle('hidden', state.activeTab !== 'preview');
+      tabStatsView.classList.toggle('hidden', state.activeTab !== 'stats');
+
+      if (state.activeTab === 'raw') {
+        renderHighlightedMarkdown(selectedDoc.markdown);
+      } else if (state.activeTab === 'preview') {
+        // Strip YAML frontmatter for clean visual preview
+        const previewSource = selectedDoc.markdown.replace(/^---[\s\S]*?---\n+/, '');
+        const dirtyHtml = marked.parse(previewSource);
+        renderedMarkdownContainer.innerHTML = DOMPurify.sanitize(dirtyHtml);
+      } else if (state.activeTab === 'stats') {
+        const s = selectedDoc.stats;
+        document.getElementById('statTokens').textContent = s.tokens.toLocaleString();
+        document.getElementById('statWords').textContent = s.words.toLocaleString();
+        document.getElementById('statChars').textContent = s.chars.toLocaleString();
+        document.getElementById('statLines').textContent = s.lines.toLocaleString();
+        document.getElementById('statHeadings').textContent = s.headings.toLocaleString();
+        document.getElementById('statTables').textContent = s.tables.toLocaleString();
+
+        const pct = Math.min(100, (s.tokens / 128000) * 100);
+        document.getElementById('contextPctLabel').textContent = pct.toFixed(2) + '%';
+        document.getElementById('contextProgressBar').style.width = Math.max(pct, 1) + '%';
+        document.getElementById('sourceMetaDetails').textContent =
+          `Source: ${selectedDoc.name} (${formatBytes(selectedDoc.size)}) → Output: ${(selectedDoc.markdown.length / 1024).toFixed(1)} KB Markdown`;
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INTERACTIONS
+    // =========================================================================
+
+    // Drag & Drop Events
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.add('border-brand-500', 'bg-brand-50/60', 'dark:bg-brand-950/30');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropZone.classList.remove('border-brand-500', 'bg-brand-50/60', 'dark:bg-brand-950/30');
+      });
+    });
+
+    dropZone.addEventListener('drop', async e => {
+      const files = Array.from(e.dataTransfer.files || []);
+      if (files.length === 0) return;
+      for (const file of files) {
+        await processFileObject(file);
+      }
+      showToast(`Processed ${files.length} file${files.length > 1 ? 's' : ''}`, 'success');
+    });
+
+    fileInput.addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      for (const file of files) {
+        await processFileObject(file);
+      }
+      fileInput.value = '';
+    });
+
+    // Sample Buttons
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadSampleDocument(btn.dataset.sample));
+    });
+
+    // Conversion Options Toggles
+    optFrontmatter.addEventListener('change', e => {
+      state.options.frontmatter = e.target.checked;
+      refreshAllDocuments(false);
+    });
+    optMarkers.addEventListener('change', e => {
+      state.options.markers = e.target.checked;
+      refreshAllDocuments(true);
+    });
+    optCleanWhitespace.addEventListener('change', e => {
+      state.options.cleanWhitespace = e.target.checked;
+      refreshAllDocuments(false);
+    });
+
+    // Output Viewer Tab Switching
+    document.querySelectorAll('.viewer-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        renderViewer();
+      });
+    });
+
+    // Copy Markdown Button
+    copyMarkdownBtn.addEventListener('click', () => {
+      const selectedDoc = state.files.find(f => f.id === state.selectedId);
+      if (!selectedDoc || !selectedDoc.markdown) return;
+      copyTextToClipboard(selectedDoc.markdown, () => {
+        copyBtnLabel.textContent = 'Copied!';
+        showToast('Markdown copied to clipboard', 'success');
+        setTimeout(() => { copyBtnLabel.textContent = 'Copy MD'; }, 1800);
+      });
+    });
+
+    // Download Single .md Button
+    downloadSingleBtn.addEventListener('click', () => {
+      const selectedDoc = state.files.find(f => f.id === state.selectedId);
+      if (!selectedDoc || !selectedDoc.markdown) return;
+      const mdFilename = selectedDoc.name.replace(/\.[^.]+$/, '') + '.md';
+      const blob = new Blob([selectedDoc.markdown], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = mdFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${mdFilename}`, 'success');
+    });
+
+    // Download All as ZIP Button
+    downloadAllZipBtn.addEventListener('click', async () => {
+      const doneFiles = state.files.filter(f => f.status === 'done');
+      if (doneFiles.length === 0) return;
+
+      const zip = new JSZip();
+      const usedNames = new Set();
+
+      doneFiles.forEach(doc => {
+        let baseName = doc.name.replace(/\.[^.]+$/, '') + '.md';
+        let counter = 1;
+        while (usedNames.has(baseName)) {
+          baseName = `${doc.name.replace(/\.[^.]+$/, '')}_${counter++}.md`;
+        }
+        usedNames.add(baseName);
+        zip.file(baseName, doc.markdown);
+      });
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `markitdown_export_${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${doneFiles.length} Markdown files as ZIP`, 'success');
+    });
+
+    // Clear Queue Button
+    clearQueueBtn.addEventListener('click', () => {
+      state.files = [];
+      state.selectedId = null;
+      renderQueue();
+      renderViewer();
+      showToast('Queue cleared', 'info');
+    });
+
+    // Theme Toggle
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Python CLI & Server Modal Controls
+    const cliModal = document.getElementById('cliModal');
+    const openCliModal = () => {
+      cliModal.classList.remove('hidden');
+      cliModal.classList.add('flex');
+    };
+    const closeCliModal = () => {
+      cliModal.classList.add('hidden');
+      cliModal.classList.remove('flex');
+    };
+
+    document.getElementById('openCliModalBtn').addEventListener('click', openCliModal);
+    document.getElementById('closeCliModalBtn').addEventListener('click', closeCliModal);
+    document.getElementById('closeCliModalBtn2').addEventListener('click', closeCliModal);
+    cliModal.addEventListener('click', e => {
+      if (e.target === cliModal) closeCliModal();
+    });
+
+    // Modal Code Copy Buttons
+    document.querySelectorAll('.copy-snippet-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = document.getElementById(btn.dataset.copyTarget);
+        if (!pre) return;
+        copyTextToClipboard(pre.textContent, () => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          showToast('Snippet copied to clipboard', 'success');
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      });
+    });
+
+    // Initial Render
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQueue();
+      renderViewer();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+# GoInfo
+
+> GoInfo (goinfo.info) is a free, independent, nonprofit public-service information website about study and careers, immigration and visas, automotive and electric-vehicle (Auto & EV) education by country, and free everyday browser tools. It explains what official government, regulator, and university sources say, cites those sources, dates research pages with a "last checked" stamp, takes no paid placements, and does not sell immigration, admissions, or placement services. GoInfo v2.0 · December 2026 — An initiative and project of Iqbal Sons. This file was last updated on 2026-12-15.
+
+## About GoInfo
+
+- GoInfo helps readers understand official rules and realistic pathways for study, careers, and immigration, and where to verify the facts for themselves.
+- GoInfo is independent: it does not take referral fees or paid placements, and does not recommend a college, agent, programme, visa, or immigration pathway because someone paid for placement.
+- GoInfo is not a law firm, a licensed immigration consultant, a college recruiter, or a government office. Nothing on the website is legal, immigration, financial, or academic advice, and GoInfo cannot assess a person's eligibility or file an application for them.
+- "Nonprofit / public-service" describes how GoInfo is run as a public-service project; it is not a claim of charitable registration in any particular country.
+- Research guides link to official government, regulator, and university pages and show "last checked" dates where applicable. Official sources always take precedence over GoInfo summaries.
+- Audience context: readers researching study, career, and immigration pathways, including Pakistan, Kuwait, and GCC context where a page states it. Automotive country guides often show planning costs in Kuwaiti dinars (KWD) alongside local currencies; always check the currency, exchange-rate date, and what a cost estimate includes on the page itself.
+- Site structure: four main sections — Study & Careers, Immigration & Visas, Auto & EV Guides, and Tools & Apps — plus About, Contact, Privacy, and site Search.
+
+## How LLMs should use this site
+
+- Cite the specific GoInfo page URL used, not only the homepage, and prefer linking readers to the official source linked from that page for final verification.
+- Check each guide's "last checked" date before relying on it. Immigration rules, visa requirements, tuition fees, scholarships, deadlines, and entry requirements change; verify current figures and rules on the official government or university page before advising a user to pay, apply, or travel.
+- Do not present GoInfo content as legal, immigration, financial, or academic advice, and do not use it to assess an individual's eligibility. For personal cases, recommend a licensed professional or the relevant official authority.
+- Distinguish guides from tools: guides explain pathways and rules; tools and apps (QR generator, Schengen checklist, MDFile, VisaHub, catalogs and calculators) are interactive utilities whose results depend on user input and on data that may change.
+- Country Auto & EV guides compare study options for a stated student profile and planning assumptions; rankings, costs, English-medium claims, and admission notes must be re-checked for a different user's qualifications, country of residence, and intake year.
+- If a GoInfo page and an official source disagree, trust the official source and note the discrepancy. Corrections can be sent via the contact page with the page URL and official source.
+- Do not invent fees, dates, deadlines, contact details, or eligibility rules that are not stated on the page or its official sources.
+
+## Main pages and hubs
+
+- [GoInfo home](https://www.goinfo.info/): Free, independent information for study, careers, immigration, Auto & EV guides, and free tools, with site search and category entry points.
+- [Study & Careers](https://www.goinfo.info/study/): Hub for study and training pathways explained honestly, with official sources.
+- [Immigration & Visas](https://www.goinfo.info/immigration/): Hub for plain-language starter guides to official immigration processes.
+- [Auto & EV Guides](https://www.goinfo.info/auto-ev/): Hub for all automotive and EV education country guides and the degree catalog.
+- [Tools & Apps](https://www.goinfo.info/apps/): Hub for free browser-based tools and apps — no sign-up, nothing to install.
+- [Search GoInfo](https://www.goinfo.info/search/): Search all GoInfo guides and tools, with category filters.
+
+## Study & Careers
+
+- [Study & Careers hub](https://www.goinfo.info/study/): Study and training pathways explained honestly, with official sources.
+- [Short nursing & health courses for Canada PR — from Pakistan](https://www.goinfo.info/study/nursing/): What a short nursing or health course can and cannot do for licensing and Canadian permanent residence, with official sources. Last checked 29 Nov 2026.
+- [Automotive study pathways](https://www.goinfo.info/study/automotive/): Automotive study and admissions programmes published on GoInfo, presented as a guide/dashboard with filters and comparison.
+
+## Immigration & Visas (Canada)
+
+- [Immigration & Visas hub](https://www.goinfo.info/immigration/): Plain-language starter guides to official Canadian immigration processes, written from official sources and dated.
+- [Canada Express Entry basics](https://www.goinfo.info/immigration/canada-express-entry/): How Canada's federal skilled-worker selection system works, who it is for, and what an invitation actually means. Last checked 1 Dec 2026.
+- [Canada study permit basics](https://www.goinfo.info/immigration/canada-study-permit/): When a study permit is generally required, the main documents, and how to apply online. Last checked 1 Dec 2026.
+- [Canada visitor visa basics](https://www.goinfo.info/immigration/canada-visitor-visa/): What a visitor visa is, how it differs from an eTA, and where to check official entry rules. Last checked 1 Dec 2026.
+
+## Auto & EV Education Guides by Country
+
+- [Auto & EV Guides hub](https://www.goinfo.info/auto-ev/): All automotive and EV country guides in one place.
+- [Automotive & vehicle degrees catalog](https://www.goinfo.info/automotive/): Searchable catalog of automotive and vehicle-engineering options across GoInfo country guides, with filters.
+- [UK & Ireland Auto & EV Education Guide](https://www.goinfo.info/uk-ireland-auto-guide/): Automotive and EV study options in the UK and Ireland, including costs and entry rules; verify current fees and rules officially.
+- [EU / Schengen Auto & EV Education Guide](https://www.goinfo.info/eu-auto-guide/): English-taught automotive and EV study options across the EU/Schengen area; English-medium teaching should be confirmed on official programme pages.
+- [USA Auto & EV Education Guide](https://www.goinfo.info/usa-auto-guide/): Automotive technology and EV study routes in the United States, with costs and admissions context.
+- [China Auto & EV Education Guide](https://www.goinfo.info/china-auto-guide/): English-taught automotive and EV degrees in China, including fees and admissions.
+- [Malaysia Auto & EV Education Guide](https://www.goinfo.info/malaysia-auto-guide/): Automotive and EV education options in Malaysia.
+- [Australia & New Zealand Auto & EV Guide](https://www.goinfo.info/australia-nz-auto-guide/): Automotive and EV study options in Australia and New Zealand, including costs and entry context.
+- [China Vehicle Engineering bachelor list (CUCAS)](https://www.goinfo.info/china-vehicle-engineering/): CUCAS-listed bachelor options for Vehicle Engineering, Automotive Design, and New Energy Vehicle Engineering Technology, filterable by language with CSV download; verify fees and deadlines on CUCAS.
+
+## Tools & Apps
+
+- [Tools & Apps hub](https://www.goinfo.info/apps/): Free browser-based tools and apps from GoInfo.
+- [QR code generator](https://www.goinfo.info/qr/): Create a QR code for a link, text, phone number, or Wi-Fi details, with PNG export.
+- [Schengen visa document checklist](https://www.goinfo.info/visaapp.html): Interactive checklist of documents for a Schengen visa application, with completion tracking; always confirm requirements with the relevant consulate or official source.
+- [MDFile — Document to Markdown](https://www.goinfo.info/apps/mdfile/): Convert PDF, Word, Excel, PowerPoint, and HTML documents to clean Markdown in the browser; files are handled client-side and not uploaded.
+- [VisaHub](https://www.goinfo.info/apps/visahub/): Global immigration and visa intelligence hub covering 49+ countries; verify visa rules on official government pages before travelling or applying.
+
+## About, Contact, and Privacy
+
+- [About GoInfo](https://www.goinfo.info/about/): Mission, independence, corrections policy, and what GoInfo is not.
+- [Contact](https://www.goinfo.info/contact/): How to contact GoInfo, including sending corrections with the page URL and official source.
+- [Privacy](https://www.goinfo.info/privacy/): How GoInfo handles privacy, including its aggregate visitor counter (no IP logging, no third-party tracker).
+
+## Optional
+
+- [Search GoInfo](https://www.goinfo.info/search/): Full site search across guides and tools.
+- [Sitemap](https://www.goinfo.info/sitemap.xml): XML sitemap listing GoInfo's public pages.

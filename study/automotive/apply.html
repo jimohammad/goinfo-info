@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <title>Apply — application workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('hassan-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+  <style>
+    :root{--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--round:"Baloo 2","Inter",system-ui,sans-serif;--radius:22px;--ease:cubic-bezier(.2,.8,.2,1);
+      --accent:#7c5cff;--accent2:#22c1ee;--green:#10b981;--amber:#f59e0b;--red:#f43f5e;--navy:#023a52;--teal:#19c3cf}
+    [data-theme=dark]{--bg:#0b0c10;--g1:rgba(124,92,255,.20);--g2:rgba(25,195,207,.16);--glass:rgba(255,255,255,.045);--stroke:rgba(255,255,255,.09);--stroke2:rgba(255,255,255,.16);--text:#eceef5;--muted:#9aa0b4;--faint:#6b7186;--chip:rgba(255,255,255,.06);--solid:#14161d;--field:#0e1016;--shadow:0 20px 50px -24px rgba(0,0,0,.7)}
+    [data-theme=light]{--bg:#f5f6fb;--g1:rgba(124,92,255,.14);--g2:rgba(25,195,207,.14);--glass:rgba(255,255,255,.75);--stroke:rgba(15,20,40,.08);--stroke2:rgba(15,20,40,.16);--text:#151826;--muted:#5b6178;--faint:#8a8fa3;--chip:rgba(15,20,40,.05);--solid:#fff;--field:#fff;--shadow:0 18px 40px -22px rgba(30,35,80,.25)}
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+    body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 10%,var(--g1),transparent 70%),radial-gradient(35% 30% at 90% 20%,var(--g2),transparent 70%)}
+    a{color:var(--accent2)} button,input,select,textarea{font:inherit;color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:16px clamp(12px,3vw,28px) 120px}
+    .glass{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 0 14px}
+    .kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--stroke)}
+    h1{font-family:var(--round);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.02;margin:10px 0 4px;letter-spacing:-.01em}
+    .sub{color:var(--muted);margin:0;font-size:14.5px;max-width:640px}
+    .theme{border:1px solid var(--stroke);background:var(--chip);border-radius:12px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+    /* navy-teal cards */
+    .nt{background:linear-gradient(160deg,#03486a 0%,#023a52 55%,#012f43 100%);color:#fff;border-radius:22px;border:1px solid rgba(25,195,207,.22);box-shadow:0 12px 30px -18px rgba(1,30,45,.9);padding:16px 16px}
+    [data-theme=light] .nt{border-color:transparent;box-shadow:0 14px 30px -18px rgba(2,58,82,.55)}
+    .nt h3{font-family:var(--round);font-weight:800;font-size:18px;line-height:1.1;margin:0;color:#fff}
+    .nt .mut{color:rgba(255,255,255,.7);font-size:12.5px}
+    .nt .tv{color:var(--teal);font-weight:800}
+    .nt .dv{height:1px;background:rgba(255,255,255,.15);margin:10px 0}
+    .lock{padding:22px;text-align:center;max-width:520px;margin:30px auto}
+    .lock p{color:rgba(255,255,255,.8);margin:8px 0 16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:12px;border:1px solid var(--stroke2);background:var(--chip);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;color:inherit;white-space:nowrap}
+    .btn.pri{background:linear-gradient(100deg,#7c5cff,#22c1ee);color:#fff;border:0}
+    .btn.teal{background:var(--teal);color:#012f43;border:0}
+    .nt .btn{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff}
+    .nt .btn.teal{background:var(--teal);color:#012f43}
+    .btn.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+    .btn.danger{color:#fda4af}
+    .btn:disabled{opacity:.5;cursor:default}
+    /* tabs */
+    .atabs{position:sticky;top:52px;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:18px;margin:0 0 16px;background:var(--solid);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+    .atabs button{border:0;background:none;padding:9px 6px;border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+    .atabs button small{font-weight:600;font-size:11.5px;color:var(--faint)}
+    .atabs button.on{background:linear-gradient(160deg,#03486a,#023a52);color:#fff}
+    .atabs button.on small{color:var(--teal)}
+    html body #app>.atabs{position:sticky}
+    @media (max-width:520px){.atabs{top:96px}}
+    .panel{display:none}.panel.on{display:block;animation:in .35s var(--ease)}
+    @keyframes in{from{opacity:0;transform:translateY(6px)}}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+    .bar .t{font-weight:700}
+    .prog{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;flex:1;min-width:120px}
+    .prog i{display:block;height:100%;background:linear-gradient(90deg,#19c3cf,#7c5cff);border-radius:99px;transition:width .5s var(--ease)}
+    /* vault */
+    .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .slot{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .slot .sh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+    .chip.miss{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.3)}
+    .chip.ok{background:rgba(25,195,207,.16);color:var(--teal);border:1px solid rgba(25,195,207,.4)}
+    .chip.warn{background:rgba(251,191,36,.15);color:#fcd34d;border:1px solid rgba(251,191,36,.4)}
+    .chip.bad{background:rgba(244,63,94,.16);color:#fda4af;border:1px solid rgba(244,63,94,.45)}
+    .doc{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(0,0,0,.18);min-width:0}
+    .doc .dn{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .doc .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .doc label.ex{display:flex;align-items:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.8)}
+    .doc input[type=date]{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:9px;color:#fff;padding:4px 8px;font-size:13px;color-scheme:dark}
+    .up{position:relative;overflow:hidden}
+    .up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+    .upbar{height:4px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;display:none}
+    .upbar i{display:block;height:100%;width:0;background:var(--teal)}
+    .slot.busy .upbar{display:block}
+    .note{font-size:12.5px;color:var(--muted);margin:10px 2px}
+    /* profile */
+    .psec{margin-bottom:12px;padding:16px}
+    .psec h3{margin-bottom:10px}
+    .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 12px}
+    .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .fld.wide{grid-column:1/-1}
+    .fld span{font-size:12px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:.02em}
+    .fld input,.fld select,.fld textarea{width:100%;padding:10px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:#fff;font-size:16px;outline:none;color-scheme:dark}
+    .fld textarea{min-height:90px;resize:vertical;line-height:1.45}
+    .fld textarea.big{min-height:220px}
+    .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(25,195,207,.22)}
+    .fld select option{color:#111}
+    .savebar{position:sticky;bottom:10px;z-index:40;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-radius:18px;background:var(--solid);border:1px solid var(--stroke);box-shadow:var(--shadow);margin-top:12px}
+    .savebar .st{font-size:13px;color:var(--muted)}
+    .savebar .st.dirty{color:var(--amber);font-weight:700}
+    .copyv{display:none}
+    .copyv.on{display:block}
+    .cv-sec{margin-bottom:12px;padding:14px 16px}
+    .cv-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.1)}
+    .cv-row:first-of-type{border-top:0}
+    .cv-row .k{font-size:12px;color:rgba(255,255,255,.65);font-weight:600}
+    .cv-row .v{font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .cpy{flex:none;border:1px solid rgba(25,195,207,.4);background:rgba(25,195,207,.12);color:var(--teal);border-radius:9px;padding:4px 8px;font-size:12px;font-weight:700;cursor:pointer}
+    /* tracker */
+    .trows{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+    .trow{display:flex;flex-direction:column;gap:9px;min-width:0}
+    .trow .th{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .trow .pn{font-size:13px;color:rgba(255,255,255,.78);margin-top:3px}
+    .grp{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(124,92,255,.25);color:#ddd6fe;white-space:nowrap}
+    .grp.b{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+    .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .tgrid .fld.wide{grid-column:1/-1}
+    .cd{font-size:12.5px;font-weight:700}
+    .dchips{display:flex;flex-wrap:wrap;gap:6px}
+    .dchip{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:rgba(255,255,255,.65);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
+    .dchip.req{border-color:rgba(251,191,36,.5);color:#fcd34d;background:rgba(251,191,36,.10)}
+    .dchip.req.have{border-color:rgba(25,195,207,.5);color:var(--teal);background:rgba(25,195,207,.14)}
+    .tmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.6)}
+    .st-Offer,.st-Accepted,.st-Visa{color:#6ee7b7!important}.st-Rejected{color:#fda4af!important}.st-Submitted,.st-Conditional{color:#93c5fd!important}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:3000;transition:.3s;pointer-events:none;max-width:90vw}
+    .toast.on{opacity:1;transform:translateX(-50%)}
+    .hide{display:none!important}
+
+    /* applications / timeline */
+    .atabs{grid-template-columns:repeat(4,1fr)}
+    @media (max-width:520px){.atabs button{font-size:12.5px;padding:8px 3px}}
+    @media (max-width:380px){.atabs{grid-template-columns:repeat(2,1fr);top:52px}}
+    .paper{background:var(--solid);color:var(--text);border:1px solid var(--stroke);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+    [data-theme=light] .paper{background:#fff}
+    .asum{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+    .acard{text-align:left;cursor:pointer;border:1px solid var(--stroke);background:var(--solid);border-radius:18px;padding:14px;color:inherit;display:flex;flex-direction:column;gap:4px;min-width:0}
+    [data-theme=light] .acard{background:#fff}
+    .acard.on{box-shadow:0 0 0 2px var(--teal)}
+    .acard .an{font-weight:800;font-size:15px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .acard .ap{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .acard .as{font-weight:700;font-size:13.5px;margin-top:4px}
+    .acard .ad{font-size:12.5px;color:var(--muted)}
+    .acard .ad.soon{color:#d97706;font-weight:700}
+    .acard .ad.over{color:var(--red);font-weight:700}
+    .demo-banner{display:inline-flex;align-items:center;gap:6px;background:#f59e0b;color:#1a1300;font-weight:800;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+    .apick .aq{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:#fff;font-size:16px;outline:none;margin:10px 0 8px;color-scheme:dark}
+    .apick .aq:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(25,195,207,.22)}
+    .alist{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin:0 0 10px;-webkit-overflow-scrolling:touch}
+    .apick-item{text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.16);color:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;width:100%}
+    .apick-item.on{background:rgba(25,195,207,.18);border-color:var(--teal)}
+    .apick-item .pi{font-weight:700;font-size:14px}
+    .apick-item .pp{font-size:12.5px;color:rgba(255,255,255,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .apick-item .pb{font-size:11px;font-weight:700;color:var(--teal);margin-left:6px}
+    /* Timeline: match the reference image — plain field, three columns, no cards */
+    .twrap{--datew:96px;--dot:14px;--gap:25px;--blue:#2a5aa8;background:#fff;margin:8px 0 0;padding:8px 0 4px;border:0;box-shadow:none;border-radius:0;overflow:visible;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+    [data-theme=dark] .twrap{background:transparent}
+    @media (max-width:520px){.twrap{--datew:72px;--gap:16px;--datefs:22px}}
+    .tline{position:relative;padding:0 0 28px;background:none;border:0;box-shadow:none;min-width:0;width:100%;overflow:visible}
+    .tline:before{content:"";position:absolute;left:calc(var(--datew) + var(--gap) + var(--dot)/2 - 1px);top:6px;bottom:4px;width:2px;background:#d0d4da;z-index:0}
+    [data-theme=dark] .tline:before{background:#4a5060}
+    .tstep{display:grid;grid-template-columns:var(--datew) var(--dot) minmax(0,1fr);column-gap:var(--gap);align-items:start;height:85px;position:relative;background:none;border:0;box-shadow:none;cursor:pointer;padding:0;margin:0;min-width:0;width:100%;overflow:visible;box-sizing:border-box}
+    .tstep.open{height:auto;min-height:85px;padding-bottom:18px;overflow:visible}
+    .tdate{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:var(--datefs,26px);line-height:1.05;color:var(--blue);text-align:right;letter-spacing:-.03em;min-width:0;max-width:100%}
+    .tdate .y{display:block;font-size:13px;line-height:1.2;font-weight:700;margin-top:2px;color:inherit}
+    .tdate.tbc{color:#c5c9d0}
+    [data-theme=dark] .tdate{color:#7aa3e0}
+    [data-theme=dark] .tdate.tbc{color:#5a6270}
+    .tdot{width:var(--dot);height:var(--dot);border-radius:50%;margin-top:6px;background:var(--blue);border:0;z-index:1;position:relative;box-sizing:border-box;flex:none}
+    .tstep.upcoming .tdot{background:#b4c2d6}
+    .tstep.done .tdot{background:var(--blue)}
+    .tstep.current .tdot{background:var(--blue);box-shadow:0 0 0 6px rgba(42,90,168,.16)}
+    [data-theme=dark] .tstep.upcoming .tdot{background:#5c6b80}
+    [data-theme=dark] .tstep.done .tdot,[data-theme=dark] .tstep.current .tdot{background:#7aa3e0}
+    [data-theme=dark] .tstep.current .tdot{box-shadow:0 0 0 6px rgba(122,163,224,.22)}
+    .tstep.overdue .tdot{background:#c0392b;box-shadow:none}
+    .tstep.overdue .tdate{color:#c0392b}
+    .tstep.skipped .tdot{background:#d0d4da}
+    .tstep.skipped .tdate,.tstep.skipped .ttitle,.tstep.skipped .tnote{opacity:.5}
+    [data-theme=dark] .tstep.skipped .tdot{background:#4a5060}
+    .tbody{min-width:0;max-width:100%;overflow:hidden}
+    .tstep.open .tbody{overflow:visible}
+    .ttitle{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:20px;line-height:26px;color:#1a1a1a;margin:0;letter-spacing:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+    @media (max-width:520px){.ttitle{font-size:17px;line-height:22px}}
+    [data-theme=dark] .ttitle{color:#ececec}
+    .tnote{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;font-size:17px;line-height:22px;color:#777;margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+    [data-theme=dark] .tnote{color:#9aa0a8}
+    .tadd{display:inline-block;background:none;border:0;box-shadow:none;padding:0;margin:0 0 4px calc(var(--datew) + var(--gap) + var(--dot) + var(--gap));font:600 16px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--blue);cursor:pointer}
+    [data-theme=dark] .tadd{color:#7aa3e0}
+    .tadd:hover{text-decoration:underline}
+    .tedit{display:none;margin-top:10px;padding:12px;border-radius:14px;background:var(--chip);border:1px solid var(--stroke);gap:8px;cursor:default}
+    .tstep.open .tedit{display:grid}
+    .tstep.open{cursor:default}
+    .tedit .fld span{color:var(--muted)}
+    .tedit input,.tedit select,.tedit textarea{background:var(--field);border:1px solid var(--stroke2);color:var(--text);color-scheme:light dark;padding:8px 10px;border-radius:10px;width:100%}
+    .tedit .thint{font-size:12.5px;color:var(--muted)}
+    .apphead .meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.8)}
+    .empty-apps{color:var(--muted);padding:8px 2px 14px}
+    /* No colourful running border on the timeline or application cards (Apply page only) */
+    #p-apps .acard[data-run]::before, #p-apps .acard>.rglow,
+    #p-apps #apick[data-run]::before, #p-apps #apick>.rglow,
+    #p-apps .apphead[data-run]::before, #p-apps .apphead>.rglow,
+    #p-apps .twrap[data-run]::before, #p-apps .twrap>.rglow{
+      display:none!important;animation:none!important;opacity:0!important}
+    #appview,.apphead{scroll-margin-top:120px}
+    @media (max-width:520px){#appview,.apphead{scroll-margin-top:170px}}
+
+    .privacybox{margin:28px 0 0;padding:16px 18px;border-radius:18px;border:1px solid var(--stroke);background:var(--chip);color:var(--muted);font-size:13.5px}
+    .privacybox p{margin:0 0 12px}
+    @media print{
+      .hnav,.top .theme,.atabs,.savebar,.pform,#p-vault,#p-track,#p-apps,.lock,.cpy,.bar,.note{display:none!important}
+      body{background:#fff;color:#000} body:before{display:none}
+      #p-prof{display:block!important} .copyv{display:block!important}
+      .nt{background:#fff!important;color:#000!important;box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+      .nt h3,.cv-row .v{color:#000!important} .cv-row .k{color:#444!important}
+    }
+  </style>
+</head>
+<body>
+<style>
+.hnav{position:sticky;top:0;z-index:999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,11,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.2}
+.hnav .hl{display:flex;gap:6px;flex-wrap:wrap}
+.hnav a.hb{color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;background:#262a33;font-weight:600}
+.hnav a.hb.on{color:#0b0c10;background:#fff}
+.hnav a.hb[hidden]{display:none}
+.hnav a.hb.hap{background:linear-gradient(100deg,#023a52,#03486a);color:#5eead4;box-shadow:inset 0 0 0 1px rgba(25,195,207,.45)}
+.hnav a.hb.hap.on{background:#19c3cf;color:#012f43}
+.hnav .hadm-wrap{margin-left:auto;display:inline-flex;align-items:center}
+@media (max-width:520px){.hnav{padding:7px 8px;gap:6px}.hnav a.hb{padding:7px 9px;font-size:13px}}
+</style>
+<nav class="hnav" aria-label="Site"><div class="hl"><a class="hb" href="https://iqbal.info/offers/">📱 Daily Offers</a><a class="hb" href="./" onclick="try{localStorage.removeItem('hassan-skip')}catch(e){}">🚗 Hassan Admission</a><a class="hb hap on" id="hap" href="apply.html">📁 Apply</a></div><div class="hadm-wrap"><button type="button" class="hadm" id="hadm" title="Sign in with Google to access tracker, documents and favourites"><span class="hai">🔐</span><span>Sign in</span></button></div></nav>
+<style>
+@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--rc1:#7c5cff;--rc2:#22c1ee;--rc3:#ff5c93;--rgo:.85}
+html[data-theme=light]{--rc1:#6d4aff;--rc2:#0891b2;--rc3:#e11d74;--rgo:.55}
+[data-run]:not(#tray){position:relative}
+[data-run].tile{overflow:visible}
+[data-run]::before,[data-run]>.rglow::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:var(--rw,2px);pointer-events:none;
+  background:conic-gradient(from var(--ra),transparent 0deg 255deg,color-mix(in srgb,var(--rc1) 60%,transparent) 300deg,var(--rc2) 334deg,var(--rc3) 351deg,#fff 357deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:rspin var(--rdur,3.4s) linear infinite;animation-delay:var(--rdelay,0s);animation-play-state:paused;opacity:0;transition:opacity .35s;z-index:4}
+[data-run]>.rglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;filter:blur(7px);opacity:0;transition:opacity .35s;z-index:3}
+[data-run]>.rglow::before{--rw:3px;inset:-2px;opacity:1}
+[data-run].ron::before{opacity:1}
+[data-run].ron>.rglow{opacity:var(--rgo)}
+[data-run]>.rglow::before{--rw:4px}
+[data-run].ron.rvis::before,[data-run].ron.rvis>.rglow::before{animation-play-state:running}
+@keyframes rspin{to{--ra:360deg}}
+html.nrp [data-run]::before,html.nrp [data-run]>.rglow::before{background:linear-gradient(120deg,transparent 20%,var(--rc1),var(--rc2),transparent 80%) 0 0/300% 300%;animation:rslide var(--rdur,3.4s) linear infinite}
+@keyframes rslide{to{background-position:300% 300%}}
+@media (max-width:640px){[data-run]>.rglow{filter:blur(5px)}}
+@media (prefers-reduced-motion:reduce){
+  [data-run]::before,[data-run]>.rglow::before{animation:none!important;background:linear-gradient(135deg,var(--rc1),transparent 35%,transparent 65%,var(--rc2))}
+}
+</style>
+<style>
+.hnav .hadm{border:1px solid rgba(255,255,255,.16);background:#1b1e25;color:#e6e8f0;border-radius:9px;padding:6px 11px;font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hnav .hadm:hover{border-color:#fbbf24;color:#fff}
+.hnav .hadm .hai{font-size:14px}
+.hnav .hadm{border-color:rgba(251,191,36,.55);color:#fde68a;background:rgba(251,191,36,.08)}
+@media (max-width:520px){.hnav .hadm{flex:none;padding:8px 12px;font-size:13.5px}}
+.hnav .hadm.on{border-color:rgba(251,191,36,.6);color:#fde68a;background:rgba(251,191,36,.1)}
+.hstar{--s:20px;display:inline-grid;place-items:center;width:calc(var(--s) + 14px);height:calc(var(--s) + 14px);border-radius:50%;border:1px solid transparent;background:transparent;cursor:default;font-size:var(--s);line-height:1;color:#9aa0b4;padding:0;position:relative;flex:none;transition:transform .2s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.hstar .g{display:block;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.hstar.on{color:#fbbf24;text-shadow:0 0 12px rgba(251,191,36,.65)}
+html.hfav-admin .hstar{cursor:pointer;border-color:rgba(127,127,160,.28)}
+html.hfav-admin .hstar:hover{transform:scale(1.08);border-color:#fbbf24;background:rgba(251,191,36,.08)}
+.hstar.pop .g{animation:hpop .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes hpop{0%{transform:scale(.6) rotate(-30deg)}60%{transform:scale(1.45) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+.hstar.pop::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fbbf24;animation:hring .6s ease-out forwards;pointer-events:none}
+@keyframes hring{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.6)}}
+.hstar .sp{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fbbf24;pointer-events:none;animation:hsp .6s ease-out forwards}
+@keyframes hsp{from{transform:translate(-50%,-50%) rotate(var(--a)) translateY(0);opacity:1}to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-22px);opacity:0}}
+.hfav-card{box-shadow:0 0 0 1px rgba(251,191,36,.55),0 10px 30px -14px rgba(251,191,36,.45)!important}
+.hfm{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,6,10,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hfm.on{display:flex}
+.hfm form{width:min(380px,100%);background:#14161d;color:#eceef5;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:hfin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes hfin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.hfm h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.hfm p{margin:0 0 16px;color:#9aa0b4;font-size:13.5px}
+.hfm label{display:block;font-size:12px;font-weight:600;color:#9aa0b4;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.hfm input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0b0c10;color:#fff;font-size:16px;outline:none}
+.hfm input:focus{border-color:#7c5cff;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+.hfm .row{display:flex;gap:10px;margin-top:18px}
+.hfm button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer}
+.hfm .go{background:linear-gradient(100deg,#7c5cff,#22c1ee);color:#fff}
+.hfm .cn{background:#262a33;color:#e6e8f0}
+.hfgw{margin:0 0 4px}
+.hfgb{min-height:44px;display:flex;justify-content:center;align-items:center}
+.hfgl{color:#9aa0b4;font-size:13px;text-align:center}
+.hfpriv{margin:0 0 14px!important;font-size:12.5px!important;color:#9aa0b4!important}
+.hfor{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:#6b7186;font-size:12px}
+.hfor:before,.hfor:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.hfm .er{color:#fb7185;font-size:13.5px;min-height:1.2em;margin-top:10px}
+.hftoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:2100;background:#14161d;color:#eceef5;border:1px solid rgba(255,255,255,.14);padding:10px 16px;border-radius:999px;font:600 13.5px system-ui,sans-serif;opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);white-space:nowrap}
+.hftoast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){.hstar.pop .g,.hstar.pop::after,.hstar .sp{animation:none!important}}
+</style>
+<script>
+(function(){
+  var API = "api.php", favs = new Set(), admin = false, signed = false, csrf = "", subs = [], loaded = false, gcid = "", gnonce = "", gisP = null, gisInit = "", meName = "", meEmail = "";
+  var root = document.documentElement;
+  function emit(){ root.classList.toggle("hfav-admin", signed); updNav(); subs.forEach(function(f){ try{ f(); }catch(e){ console.error(e); } }); }
+  function apply(d){ if (!d) return; if (Array.isArray(d.favourites)) favs = new Set(d.favourites); signed = !!(d.signed_in || d.admin); admin = !!d.admin; csrf = d.csrf || ""; meName = d.name || ""; meEmail = d.email || ""; if (d.google_client_id) gcid = d.google_client_id; if (d.gnonce) gnonce = d.gnonce; loaded = true; emit(); }
+  function call(body){
+    var h = {"Content-Type":"application/json"}; if (csrf) h["X-CSRF-Token"] = csrf;
+    return fetch(API, {method:"POST", headers:h, credentials:"same-origin", body:JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); });
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  var HF = window.HFAV = {
+    has: function(id){ return favs.has(id); },
+    count: function(){ return favs.size; },
+    list: function(){ return Array.from(favs); },
+    isAdmin: function(){ return admin; },
+    isSignedIn: function(){ return signed; },
+    email: function(){ return meEmail; },
+    displayName: function(){ return meName; },
+    openLogin: function(){ openLogin(); },
+    csrf: function(){ return csrf; },
+    loaded: function(){ return loaded; },
+    onChange: function(f){ subs.push(f); },
+    starBtn: function(id, size){
+      // Favourites are private: never render stars for signed-out visitors.
+      if (!signed) return "";
+      var on = favs.has(id);
+      return '<button type="button" class="hstar' + (on ? ' on' : '') + '" data-star="' + esc(id) + '" style="' + (size ? '--s:' + size + 'px' : '') + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Favourite' : 'Add to favourites') + '" title="' + (on ? 'Remove from favourites' : 'Add to favourites') + '"><span class="g">' + (on ? '★' : '☆') + '</span></button>';
+    },
+    toggle: function(id){
+      if (!signed) { toast("Sign in with Google to manage favourites"); openLogin(); return; }
+      var want = !favs.has(id);
+      if (want) favs.add(id); else favs.delete(id);
+      emit(); burst(id, want);
+      call({action:"toggle", id:id, starred:want}).then(apply).catch(function(e){ if (want) favs.delete(id); else favs.add(id); toast(e.message); refresh(); });
+    }
+  };
+  function burst(id, on){
+    requestAnimationFrame(function(){ document.querySelectorAll('.hstar[data-star="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]').forEach(function(b){
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      if (on) for (var i = 0; i < 8; i++){ var s = document.createElement("span"); s.className = "sp"; s.style.setProperty("--a", (i * 45) + "deg"); b.appendChild(s); setTimeout(function(x){ return function(){ x.remove(); }; }(s), 700); }
+    }); });
+  }
+  var tt; function toast(msg){ var t = document.getElementById("hftoast"); if (!t) return; t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove("on"); }, 2400); }
+  function refresh(){ return fetch(API, {credentials:"same-origin", cache:"no-store"}).then(function(r){ return r.json(); }).then(apply).catch(function(){ loaded = true; emit(); }); }
+  function updNav(){ var ap = document.getElementById("hap"); if (ap && !ap.classList.contains("on")) ap.hidden = !signed; var b = document.getElementById("hadm"); if (!b) return; b.classList.toggle("on", signed); var label = signed ? (meName ? ("Sign out · " + meName) : "Signed in · Sign out") : "Sign in"; b.innerHTML = signed ? '<span class="hai">✓</span><span>' + esc(label) + '</span>' : '<span class="hai">🔐</span><span>Sign in</span>'; b.setAttribute("aria-label", signed ? "Sign out" : "Sign in with Google"); b.title = signed ? "Sign out" : "Sign in with Google to keep your profile, documents and favourites private"; }
+  document.addEventListener("click", function(e){
+    var s = e.target.closest && e.target.closest("[data-star]");
+    if (s) { e.preventDefault(); e.stopPropagation(); HF.toggle(s.getAttribute("data-star")); return; }
+    var a = e.target.closest && e.target.closest("#hadm");
+    if (a) { e.preventDefault(); if (signed) { call({action:"logout"}).then(apply).then(refresh).then(function(){ toast("Signed out"); }).catch(function(){ refresh(); }); } else openLogin(); }
+  }, true);
+  function loadGIS(){
+    if (gisP) return gisP;
+    gisP = new Promise(function(res, rej){ var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = res; s.onerror = function(){ gisP = null; rej(new Error("Could not load Google sign-in")); }; document.head.appendChild(s); });
+    return gisP;
+  }
+  function onGoogle(resp){
+    var e = document.getElementById("hfe"); e.textContent = "Checking Google account…";
+    call({action:"google_login", credential: resp && resp.credential}).then(function(j){ apply(j); closeLogin(); toast("Signed in with Google"); })
+      .catch(function(err){ e.textContent = err.message; refresh(); });
+  }
+  function showGoogle(){
+    var box = document.getElementById("hfgb");
+    if (!gcid) { document.querySelector(".hfgw").style.display = "none"; return; }
+    loadGIS().then(function(){
+      var g = window.google && google.accounts && google.accounts.id; if (!g) throw new Error("Google sign-in unavailable");
+      if (gisInit !== gnonce) { g.initialize({client_id: gcid, callback: onGoogle, nonce: gnonce, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true, context: "signin", itp_support: true}); gisInit = gnonce; }
+      box.innerHTML = "";
+      var w = Math.max(220, Math.min(380, box.clientWidth || 300));
+      g.renderButton(box, {type: "standard", theme: "filled_blue", size: "large", shape: "pill", text: "signin_with", logo_alignment: "left", width: w});
+    }).catch(function(err){ box.innerHTML = '<div class="hfgl">' + esc(err.message) + ' — use the password below.</div>'; });
+  }
+  function openLogin(){ var m = document.getElementById("hfm"); m.classList.add("on"); document.getElementById("hfe").textContent = ""; showGoogle(); }
+  function closeLogin(){ document.getElementById("hfm").classList.remove("on"); document.getElementById("hfp").value = ""; }
+  function init(){
+    var d = document.createElement("div");
+    d.innerHTML = '<div class="hfm" id="hfm" role="dialog" aria-modal="true" aria-labelledby="hft"><form id="hff" autocomplete="on"><h2 id="hft">Sign in with Google</h2><p>Use any Google account. Your profile, documents, applications and favourites are visible only to you. The programme list stays public.</p><p class="hfpriv">You can sign out any time, or delete your account and data from the application workspace.</p><div class="hfgw"><div id="hfgb" class="hfgb"><div class="hfgl">Loading Google sign-in…</div></div><div class="hfor"><span>or admin password</span></div></div><label for="hfu">Username</label><input id="hfu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"><label for="hfp">Password</label><input id="hfp" name="password" type="password" autocomplete="current-password"><div class="er" id="hfe" role="alert"></div><div class="row"><button type="button" class="cn" id="hfc">Cancel</button><button type="submit" class="go" id="hfg">Log in</button></div></form></div><div class="hftoast" id="hftoast" role="status"></div>';
+    while (d.firstChild) document.body.appendChild(d.firstChild);
+    document.getElementById("hfc").onclick = closeLogin;
+    document.getElementById("hfm").addEventListener("click", function(e){ if (e.target.id === "hfm") closeLogin(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLogin(); });
+    document.getElementById("hff").addEventListener("submit", function(e){
+      e.preventDefault(); var g = document.getElementById("hfg"); g.disabled = true; g.textContent = "Checking…";
+      call({action:"login", username:document.getElementById("hfu").value.trim(), password:document.getElementById("hfp").value})
+        .then(function(j){ apply(j); closeLogin(); toast("Admin mode on — tap ☆ to star"); })
+        .catch(function(err){ document.getElementById("hfe").textContent = err.message; })
+        .then(function(){ g.disabled = false; g.textContent = "Log in"; });
+    });
+    updNav();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  refresh();
+})();
+</script>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <span class="kicker">🔒 Your data is private to this Google account</span>
+      <h1>Application workspace</h1>
+      <p class="sub">Upload each document once, keep one profile, and follow each college application on a timeline. Signed-in data is visible only to you.</p>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">🌙</button>
+  </div>
+
+  <section class="nt lock" id="lock">
+    <h3>🔐 Sign in with Google</h3>
+    <p id="lockmsg">This workspace holds your documents, profile and application timelines. Sign in with your own Google account to open it. Your data is visible only to you. The public programme list does not need a login.</p>
+    <button class="btn teal" id="lockbtn" type="button">Sign in with Google</button>
+  </section>
+
+  <div id="app" class="hide">
+    <div class="atabs" role="tablist">
+      <button type="button" class="on" data-tab="vault" role="tab">📄 Documents<small id="tc-v">–</small></button>
+      <button type="button" data-tab="prof" role="tab">👤 Profile<small id="tc-p">–</small></button>
+      <button type="button" data-tab="track" role="tab">🎯 Tracker<small id="tc-t">–</small></button>
+      <button type="button" data-tab="apps" role="tab">📅 Apply<small id="tc-a">–</small></button>
+    </div>
+
+    <section class="panel on" id="p-vault">
+      <div class="bar"><span class="t" id="vsum">–</span><div class="prog"><i id="vprog" style="width:0"></i></div></div>
+      <div class="slots" id="slots"></div>
+      <p class="note">PDF, JPG or PNG, up to 20 MB each (200 MB per account). Files are stored encrypted outside the website folder and can only be downloaded while you are signed in. Passport and English test: set the expiry date — a warning shows when fewer than 6 months remain.</p>
+    </section>
+
+    <section class="panel" id="p-prof">
+      <div class="bar"><span class="t" id="psum">–</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="pcopy" type="button">📋 Copy-ready view</button><a class="btn sm" id="pjson" href="apply-api.php?a=export">⬇ JSON</a><button class="btn sm" id="pprint" type="button">🖨 Print / PDF</button></div></div>
+      <form class="pform" id="pform" autocomplete="off"></form>
+      <div class="copyv" id="copyv"></div>
+      <div class="savebar pform" id="savebar"><span class="st" id="pst">Loaded</span><button class="btn pri" id="psave" type="button">Save profile</button></div>
+    </section>
+
+    <section class="panel" id="p-track">
+      <div class="bar"><span class="t" id="tsum">–</span><button class="btn sm" id="tadd" type="button">＋ Add college</button></div>
+      <div class="trows" id="trows"></div>
+      <p class="note">Add colleges you want to track. Ticked documents are a typical set — confirm the exact list on each college portal. Teal = in the vault, amber = still missing. Changes save automatically. Use <b>Start application</b> to open a step-by-step timeline.</p>
+    </section>
+
+    <section class="panel" id="p-apps">
+      <div class="bar"><span class="t" id="asum">No applications yet</span><button class="btn sm" id="ashowpick" type="button">＋ Start another application</button></div>
+      <div class="asum" id="asummary"></div>
+      <div class="nt apick" id="apick">
+        <h3>Start an application</h3>
+        <p class="mut" style="margin:6px 0 0">Pick a university or programme, then tap Apply / Start application. A timeline is created with the usual steps — you can add dates, mark progress, and add or remove steps.</p>
+        <input class="aq" id="aq" type="search" placeholder="Search university or programme" autocomplete="off">
+        <div class="alist" id="alist"></div>
+        <button class="btn teal" id="astart" type="button" disabled>Apply / Start application</button>
+      </div>
+      <div id="appview"></div>
+    </section>
+    <div class="privacybox" id="privacybox">
+      <p>Your documents, profile, applications, favourites and notes are visible only to you. They are not shown to other signed-in users.</p>
+      <button class="btn sm danger" id="delacct" type="button">Delete my account and data</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const API="apply-api.php";
+  const FLAG={"Australia":"🇦🇺","New Zealand":"🇳🇿","United Kingdom":"🇬🇧","Canada":"🇨🇦","United States":"🇺🇸","USA":"🇺🇸","Oman":"🇴🇲","United Arab Emirates":"🇦🇪","UAE":"🇦🇪","Malaysia":"🇲🇾","Ireland":"🇮🇪","Germany":"🇩🇪","Malta":"🇲🇹","China":"🇨🇳","Mauritius":"🇲🇺"};
+  const flag=c=>FLAG[c]||"🎓";
+  const APPLY_PROGS = [{"id": "tiwa-aur30620", "institution": "TAFE International Western Australia (delivered by South Metropolitan TAFE)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Carlisle Campus and Kwinana Campus (South Metropolitan TAFE)", "program_url": "https://www.tafeinternational.wa.edu.au/tafe-courses/aur30620-certificate-iii-light-vehicle-mechanical-technology", "start_dates": "Carlisle: Semester 1, 2027 and Semester 1, 2028. Kwinana: Semester 2, 2027. Further intakes may be listed in the online application.", "application_deadline": "", "tuition_fees": "Indicative course totals published for the listed Carlisle and Kwinana intakes: tuition AUD $19,464; resources fee AUD $3,590; materials fee AUD $625. Tuition fees are reviewed annually; an indicative fee schedule is provided in the Letter of Offer. Resource fees cover items such as uniforms and industry-approved footwear purchased by the college."}, {"id": "toc-malaysia-dat", "institution": "TOC Automotive College (The Otomotif College Sdn. Bhd.)", "program_name": "Diploma in Automotive Technology (DAT)", "country": "Malaysia", "campus": "Petaling Jaya, Selangor (No. 10, Jalan 19/1, Seksyen 19, 46300)", "program_url": "https://www.toc.edu.my/programmes/diploma-in-automotive-technology", "start_dates": "International admissions page lists intakes in February, May, July, September and December; exact dates are on a separate intake-dates link.", "application_deadline": "", "tuition_fees": "Tuition fees were not published on the official programme page or the international admissions page checked on this run. The international page states an application fee of MYR 2,500 plus a registration fee and a personal bond, but those latter two amounts are shown only as 'MYR XX' / 'MYR XXX' placeholders, so no exact registration or bond figure is recorded here. First-semester tuition is due after the Visa Approval Letter is obtained."}, {"id": "centennial-motive-power-technician", "institution": "Centennial College", "program_name": "Automotive — Motive Power Technician (Optional Co-op)", "country": "Canada", "campus": "Ashtonbee Campus, Toronto, Ontario", "program_url": "https://www.centennialcollege.ca/programs-courses/full-time/automotive-motive-power-technician-technical", "start_dates": "September 2027 listed as Available for both domestic and international applicants.", "application_deadline": "", "tuition_fees": "Estimates only, based on two semesters beginning Fall 2026, as published on the programme page: International tuition CAD $19,167.00 plus ancillary fees CAD $2,482.39, total CAD $21,649.39. Canadian student figures are also listed (tuition CAD $2,775.00 plus ancillary CAD $1,970.74, total CAD $4,745.74) but would not apply to a student from Kuwait studying as an international student. The page says fees are estimates."}, {"id": "chichester-l3-light-vehicle", "institution": "Chichester College", "program_name": "Motor Vehicle Maintenance Diploma Level 3", "country": "United Kingdom", "campus": "Chichester, West Sussex (Westgate Fields, PO19 1SB)", "program_url": "https://www.chichester.ac.uk/courses/motor-vehicle-maintenance-diploma-level-3/", "start_dates": "1 September 2027", "application_deadline": "", "tuition_fees": "No fee is published on the Level 3 course page itself. Chichester's international vocational page (Level 3 vocational courses generally) lists tuition of £8,500 per year, and notes that a limited number of £2,250 scholarships may be awarded, and that additional costs may apply for uniform and/or equipment. That £8,500 figure is the college's published international vocational fee, not a fee printed on this specific motor-vehicle page — confirm it applies to this course."}, {"id": "dn-colleges-doncaster-l3-light-vehicle", "institution": "DN Colleges Group — Doncaster College (listed on the North Lindsey College site)", "program_name": "Level 3 Diploma Light Vehicle Maintenance and Repair Principles (City & Guilds)", "country": "United Kingdom", "campus": "Doncaster College", "program_url": "https://northlindsey.ac.uk/courses/nfc01754-light-vehicle-maintenance-and-repair-principles-cg-l3-diploma/", "start_dates": "Applications for September 2027 are open, according to the course page.", "application_deadline": "", "tuition_fees": "No tuition fee is published on the course page. The international applications page says international fees are specific to each course and tells applicants to email international.team@dncolleges.ac.uk. A deposit of at least 50% of first-year international fees is required before a CAS is issued. No figure is recorded here."}, {"id": "ucol-nzcae-l3", "institution": "UCOL (Universal College of Learning)", "program_name": "New Zealand Certificate in Automotive Engineering (Level 3)", "country": "New Zealand", "campus": "UCOL Manawatū (Palmerston North); also UCOL Whanganui and UCOL Wairarapa (Masterton)", "program_url": "https://www.ucol.ac.nz/programmes/automotive-collision-repair/new-zealand-certificate-in-automotive-engineering", "start_dates": "Palmerston North, Whanganui and Masterton: 15 Feb 2027 – 19 Nov 2027. Application deadline not shown on the page.", "application_deadline": "", "tuition_fees": "International fee published on the page: NZD $27,982.00 (domestic $8,062.00). Year not labelled next to the figure; the intakes listed are 2027. Extra costs listed: steel-cap boots $100–150, overalls $60, gloves $20, basic tool kit about $300."}, {"id": "unitec-nzcae-l3", "institution": "Unitec (Manukau Institute of Technology and Unitec)", "program_name": "New Zealand Certificate in Automotive Engineering (Level 3)", "country": "New Zealand", "campus": "Mt Albert, Auckland", "program_url": "https://www.unitec.ac.nz/career-and-study-options/engineering/automotive-engineering/new-zealand-certificate-in-automotive-engineering/", "start_dates": "February or July. Semester 1 2027: 22 Feb – 27 Jun; Semester 2 2027: 19 Jul – 21 Nov. Application deadline not shown on the page.", "application_deadline": "", "tuition_fees": "International: NZD $27,207.20 (approximate, for 120 credits) on the programme page; the same figure is in Unitec's 'International fees 2027' table. The page also mentions savings of up to NZD $2,000 with the Unitec International Study Grant 2027 (terms apply). Domestic about $8,500."}, {"id": "otago-polytechnic-nzcae-l3", "institution": "Otago Polytechnic", "program_name": "New Zealand Certificate in Automotive Engineering (Level 3)", "country": "New Zealand", "campus": "Dunedin", "program_url": "https://www.op.ac.nz/study/engineering/new-zealand-certificate-in-automotive-engineering-level-3", "start_dates": "February intake — next listed 22 February 2027 (also 21 Feb 2028). Apply by early December (stated on the page).", "application_deadline": "", "tuition_fees": ""}, {"id": "toi-ohomai-nzcae-l3", "institution": "Toi Ohomai Institute of Technology", "program_name": "New Zealand Certificate in Automotive Engineering (Level 3)", "country": "New Zealand", "campus": "Bay of Plenty: Rotorua (Mokoia), Taupō, Tauranga (Windermere), Tokoroa, Whakatāne — confirm which campus takes international students", "program_url": "https://www.toiohomai.ac.nz/study/course/new-zealand-certificate-automotive-engineering-level-3", "start_dates": "15 Feb 2027 (all five campuses); 19 Jul 2027 (Rotorua and Tauranga). Application deadline not shown on the page.", "application_deadline": "", "tuition_fees": "International: NZD $27,360 (Feb 2027) as listed on Toi Ohomai's official international courses list. Domestic indicative $8,804; course-related costs about $300."}, {"id": "ncat-oman-btec-hnc-hnd-automotive", "institution": "National College of Automotive Technology (NCAT)", "program_name": "Pearson BTEC Level 4 HNC / Level 5 HND in Automotive Engineering", "country": "Oman", "campus": "Al Khoudh, Muscat", "program_url": "https://ncat.edu.om/HND-automotive-engineering.php", "start_dates": "Not published on the pages checked.", "application_deadline": "", "tuition_fees": "OMR 300 per month (stated on the HND programme page). About OMR 3,600 for 12 months; that yearly figure is our arithmetic from the monthly rate."}, {"id": "gevi-sharjah-automotive-mechatronics", "institution": "German Emirati Vocational Institute (GEVI)", "program_name": "Automotive Mechatronics (dual vocational diploma pathway)", "country": "United Arab Emirates", "campus": "Sharjah", "program_url": "https://www.gevi.ae/", "start_dates": "Not stated. Process: register interest, get recruited by a partner company, then start.", "application_deadline": "", "tuition_fees": "Not stated. Trainees are employed and earn an income while they learn; the page publishes no tuition fee."}, {"id": "boxhill-aur30620-aur40216-international", "institution": "Box Hill Institute", "program_name": "Certificate III in Light Vehicle Mechanical Technology + Certificate IV in Automotive Mechanical Diagnosis (international package; Diploma of Automotive Technology pathway)", "country": "Australia", "campus": "Box Hill campus, Melbourne", "program_url": "https://www.boxhill.edu.au/courses/certificate-iv-in-automotive-mechanical-diagnosis-auin2-i/", "start_dates": "January and July (2027 international course list)", "application_deadline": "", "tuition_fees": "2027 international tuition (official 2027 international course list): Certificate III AUD $27,000 (1 year); Certificate IV AUD $11,210; Diploma of Automotive Technology AUD $11,210. The Certificate IV page also lists a service and amenity fee of $312 and materials of $384 (estimated $11,906)."}, {"id": "chattahoochee-tech-automotive-aas", "institution": "Chattahoochee Technical College (Technical College System of Georgia)", "program_name": "Automotive Technology — Associate of Applied Science (AT23)", "country": "United States", "campus": "Marietta and Appalachian (Jasper) campuses, Georgia (Atlanta metro)", "program_url": "https://chattahoocheetech.smartcatalogiq.com/en/2026-2027/general-catalog/programs-of-study/automotive-technology/automotive-technology-associate-of-applied-science-degree", "start_dates": "Spring semester 2027 runs 11 January – 8 May 2027; its F-1 application and document deadline (20 November 2026) has now passed. Fall/summer 2027 dates are not yet in the official F-1 guide.", "application_deadline": "Spring 2027: 20 November 2026 (passed). Next term: not yet published.", "tuition_fees": "USD 10,272 per year tuition (12 semester hours × 2 semesters) plus USD 972 fees (official F-1 guide updated 6 August 2026). Estimated living costs: USD 14,121. No scholarships for international students."}, {"id": "iowa-western-automotive-aas", "institution": "Iowa Western Community College", "program_name": "Automotive Technology, A.A.S.", "country": "United States", "campus": "Council Bluffs, Iowa (Omaha metro)", "program_url": "https://www.iwcc.edu/academic_programs/automotive-technology/automotive-technology-a-a-s/", "start_dates": "For F-1 students: FALL start only, and summer classes are required (official 2026–2027 F-1 programme list).", "application_deadline": "Fall: 1 July (international application deadline); spring: 1 November (not applicable to this programme for F-1 students)", "tuition_fees": "Estimated USD 7,200 per year for tuition and fees (official 2026–27 financial affidavit). Total estimated yearly expenses: USD 18,200, including USD 9,450 room and board and USD 1,550 books, supplies and fees."}, {"id": "mcast-mv4-advanced-diploma-light-vehicle-maintenance", "institution": "Malta College of Arts, Science and Technology (MCAST)", "program_name": "Advanced Diploma in Light Vehicle Maintenance (MV4-A07-23)", "country": "Malta", "campus": "Institute of Engineering and Transport, Land Transport Department (MCAST Main Campus, Paola)", "program_url": "https://mcast.edu.mt/full-catalogue/course/mv4-a07-23/", "start_dates": "MCAST's academic year starts at the beginning of October (2026/27 prospectus). The next realistic intake for Hassan is October 2027.", "application_deadline": "The 2026/27 international window for full-time prospectus courses closed on 30 June 2026. MCAST says information on 2027/28 admissions will be posted in January 2027. If the pattern repeats, expect a deadline around 30 June 2027 for an early-October 2027 start.", "tuition_fees": "Non-EU (third-country) students: EUR 10,000 for the whole 3-year Level 4 course (MCAST International Students Course Fee Payment Schedule 2026/2027, row 'Level 4, 3 Years'). Instalments: EUR 4,000 + EUR 1,000 in year 1, and EUR 4,000 + EUR 1,000 in year 2. EU/Maltese nationals pay no fees."}, {"id": "mcast-mv3-diploma-light-vehicle-servicing", "institution": "Malta College of Arts, Science and Technology (MCAST)", "program_name": "Diploma in Light Vehicle Servicing (MV3-A02-25)", "country": "Malta", "campus": "Institute of Engineering and Transport, Land Transport Department (MCAST Main Campus, Paola)", "program_url": "https://mcast.edu.mt/full-catalogue/course/mv3-a02-25/", "start_dates": "Academic year starts early October. The realistic intake for Hassan is October 2027.", "application_deadline": "The 2026/27 international window for full-time prospectus courses closed on 30 June 2026. MCAST says information on 2027/28 admissions will be posted in January 2027. If the pattern repeats, expect a deadline around 30 June 2027 for an early-October 2027 start.", "tuition_fees": "Non-EU (third-country) students: EUR 6,700 for a 1-year Level 3 course (MCAST International Students Course Fee Payment Schedule 2026/2027). Paid as EUR 4,000 within 30 days of the invoice and EUR 2,700 in February. EU/Maltese nationals pay no fees."}, {"id": "mcast-mv3-diploma-automotive-repair-body-paint", "institution": "Malta College of Arts, Science and Technology (MCAST)", "program_name": "Diploma in Automotive Repair (Body and Paint) (MV3-A01-25)", "country": "Malta", "campus": "Institute of Engineering and Transport, Land Transport Department (MCAST Main Campus, Paola)", "program_url": "https://mcast.edu.mt/full-catalogue/course/mv3-a01-25/", "start_dates": "Academic year starts early October. The realistic intake for Hassan is October 2027.", "application_deadline": "The 2026/27 international window for full-time prospectus courses closed on 30 June 2026. MCAST says information on 2027/28 admissions will be posted in January 2027. If the pattern repeats, expect a deadline around 30 June 2027 for an early-October 2027 start.", "tuition_fees": "Non-EU (third-country) students: EUR 6,700 for a 1-year Level 3 course (MCAST International Students Course Fee Payment Schedule 2026/2027). EU/Maltese nationals pay no fees."}, {"id": "toc-malaysia-diploma-motorsport-technology", "institution": "TOC Automotive College (The Otomotif College Sdn. Bhd.)", "program_name": "Diploma in Motorsport Technology (DMS)", "country": "Malaysia", "campus": "Petaling Jaya, Selangor (No. 10, Jalan 19/1, Seksyen 19, 46300)", "program_url": "https://www.toc.edu.my/programmes/diploma-in-motorsport-technology", "start_dates": "International intakes: February, May, July, September, December (TOC international admissions page).", "application_deadline": "", "tuition_fees": "Not published on the official programme or international pages; ask TOC for a fee quotation."}, {"id": "uctati-diploma-automotive-maintenance-technology", "institution": "University College TATI (UC TATI)", "program_name": "Diploma in Automotive Maintenance Technology (DAMT)", "country": "Malaysia", "campus": "Teluk Kalong, Kemaman, Terengganu", "program_url": "https://www.uctati.edu.my/assets/files/26-DAMT-EN.pdf", "start_dates": "Intakes February / April / July / September", "application_deadline": "", "tuition_fees": "International: registration fee RM770 + RM6,560 per semester (about RM13,120 per year in tuition). Brochure correct as of April 2026."}, {"id": "despark-diploma-automotive-technology", "institution": "Despark International College", "program_name": "Diploma in Automotive Technology (DAT)", "country": "Malaysia", "campus": "Despark International College (HQ Petaling Jaya area; also Penang and Melaka branches listed)", "program_url": "https://www.dsic.edu.my/course/diploma-in-automotive-technology-dat/", "start_dates": "", "application_deadline": "", "tuition_fees": "Not published on the official page; the college asks international students to enquire."}, {"id": "inti-diploma-electric-vehicles-technology", "institution": "INTI International University", "program_name": "Diploma in Electric Vehicles Technology", "country": "Malaysia", "campus": "INTI International University (Nilai)", "program_url": "https://newinti.edu.my/programme/diploma-in-electric-vehicles-technology/", "start_dates": "January, May, August", "application_deadline": "", "tuition_fees": "Approx. RM 61,008 total programme fee (international and local), plus 6% SST for international students."}, {"id": "dhu-diploma-automotive-parts-management", "institution": "DRB-HICOM University of Automotive Malaysia (DHU)", "program_name": "Diploma in Automotive Parts Management", "country": "Malaysia", "campus": "Pekan, Pahang (Peramu Jaya Industrial Area)", "program_url": "https://www.en.dhuautomotive.edu.my/diploma-in-automotive-parts-management/", "start_dates": "", "application_deadline": "", "tuition_fees": "International: RM31,000 tuition + RM11,420 other fees = RM42,420 total for 2.5 years (subject to 6% SST), from DHU's international fee structure."}, {"id": "georgian-automotive-business-diploma", "institution": "Georgian College (Automotive Business School of Canada)", "program_name": "Automotive Business (Co-op)", "country": "Canada", "campus": "Barrie, Ontario", "program_url": "https://www.georgiancollege.ca/programs/automotive-business/", "start_dates": "Winter 2027 (Barrie), Fall 2027 (Barrie), Winter 2028 (Barrie)", "application_deadline": "", "tuition_fees": "International tuition CAD $7,619.00 per semester (2026-27 Georgian full-time fee schedule, Fall 2026, programme AUBU), plus compulsory ancillary fees; first-semester total CAD $9,545.01. A CAD $225 co-op fee applies in co-op terms. Georgian's international finance page gives diploma totals of approximately CAD $16,990 to $29,200 per year."}, {"id": "northern-college-motive-power-automotive-service", "institution": "Northern College", "program_name": "Motive Power Technician – Automotive Service", "country": "Canada", "campus": "Timmins Campus, Ontario", "program_url": "https://www.northerncollege.ca/program/motive-power-technician-automotive-service/", "start_dates": "Not shown on the page; it refers applicants to OCAS for current availability.", "application_deadline": "", "tuition_fees": "International tuition CAD $15,715.60 for the full academic year, plus international ancillary fees CAD $1,661.00 (Timmins, 2026-27). Domestic tuition CAD $2,774.97 does not apply to Hassan. Programme fee: ODP certification CAD $50 (year 2)."}, {"id": "st-lawrence-cornwall-motive-power-technician", "institution": "St. Lawrence College", "program_name": "Motive Power Technician", "country": "Canada", "campus": "Cornwall, Ontario", "program_url": "https://www.stlawrencecollege.ca/programs/motive-power-technician/full-time/cornwall", "start_dates": "September 2027", "application_deadline": "", "tuition_fees": "International students 2026-2027: tuition CAD $17,427.60 + programme fees CAD $20.00 + ancillary fees CAD $1,753.96 = CAD $19,201.56 (estimate, based on two semesters)."}, {"id": "cambrian-motive-power-service-management", "institution": "Cambrian College", "program_name": "Motive Power Technician – Service and Management (Automotive)", "country": "Canada", "campus": "Barry Downe campus, Sudbury, Ontario", "program_url": "https://cambriancollege.ca/programs/motive-power-technician-service-and-management", "start_dates": "September 2027 (Fall 2027, Winter 2028, Fall 2028, Winter 2029 semesters)", "application_deadline": "", "tuition_fees": "International students: CAD $19,560.38 estimated first-year cost (the page says fees are estimates based on projections)."}, {"id": "ccat-chongqing-nev-technology-english", "institution": "Chongqing College of Architecture and Technology (重庆建筑科技职业学院, CCAT)", "program_name": "New Energy Vehicle Technology (新能源汽车技术) — English-taught diploma", "country": "China", "campus": "Chongqing (University Town, Shapingba District)", "program_url": "https://www.cqrec.edu.cn/wsc/info/1053/1331.htm", "start_dates": "Spring (February/March) or Autumn (September)", "application_deadline": "Spring intake: 31 December; Autumn intake: 30 June", "tuition_fees": "RMB 15,000 per year (English-taught majors). Accommodation RMB 2,000/year (6-person room). Chinese-taught majors are RMB 12,000/year."}, {"id": "fanshawe-mta9-motive-power-automotive-coop", "institution": "Fanshawe College", "program_name": "Motive Power Technician (Automotive) (Co-op)", "country": "Canada", "campus": "London, Ontario", "program_url": "https://www.fanshawec.ca/programs/mta9-motive-power-technician-automotive-co-op/next", "start_dates": "September 2027 (London: Open for international students)", "application_deadline": "Equal consideration date 1 February; after that first-come, first-served until full", "tuition_fees": "International: about CAD $36,223.36 total program cost for 2026/2027 (approximate; excludes health/dental plan, bus pass and other general fees)."}, {"id": "canadore-motive-power-technician-030609", "institution": "Canadore College", "program_name": "Motive Power Technician", "country": "Canada", "campus": "Commerce Court Campus, North Bay, Ontario", "program_url": "https://www.canadorecollege.ca/programs/motive-power-technician", "start_dates": "Upcoming intake: Fall 2027 (page also lists 'Intake: Monthly')", "application_deadline": "", "tuition_fees": "International 2026-27 (40 weeks): tuition CAD $32,027.91 + ancillary CAD $2,012.55 = CAD $34,040.46."}, {"id": "durham-automotive-technician-service-management-mptn", "institution": "Durham College", "program_name": "Automotive Technician – Service and Management (Motive Power Technician) (Co-op option available)", "country": "Canada", "campus": "Whitby, Ontario", "program_url": "https://durhamcollege.ca/programs/automotive-technician-service-and-management-motive-power-technician", "start_dates": "September 2027 (International Availability: Open)", "application_deadline": "", "tuition_fees": "International 2026-27 standard full-time tuition: CAD $1,388.24 + CAD $6,356.22 international premium = CAD $7,744.46 per semester (ancillary fees extra)."}, {"id": "polytechnics-mauritius-diploma-et-electric-hybrid-vehicles", "institution": "Polytechnics Mauritius Ltd", "program_name": "Diploma in Engineering Technology (Electric and Hybrid Vehicles)", "country": "Mauritius", "campus": "Pamplemousses", "program_url": "https://www.poly.ac.mu/diploma-in-engineering-technology-electric-and-hybrid-vehicles/", "start_dates": "February/March and August/September intakes (international guide); programme page shows 'Starting: N/A'", "application_deadline": "International: apply by the 3rd week of January (Feb/March intake) or the 3rd week of July (Aug/Sept intake)", "tuition_fees": "International diploma tuition USD 5,000 per year (10% early-bird discount to USD 4,500 for non-SADC students paying within 15 days of offer). Plus application fee Rs 1,000 and admin fee Rs 8,000 per year; uniform/accommodation extra. Fees may change yearly."}, {"id": "algonquin-motive-power-technician-0557", "institution": "Algonquin College", "program_name": "Motive Power Technician", "country": "Canada", "campus": "Ottawa, Ontario (Algonquin Centre for Construction Excellence)", "program_url": "https://www.algonquincollege.com/acce/program/motive-power-technician/", "start_dates": "Fall (September) 2027 — international availability: Open", "application_deadline": "Applications received by 1 February given equal consideration (Ontario Colleges); check Algonquin international closing dates", "tuition_fees": "Program-specific fee only via Algonquin's Tuition and Fees Estimator. Algonquin's general international estimate: CAD 17,225–23,000 per 8-month academic year (tuition, health insurance, U-Pass, ancillaries)."}, {"id": "niagara-motive-power-technician-automotive-coop-0740", "institution": "Niagara College", "program_name": "Motive Power Technician – Automotive (Co-op)", "country": "Canada", "campus": "Welland, Ontario", "program_url": "https://www.niagaracollege.ca/trades/program/motive-power-automotive/", "start_dates": "International availability: January 2027 Open, May 2027 Open, September 2027 Open", "application_deadline": "", "tuition_fees": "International 2026-27 estimate (Fall start): Year 1 CAD 20,899.80 (tuition CAD 8,075 per term + ancillary and material fees); Year 2 CAD 19,962.92; estimated program total CAD 40,862.72."}, {"id": "st-clair-motive-power-technician-t167", "institution": "St. Clair College", "program_name": "Motive Power Technician", "country": "Canada", "campus": "Windsor, Ontario (Main Campus)", "program_url": "https://www.stclaircollege.ca/programs/motive-power-technician", "start_dates": "September (program status: Open; international online application available)", "application_deadline": "", "tuition_fees": "International tuition (Fall 2026 intake fee sheet): Year 1 (semesters 1–2) CAD 20,709.60; Year 2 (semesters 3–4) CAD 16,166.82."}, {"id": "confederation-motive-power-techniques-automotive-0384", "institution": "Confederation College", "program_name": "Motive Power Techniques – Automotive", "country": "Canada", "campus": "Thunder Bay, Ontario", "program_url": "https://www.confederationcollege.ca/program/motive-power-techniques-automotive/", "start_dates": "Fall 2027 — open to applications; applicants: domestic and international", "application_deadline": "", "tuition_fees": ""}, {"id": "renton-tc-automotive-technology-aas-certificate", "institution": "Renton Technical College", "program_name": "Automotive Technology (Certificate of Completion and AAS)", "country": "United States", "campus": "Renton, Washington (Seattle area)", "program_url": "https://rtc.edu/academics/areas-of-study/transportation/automotive-technology.php", "start_dates": "Enrollment point: Fall, Winter or Spring quarter. International application deadlines (general applicants): Winter 2027 — 7 December 2026; Spring 2027 — 8 March 2027; Summer 2026 was 15 June, Fall 2026 was 17 August (2027 fall date not yet posted).", "application_deadline": "Spring 2027: 8 March 2027 (international general applicant). Winter 2027: 7 December 2026.", "tuition_fees": "International estimate per year (15 credits/quarter): tuition and fees USD 13,038; living expenses USD 18,258; health insurance, books and supplies USD 1,707; total USD 33,003 (official International Student Services page)."}, {"id": "lone-star-automotive-service-technician-aas", "institution": "Lone Star College", "program_name": "Automotive Service Technician AAS Degree", "country": "United States", "campus": "LSC-North Harris and LSC-Conroe Center (Houston area, Texas)", "program_url": "https://www.lonestar.edu/programs-of-study/auto-tech-aas.htm", "start_dates": "Fall (August) and Spring (January); summer (June) by arrangement with an International Student Officer.", "application_deadline": "Applicants outside the US: Fall — 1 July; Spring — 1 November (Spring 2027 deadline has passed; next realistic intake Fall 2027, apply by 1 July 2027).", "tuition_fees": "2026–27 F-1 estimate (fall + spring): base tuition and fees USD 9,390 for 24 credits (USD 313 per credit hour); mandatory student health insurance USD 2,220; books USD 2,550; room and board USD 10,756; transport USD 2,386; personal USD 3,698; total for student only USD 31,000 (official International Student Cost of Attendance page). Lab fees extra."}, {"id": "austin-cc-automotive-technology-aas", "institution": "Austin Community College (ACC)", "program_name": "Automotive Technology, Associate of Applied Science (also Honda PACT, Toyota T-TEN and Battery Electric Vehicle specialisations)", "country": "United States", "campus": "Austin, Texas (Automotive Technology department)", "program_url": "https://dmcat.austincc.edu/autotech/automotive-technology-programs/", "start_dates": "Fall (August) and Spring (January). New F-1 students are not accepted for summer.", "application_deadline": "New F-1 students: Fall — 1 July; Spring — 15 October (Spring 2027 has passed; next intake Fall 2027, apply by 1 July 2027).", "tuition_fees": "2026–27: out-of-state/international tuition USD 200 per credit hour (in-district) or USD 200 + 201 out-of-district fee per credit hour, plus general/success/sustainability fees of USD 18 per credit hour. ACC's F-1 financial estimate is USD 13,000 tuition and fees plus USD 17,000 living = USD 30,000 per year."}, {"id": "tafe-sa-aur30620-international", "institution": "TAFE SA (TAFE South Australia)", "program_name": "Certificate III in Light Vehicle Mechanical Technology (International)", "country": "Australia", "campus": "Regency Park, Adelaide, South Australia", "program_url": "https://www.tafesa.edu.au/xml/course/in/in_2024TP01296.aspx", "start_dates": "", "application_deadline": "", "tuition_fees": "Tuition AUD 18,730 for the 52-week course (CRICOS register export, November 2026). The government ACIR study-search page shows AUD 17,590. The TAFE SA course page loads fees dynamically and did not display them — confirm the 2027 fee in the offer."}, {"id": "sunitafe-aur30620-international", "institution": "SuniTAFE (Sunraysia Institute of TAFE)", "program_name": "Certificate III in Light Vehicle Mechanical Technology (International) — with Certificate IV and Diploma pathway", "country": "Australia", "campus": "Mildura Campus, Victoria", "program_url": "https://www.sunitafe.edu.au/explore-courses/automotive/certificate-iii-in-light-vehicle-mechanical-technology-international/", "start_dates": "2027 start dates: 18 January, 12 April, 12 July, 4 October (same dates for Cert IV and Diploma).", "application_deadline": "", "tuition_fees": "AUD 4,140 per term; full course AUD 16,560 (2027 international course list). Pathway: Certificate IV AUD 8,280; Diploma of Automotive Technology AUD 8,280."}, {"id": "tiwa-aur40226-aur50216-followon", "institution": "TAFE International Western Australia (delivered by South Metropolitan TAFE)", "program_name": "Certificate IV in Automotive Mechanical Diagnosis → Diploma of Automotive Technology (follow-on after Certificate III)", "country": "Australia", "campus": "Carlisle Campus (Certificate IV) and Kwinana Campus (Diploma), South Metropolitan TAFE, Perth", "program_url": "https://www.tafeinternational.wa.edu.au/tafe-courses/aur50216-diploma-automotive-technology", "start_dates": "Certificate IV: Carlisle, Semester 1, 2027. Diploma: Kwinana, Semester 1, 2027 (the TIWA automotive brochure also lists a July intake at Carlisle). Further intakes may be shown in the online application.", "application_deadline": "", "tuition_fees": "Certificate IV: tuition AUD 9,732 + resources AUD 1,585 + materials AUD 130 (total indicative for the course). Diploma: tuition AUD 9,732 + resources AUD 1,270 + materials AUD 130. Fees are reviewed annually; the Letter of Offer confirms the schedule."}, {"id": "vtc-ive-eg114705-hd-automotive-engineering", "institution": "Vocational Training Council (VTC) – Hong Kong Institute of Vocational Education (IVE)", "program_name": "Higher Diploma in Automotive Engineering (EG114705)", "country": "Hong Kong (China SAR)", "campus": "IVE (Tsing Yi), Hong Kong", "program_url": "https://www.vtc.edu.hk/admission-nls/en/programmes/eg114705-nls-higher-diploma-in-automotive-engineering", "start_dates": "AY2027/28", "application_deadline": "Not shown. The VTC Non-Local Admission Portal opened for AY2027/28 Higher Diploma applications on 26 November 2026.", "tuition_fees": "Non-local students: HK$79,000 for year 1 in AY2026/27 (2 instalments of HK$39,500). AY2027/28: approximately HK$88,500 (US$11,347) per year, subject to annual review. Plus HK$600 application fee, HK$3,000 student service fee (incl. student visa application and insurance), and other fees (caution money, students' union, Chinese/Putonghua study package)."}, {"id": "sault-motive-power-technician-advanced-repair", "institution": "Sault College", "program_name": "Motive Power Technician - Advanced Repair", "country": "Canada", "campus": "Sault Ste. Marie, Ontario", "program_url": "https://www.saultcollege.ca/programs/skilled-trades-and-transportation/motive-power-technician-advanced-repair", "start_dates": "September 2027", "application_deadline": "", "tuition_fees": "International 2026-27 (year 1): tuition CAD 15,910.90 + ancillary CAD 1,924.00 (about CAD 17,835 for year 1)."}, {"id": "lethbridge-automotive-systems-certificate", "institution": "Lethbridge Polytechnic", "program_name": "Automotive Systems", "country": "Canada", "campus": "Lethbridge, Alberta", "program_url": "https://lethpolytech.ca/programs-and-courses/automotive-systems", "start_dates": "Late August (Fall 2027: domestic Open, international Open)", "application_deadline": "", "tuition_fees": "International 2026-27 estimate (year 1): tuition CAD 22,269 + fees CAD 2,790 + books/supplies CAD 2,200."}, {"id": "assiniboine-automotive-technician-certificate", "institution": "Assiniboine College", "program_name": "Automotive Technician", "country": "Canada", "campus": "Brandon, Manitoba (Len Evans Centre for Trades and Technology, North Hill Campus)", "program_url": "https://assiniboine.net/programs/automotive-technician", "start_dates": "September (September 2027 per search summary)", "application_deadline": "", "tuition_fees": "International estimate: tuition CAD 18,740 + course fees CAD 1,830 + Students' Association fees CAD 680 + health insurance CAD 825 + textbooks/tools CAD 4,440 (whole 9-month program)."}, {"id": "holland-college-automotive-technology-diploma", "institution": "Holland College", "program_name": "Automotive Technology", "country": "Canada", "campus": "Summerside Waterfront Campus, Prince Edward Island", "program_url": "https://www.hollandcollege.com/academics/full-time-programs/automotive-technology/index.php", "start_dates": "September 2027 (International applicants: Accepting Applications)", "application_deadline": "", "tuition_fees": "International 2026-27: tuition CAD 12,519 (year 1) / CAD 12,399 (year 2); total payable to college CAD 14,157 (year 1) / CAD 14,017 (year 2); plus books/tools about CAD 2,250 (year 1)."}, {"id": "cna-automotive-service-technician-554", "institution": "College of the North Atlantic (CNA)", "program_name": "Automotive Service Technician (Program 554)", "country": "Canada", "campus": "Bay St. George, Gander or Prince Philip Drive (St. John's), Newfoundland and Labrador", "program_url": "https://www.cna.nl.ca/program/automotive-service-technician", "start_dates": "September intake (International Applications: OPEN)", "application_deadline": "", "tuition_fees": "International 2026-27 estimate: tuition CAD 10,935 (4,685 + 4,685 + 1,565) plus fees, books, health, supplies and computer; total estimated cost CAD 16,236.64."}, {"id": "nscc-automotive-service-and-repair", "institution": "Nova Scotia Community College (NSCC)", "program_name": "Automotive Service and Repair", "country": "Canada", "campus": "Akerley (Dartmouth), Burridge (Yarmouth), Kingstec (Kentville), Lunenburg (Bridgewater), Pictou (Stellarton), Sydney Waterfront", "program_url": "https://www.nscc.ca/programs-and-courses/programs/plandescr.aspx/automotive-service-and-repair", "start_dates": "September 2027 (accepting applications)", "application_deadline": "", "tuition_fees": "International 2026-27 estimate: tuition CAD 13,505; total college fees CAD 16,115 (incl. CAD 1,000 international student fee); total cost incl. tools/books about CAD 20,055."}, {"id": "tru-automotive-service-technician-foundation", "institution": "Thompson Rivers University (TRU)", "program_name": "Automotive Service Technician Foundation", "country": "Canada", "campus": "Kamloops, British Columbia", "program_url": "https://www.tru.ca/trades/trades-programs/automotive-service-technician.html", "start_dates": "September 7, 2027 (Limited Space)", "application_deadline": "", "tuition_fees": ""}, {"id": "nlc-automotive-service-technician-foundation", "institution": "Northern Lights College (NLC)", "program_name": "Automotive Service Technician Foundation Certificate", "country": "Canada", "campus": "Dawson Creek, British Columbia (South Peace campus)", "program_url": "https://www.nlc.bc.ca/programs/automotive-service-technician-foundation-certificate/", "start_dates": "September (cohort intake)", "application_deadline": "", "tuition_fees": "International Year 1: CAD 14,483.70 tuition + CAD 169.96 student fees + CAD 503.15 instruction-related fees + CAD 289.80 medical insurance per four months = CAD 15,446.61 (published estimate). Books, tools, PPE extra."}, {"id": "gie-aur30620-light-vehicle", "institution": "Global Institute of Education (GIE, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Salisbury, Brisbane, Queensland", "program_url": "https://gie.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 19,900 course fee for international students (78 weeks), per the official page."}, {"id": "apeiro-aur30620-light-vehicle", "institution": "Apeiro Institute (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Perth, Western Australia and Sydney, NSW (offshore schedule campuses)", "program_url": "https://apeiro.edu.au/courses/automotive/aur30620/", "start_dates": "2026 offshore schedule: Perth about monthly (5 Jan to 23 Nov 2026); Sydney 2 Feb, 6 Apr, 25 May, 13 Jul, 31 Aug, 12 Oct, 2 Nov 2026. 2027 dates not yet published.", "application_deadline": "", "tuition_fees": "AUD 19,000 offshore tuition + AUD 1,200 materials + AUD 250 enrolment fee (2026 offshore schedule; domestic and onshore fees differ)."}, {"id": "alliance-aur30620-light-vehicle", "institution": "Alliance College (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Adelaide, South Australia", "program_url": "https://alliancecollege.edu.au/courses-automotive/", "start_dates": "January, April, July and October", "application_deadline": "", "tuition_fees": "AUD 23,000 tuition + AUD 1,750 material fee (includes uniform), international students, per the official page."}, {"id": "midcity-aur30620-light-vehicle", "institution": "Mid City College (Midcity College, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Mawson, Canberra, ACT (automotive workshop at Belconnen, ACT)", "program_url": "https://midcity.edu.au/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "aim-institute-aur30620-light-vehicle", "institution": "AIM Institute (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Narrabundah, Canberra, ACT (automotive workshops in Fyshwick, ACT and Queanbeyan West, NSW)", "program_url": "https://aiminstitute.edu.au/course/automotive/aur30616-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 18,300 total course fee for the 57-week course (tuition AUD 17,000 + materials AUD 800 incl. uniform, tools and PPE + non-refundable enrolment fee AUD 500), per the official page."}, {"id": "ausc-aur30620-light-vehicle", "institution": "Australian Sovereign College (AuSC, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Hobart, Tasmania (212A Liverpool Street); also Melbourne CBD and Abbotsford, Victoria", "program_url": "https://www.ausc.edu.au/course/aur30620", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "techie-aur30620-light-vehicle", "institution": "Techie International College (TIC, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Broadmeadows, Melbourne, Victoria (workshops in Broadmeadows and Laverton)", "program_url": "https://techie.edu.au/certificate-iii-in-light-vehicle-mechanical-technology-aur30620/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 11,500 total course fee (tuition AUD 10,500 + non-tuition AUD 500 + application AUD 500) for 63 weeks, per the official page."}, {"id": "techie-aur40216-cert-iv-mechanical-diagnosis", "institution": "Techie International College (TIC, private RTO)", "program_name": "Certificate IV in Automotive Mechanical Diagnosis (follow-on after Certificate III)", "country": "Australia", "campus": "Broadmeadows, Melbourne, Victoria (workshops in Broadmeadows and Laverton)", "program_url": "https://techie.edu.au/certificate-iv-in-automotive-mechanical-diagnosis-aur40216/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 6,000 total course fee (tuition AUD 5,000 + non-tuition AUD 500 + application AUD 500) for 30 weeks, per the official page."}, {"id": "mcc-omaha-automotive-technology-atoas-aas", "institution": "Metropolitan Community College (MCC, Omaha)", "program_name": "Automotive Technology (ATOAS), Associate in Applied Science", "country": "United States", "campus": "South Omaha Campus, Omaha, Nebraska (Automotive Technology building, also home to the Toyota T-TEN programme)", "program_url": "https://www.mccneb.edu/programs/automotive-technology", "start_dates": "Quarterly: Spring 2027 starts 8 March 2027; the recommended plan is based on a fall-quarter start.", "application_deadline": "Prospective F-1 students outside the US: Spring 2027 quarter — 23 December 2026 (classes start 8 March 2027). No late applications. Fall 2027 deadline not yet published (Fall 2026 was 1 July 2026).", "tuition_fees": "International (F-1/F-2) tuition USD 108 per credit hour plus a USD 5 facility fee per credit hour (rates from Winter 2026 quarter). For the 94.5-credit degree that is about USD 10,680 in tuition and facility fees for the whole programme (calculated from the published rates), plus tools (year-1 and year-2 tool lists) and living costs."}, {"id": "gwinnett-tech-automotive-technology-aas", "institution": "Gwinnett Technical College (Technical College System of Georgia)", "program_name": "Automotive Technology, AAS (Nissan Technician Training Academy option)", "country": "United States", "campus": "Lawrenceville, Georgia (Atlanta metro)", "program_url": "https://gwinnetttech.edu/ecmd-division/automotive-technology/", "start_dates": "Fall or Spring semester (F-1 applicants choose Fall or Spring; Summer only by exception)", "application_deadline": "No fixed date shown. The college asks international applicants to apply at least 3 months before the term (for Fall, complete the application and documents by May). Automotive places are in high demand: after applying, new students must email AutomotiveDivision@GwinnettTech.edu immediately.", "tuition_fees": "Foreign-student tuition USD 428 per credit hour (from Fall 2026). Published full-time total for 15+ credits per semester: USD 6,901 including USD 481 mandatory fees, so about USD 13,800 per academic year (two semesters)."}, {"id": "hennepin-tech-automotive-technician-aas", "institution": "Hennepin Technical College (Minnesota State)", "program_name": "Automotive Technician, Associate of Applied Science", "country": "United States", "campus": "Brooklyn Park and Eden Prairie campuses (Minneapolis area, Minnesota)", "program_url": "https://hennepintech.smartcatalogiq.com/en/2026-2027/catalog/degrees-programs/transportation/automotive-technology/automotive-technician-aas", "start_dates": "Fall 2027 (the only intake open to new F-1 students)", "application_deadline": "New F-1 students: Fall 2027 only. Inquiry period 1 November 2026 – 1 February 2027 (request-information form plus an email to International@hennepintech.edu, then a Zoom interview).", "tuition_fees": "2026–27: Auto Tech (ATEC) tuition plus fees USD 235.22 per credit, with the same rate for residents and non-residents. For the 72-credit AAS that is about USD 16,940 for the whole programme (calculated), plus tools and living costs."}, {"id": "occc-automotive-technology-internship-aas", "institution": "Oklahoma City Community College (OCCC)", "program_name": "Automotive Technology — Automotive Technology Internship Program (ATIP), A.A.S.", "country": "United States", "campus": "Oklahoma City, Oklahoma (7777 S. May Ave.)", "program_url": "https://www.occc.edu/academics/areas-of-study/auto-tech/internship.html", "start_dates": "Any time in the school year (summer entry suggested)", "application_deadline": "None stated. OCCC recommends applying at least two months before the semester starts.", "tuition_fees": "Non-resident/international: USD 337.76 per credit hour including standard fees (about USD 4,050 for a 12-credit semester), plus a USD 45 international status fee each fall/spring semester. 66 credits is about USD 22,300 for the whole programme (calculated)."}, {"id": "serc-l3-motorsport-engineering-bangor", "institution": "South Eastern Regional College (SERC)", "program_name": "Level 3 Motorsport Engineering", "country": "United Kingdom", "campus": "Bangor, County Down, Northern Ireland", "program_url": "https://www.serc.ac.uk/course/Level-3-Motorsport-Engineering/24", "start_dates": "September", "application_deadline": "International applications must be submitted by 30 May for September entry (i.e. 30 May 2027 for September 2027).", "tuition_fees": "International tuition: GBP 6,150 per year for Level 3 programmes. Visa funds: first year's fees plus GBP 1,023 per month living costs for up to 9 months."}, {"id": "sccb-l3-motor-vehicle-international", "institution": "South & City College Birmingham (SCCB)", "program_name": "Level 3 Motor Vehicle / Motor Sport (international Student-route Level 3 course)", "country": "United Kingdom", "campus": "Birmingham, England (motor-vehicle courses run at the college's Birmingham campuses; confirm campus)", "program_url": "https://www.sccb.ac.uk/wp-content/uploads/2025/12/SCCB-International-courses-price-list_2025-26.pdf", "start_dates": "", "application_deadline": "", "tuition_fees": "GBP 7,500 per year (2-year course), from the 2025/26 international price list; confirm the 2027/28 fee."}, {"id": "slcc-master-automobile-service-technician-aas", "institution": "Salt Lake Community College (SLCC)", "program_name": "Master Automobile Service Technician (MAST), AAS (CTE)", "country": "United States", "campus": "Miller Campus, Sandy (Salt Lake City area), Utah", "program_url": "https://www.slcc.edu/academics/master-automobile-service-technician-aas-cte.aspx", "start_dates": "Fall (August) or Spring (January); daytime students can finish in two years from either start", "application_deadline": "International applicants outside the US: Fall semester 1 June, Spring semester 1 November, Summer term 1 April (all documents must be in by these dates). Fall 2027 deadline: 1 June 2027.", "tuition_fees": "2026-27 non-resident tuition and fees (charged to all international students): USD 7,614.50 per semester for 12–18 credits, plus a USD 125 international fee per semester. SLCC's published international estimate is USD 15,229 a year for tuition and fees (USD 28,974 a year including living costs and health insurance). Course lab fees and tools are extra."}, {"id": "lwtech-auto-repair-technician-aas", "institution": "Lake Washington Institute of Technology (LWTech)", "program_name": "Auto Repair Technician, AAS", "country": "United States", "campus": "Kirkland, Washington (Seattle area)", "program_url": "https://www.lwtech.edu/academics/school-of-transportation/auto-repair/index.aspx", "start_dates": "Fall quarter (late September) and Spring quarter (early April)", "application_deadline": "Applications are due 30 days before the quarter starts (apply about 3 months ahead). Spring 2027 quarter: 26 February 2027 (classes start 5 April 2027). The automotive programme starts only in Fall and Spring quarters.", "tuition_fees": "International associate-level tuition: USD 11,643 for three quarters at 15 credits (2026-27 estimate), plus about USD 2,419 in mandatory, wellness and technology fees. Per-quarter tuition rises above 18 credits (e.g. USD 4,444.76 for 19 credits on the 2025-26 table), and this programme runs heavy quarters, so expect more. Lab fees and tools are extra."}, {"id": "pcc-portland-automotive-service-technology-aas", "institution": "Portland Community College (PCC)", "program_name": "Automotive Service Technology, AAS (limited entry)", "country": "United States", "campus": "Sylvania Campus, Portland, Oregon", "program_url": "https://www.pcc.edu/programs/auto-service/", "start_dates": "20 new students accepted three times a year: Fall, Winter and Spring terms", "application_deadline": "F-1 applicants outside the US: Winter 2027 — 7 October 2026 (passed); Spring 2027 — 15 January 2027 (classes start 29 March 2027); Summer 2027 — 7 April 2027. Fall 2027 dates 'coming soon'. Separately, the automotive programme asks you to attend its information session one term before you start (by June for Fall, September for Winter, January for Spring).", "tuition_fees": "2026-27 F-1 tuition USD 298 per credit plus fees (USD 4.25 activity + USD 7.35 technology per credit, USD 15 per term). PCC's estimate for 15 credits a term over three terms: USD 13,410 tuition + USD 567 fees a year (USD 35,000 a year with living costs). Tools are extra."}, {"id": "south-seattle-automotive-technology-aas", "institution": "South Seattle College (Seattle Colleges)", "program_name": "Automotive Technology, AAS", "country": "United States", "campus": "South Seattle College, West Seattle, Washington", "program_url": "https://southseattle.edu/programs/automotive-technology/automotive-technology-aas", "start_dates": "Fall (late September) or Spring (early April) quarter", "application_deadline": "Seattle Colleges international (general applicants): Spring 2027 — 25 February 2027; Summer 2027 — 25 May 2027; Fall 2027 — 25 August 2027; Winter 2028 — 25 November 2027. Introductory automotive courses start only in Fall or Spring.", "tuition_fees": "Seattle Colleges 2026-27 international estimate: USD 3,900 tuition + USD 250 fees per quarter at 15 credits, i.e. about USD 11,700 tuition + USD 750 fees per 9-month year. The automotive quarters are 16–20 credits, so tuition will be somewhat higher; some career-training programmes add about USD 500–7,000 in programme fees. Tools USD 200–3,000, boots/coveralls about USD 300, ASE test USD 189."}, {"id": "spokane-cc-automotive-technology-aas", "institution": "Spokane Community College (SCC, Spokane Colleges)", "program_name": "Automotive Technology, Associate in Applied Science", "country": "United States", "campus": "Spokane, Washington", "program_url": "https://scc.spokane.edu/What-to-Study/Programs/Pathway-Course-Map?plan=Automotive+Technology", "start_dates": "College start dates: September, January, April, July. The automotive programme is entered only at its first quarter (confirm cohort start).", "application_deadline": "Applications accepted any time. Four start dates a year (September, January, April, July). New/transfer deadlines published by Spokane Colleges: Winter 2027 — 15 December 2026, Spring 2027 — 15 March 2027. The automotive AAS can be entered only at its first quarter, so confirm which quarters start a new cohort.", "tuition_fees": "2026-27 full-time international tuition and fees at SCC: USD 3,980.85 per quarter (USD 11,942.55 for three quarters; tuition USD 11,642.55). Quarters above 18 credits cost more (USD 336.12 per extra credit). Lab/course fees, tools and books (about USD 942 a year) are extra."}, {"id": "gatewaycc-automotive-service-aas", "institution": "GateWay Community College (Maricopa Community Colleges)", "program_name": "Automotive Service, Associate in Applied Science (Academic Plan 3180)", "country": "United States", "campus": "Phoenix, Arizona (Washington Campus, 108 N. 40th Street)", "program_url": "https://www.gatewaycc.edu/degrees-certificates/applied-technology/automotive-service-3180-aas", "start_dates": "Fall (August–December) and Spring (January–May)", "application_deadline": "International materials guaranteed consideration if received by 1 July (Fall) or 1 November (Spring); transfer F-1 students 1 August / 1 December.", "tuition_fees": ""}, {"id": "fresno-city-college-automotive-technology-as", "institution": "Fresno City College (State Center Community College District)", "program_name": "Automotive Technology, Associate in Science (AS)", "country": "United States", "campus": "Fresno, California (Applied Technology Division)", "program_url": "https://www.fresnocitycollege.edu/academics/divisions/applied-technology-division/automotive.html", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "International: Spring 2027 — 15 November 2026 (passed); Fall 2027 — 15 July 2027.", "tuition_fees": "Fall 2026 international rate: USD 342 tuition + USD 46 enrolment fee per unit (USD 388 per unit), so about USD 9,300 a year for 24 units, plus health insurance, books and fees."}, {"id": "el-camino-automotive-technology-as", "institution": "El Camino College", "program_name": "Automotive Technology, Associate of Science (AS)", "country": "United States", "campus": "Torrance, California (Los Angeles area)", "program_url": "https://www.elcamino.edu/academics/areas-of-study/automotive-technology.php", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "Spring 2027: overseas applicants 15 December 2026; transfer students in the US 15 January 2027.", "tuition_fees": "2026-27 international tuition and fees: USD 416 per unit, about USD 9,984 a year (12 units a semester, fall and spring), plus about USD 1,523 health insurance and small fees."}, {"id": "chaffey-master-automotive-technician-as", "institution": "Chaffey College", "program_name": "Master Automotive Technician, Associate of Science (Automotive Technology)", "country": "United States", "campus": "Rancho Cucamonga, California (Inland Empire, east of Los Angeles)", "program_url": "https://www.chaffey.edu/acc/mit/mit-academic/auto-tech.php", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "New students outside the US: Spring 2027 — 15 October 2026 (passed); Fall 2027 — 1 May 2027. Transfer students: Spring 2027 — 15 December 2026.", "tuition_fees": "International tuition USD 460 per unit: USD 11,040 a year for 24 units, plus required health insurance (USD 1,683) and fees."}, {"id": "aishe-aur30620-light-vehicle", "institution": "Australian Institute for Skills and Higher Education (AISHE, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Caroline Springs, Melbourne, Victoria (Level 1, B2/9 Commercial Road)", "program_url": "https://aishe.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 15,000 tuition + AUD 750 non-tuition = AUD 15,750 total for the 60-week course (official course page)."}, {"id": "menzies-aur30620-light-vehicle", "institution": "Menzies Institute of Technology (Menzies College of Nursing & Health, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "West Melbourne, Victoria (classes at Level 4, 355 Spencer Street; automotive workshop at 87 Mark Street, North Melbourne)", "program_url": "https://menzies.vic.edu.au/courses/automotive/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "Monthly (Australian Government ACIR course search)", "application_deadline": "", "tuition_fees": "Total tuition AUD 11,550 for 56 weeks (Australian Government ACIR course search). The college's own 2026 price-list PDFs did not download from the box, so confirm the 2027 fee and materials fee in the offer."}, {"id": "iomt-aur30620-light-vehicle", "institution": "Institute of Management and Trade (IOMT, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Officer, Victoria (Suite 29, 4 Cardinia Rd; regional study) with campus and workshop at 76-78 Smith St, Kensington, Melbourne", "program_url": "https://iomt.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "Not published on the course page (it says 'Contact Us' for the fee structure)."}, {"id": "vigil-aur30620-light-vehicle", "institution": "Vigil International College (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Parramatta, Sydney, NSW (Suite 2, Level 2, 16-18 Wentworth St)", "program_url": "https://vigilinternationalcollege.edu.au/course/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "8 intakes a year (see the college's Key Dates page)", "application_deadline": "", "tuition_fees": "Offshore students AUD 15,000 (onshore AUD 12,000), plus enrolment fee AUD 300 and material fee AUD 2,000 (official page)."}, {"id": "sai-aur50126-automotive-management", "institution": "Skills Australia Institute (SAI, private RTO)", "program_name": "Diploma of Automotive Management", "country": "Australia", "campus": "Cannington, Perth, Western Australia (230 Railway Parade); Adelaide campus not currently enrolling for this course", "program_url": "https://www.skillsaustralia.edu.au/diploma-of-automotive-management/", "start_dates": "2027 Perth intakes: 04, 18, 25 Jan; 01, 15 Feb; 01 Mar; 05, 12, 26 Apr; 10, 24 May; 07 Jun; 05, 19, 26 Jul; 02, 16, 30 Aug; 04, 11, 25 Oct; 08, 22 Nov; 06 Dec", "application_deadline": "", "tuition_fees": "AUD 5,800 tuition + AUD 500 resource fee (SAI 'Fees & Intake Dates 2026-27' list, v1.5, 5 Nov 2026). SAI's Certificate III in Perth is AUD 16,800 + AUD 900 (78 weeks including 480 hours of vocational placement), and its Certificate IV is AUD 5,800 + AUD 500."}, {"id": "serc-fd-motorsport-engineering-bangor", "institution": "South Eastern Regional College (SERC)", "program_name": "Foundation Degree in Motorsport Engineering (validated by The Open University)", "country": "United Kingdom", "campus": "Bangor, County Down, Northern Ireland", "program_url": "https://www.serc.ac.uk/course/Foundation-Degree-in-Motorsport-Engineering-Validated-by-The-Open-University/17343", "start_dates": "30 August 2027 (12 places listed for 2027/28)", "application_deadline": "International applications must be submitted by 30 May (30 May 2027 for September 2027 entry).", "tuition_fees": "International: GBP 8,250 per year for Level 4 and Higher Education programmes, including Foundation Degrees (SERC international page). The course page shows the Home fee (GBP 3,500 for 2027/28). Extra costs: PPE about GBP 100 and race-event trips about GBP 100."}, {"id": "northbrook-fdeng-motorsport-shoreham", "institution": "Northbrook College (part of Chichester College Group)", "program_name": "Motorsport Engineering Foundation Degree", "country": "United Kingdom", "campus": "Shoreham Airport (Brighton City Airport) campus, Shoreham-by-Sea, West Sussex", "program_url": "https://www.northbrook.ac.uk/courses/motorsport-engineering-foundation-degree/", "start_dates": "21 September 2027", "application_deadline": "", "tuition_fees": "International fee for the foundation degree is not on the course page. Chichester College Group's international HE page lists GBP 8,950 a year for HNC/HND (Levels 4–5) and GBP 10,450 for top-up degrees. Confirm the FD fee."}, {"id": "bfc-l3-motorsport-extended-diploma-blackpool", "institution": "Blackpool and The Fylde College (B&FC)", "program_name": "Motorsport Vehicle Maintenance and Repair – Level 3 Extended Diploma", "country": "United Kingdom", "campus": "Bispham Campus, Blackpool, Lancashire (Advanced Technology Centre)", "program_url": "https://www.blackpool.ac.uk/course/ea1fe475", "start_dates": "6 September 2027", "application_deadline": "", "tuition_fees": "International fee not published. The course page says courses are fully funded for UK-resident 16–18-year-olds and that non-UK residents 'may be liable for course fees'. B&FC's international fee procedure requires a GBP 1,000 deposit after the offer and full first-year fees before a CAS is issued."}, {"id": "hruc-uxbridge-cg-l3-light-vehicle", "institution": "Uxbridge College (HRUC – Harrow, Richmond & Uxbridge Colleges)", "program_name": "C&G Level 3 Diploma in Light Vehicle Maintenance and Repair (7290-13)", "country": "United Kingdom", "campus": "Uxbridge Campus, west London (Hillingdon)", "program_url": "https://www.uxbridgecollege.ac.uk/courses/motor-vehicle-maintenance/c-g-level-3-diploma-in-light-vehicle-maintenance-and-repair-7290-13-c3dmvf", "start_dates": "1 September 2027", "application_deadline": "", "tuition_fees": "HRUC international fee list 2026/27: GBP 8,500 per year for 'Level 3 Programmes – BTEC / UAL / C&G' (listed as 2-year programmes), plus GBP 100–500 for materials, exams, registration and ID. Full first-year fees are needed to secure a place. Confirm the fee for this 1-year course and for 2027/28."}, {"id": "mohawk-446-motive-power-technician", "institution": "Mohawk College", "program_name": "Motive Power Technician (446)", "country": "Canada", "campus": "Fennell Campus, Hamilton, Ontario", "program_url": "https://www.mohawkcollege.ca/programs/skilled-trades/motive-power-technician-446", "start_dates": "January 2027, September 2027, January 2028 (Fennell Campus, listed Open)", "application_deadline": "", "tuition_fees": "International 2026-2027: CAD 19,255 for year 1 (CAD 9,215 tuition and ancillary per semester plus international tax recovery). Safety equipment, tools and exam fees are extra."}, {"id": "conestoga-0741-motive-power-automotive-service", "institution": "Conestoga College", "program_name": "Motive Power Technician - Automotive Service (0741)", "country": "Canada", "campus": "Cambridge (Reuter Dr.), Ontario", "program_url": "https://www.conestogac.on.ca/fulltime/motive-power-technician-automotive-service", "start_dates": "September 2027 (in person, Cambridge)", "application_deadline": "", "tuition_fees": "The page lists 2026-2027 international fees of CAD 4,926.34 (tuition 2,749.92 plus ancillary 2,176.42) for the selected intake. This looks like a single-term figure; confirm the yearly cost with Conestoga. September 2027 fees will be published in spring 2027."}, {"id": "okanagan-automotive-service-technology-diploma", "institution": "Okanagan College", "program_name": "Automotive Service Technology Diploma", "country": "Canada", "campus": "Kelowna, British Columbia", "program_url": "https://www.okanagancollege.ca/programs/automotive-service-technology-diploma", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "sanjac-fast-automotive-technology-aas", "institution": "San Jacinto College", "program_name": "Auto Tech, Future Automotive Service Technicians (FAST) Program - Automotive Technology, AAS", "country": "United States", "campus": "Central Campus, Pasadena (Houston area), Texas", "program_url": "https://publications.sanjac.edu/areas-study/construction-industry-manufacturing-transportation/auto-tech-fast-automotive-technology-aas/", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "International (initial F-1) priority dates: Fall - 15 June; Spring - 1 November (Spring 2027 has passed; next realistic intake Fall 2027, apply by 15 June 2027).", "tuition_fees": "2026-27: USD 223 per credit hour for non-Texas residents/international students, with no extra fees (simplified tuition). San Jac's international estimate: USD 6,690 tuition for fall and spring (total cost of attendance about USD 35,506 a year with living costs)."}, {"id": "hcc-houston-automotive-technician-aas", "institution": "Houston City College (formerly Houston Community College, HCC)", "program_name": "Automotive Technology - Technician, A.A.S.", "country": "United States", "campus": "Automotive Technology Training Center and North Forest Campus, Houston, Texas", "program_url": "https://www.hccs.edu/programs--courses/explore-all-programs/automotive-technology/", "start_dates": "Degree plan starts in Fall (August); F-1 intakes are Fall and Spring", "application_deadline": "New F-1 students: Fall - 15 June; Spring - 15 October (Spring 2027 has passed; apply by 15 June 2027 for Fall 2027).", "tuition_fees": "2026-27: out-of-state/international USD 227 per semester hour (tuition 151 + general fee 50 + technology fee 25 + activity fee 1). A 30-credit year is about USD 6,810 (calculated from the published rate). Students buy their own PPE and tools."}, {"id": "tcc-automotive-service-technology-aas", "institution": "Tarrant County College (TCC)", "program_name": "Automotive Service Technology, AAS", "country": "United States", "campus": "South Campus, Fort Worth, Texas", "program_url": "https://www.tccd.edu/academics/courses-and-programs/programs-a-z/credit/automotive-automotive-service-technology/", "start_dates": "Fall (August) and Spring (January); TCC advises F-1 students not to start in Summer", "application_deadline": "F-1 application packet: Spring - before 1 November; Summer - before 1 April; Fall - before 1 July (apply before 1 July 2027 for Fall 2027).", "tuition_fees": "TCC international estimate: USD 8,370 tuition and fees for fall and spring (9 months); total cost of attendance about USD 30,417. Students supply their own hand tools."}, {"id": "dallas-college-automotive-career-technician-aas", "institution": "Dallas College", "program_name": "Automotive Career Technician A.A.S.", "country": "United States", "campus": "Brookhaven, Cedar Valley and Eastfield campuses, Dallas area, Texas", "program_url": "https://www.dallascollege.edu/study/automotive-technology/", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "", "tuition_fees": "2026-27: USD 250 per credit hour for out-of-state/out-of-country students (USD 250 minimum). A 30-credit year is about USD 7,500 (calculated from the published rate)."}, {"id": "st-philips-automotive-technology-aas", "institution": "St. Philip's College (Alamo Colleges District)", "program_name": "Automotive Technology, A.A.S.", "country": "United States", "campus": "MLK Campus (Applied Science Building), San Antonio, Texas", "program_url": "https://www.alamo.edu/spc/academics/programs/automotive-technology/automotive-technology/", "start_dates": "Fall (August) and Spring (January)", "application_deadline": "New international students applying from outside the US: Fall - 15 May; Spring - 1 October (apply by 15 May 2027 for Fall 2027).", "tuition_fees": "St. Philip's estimate for international students: USD 7,972 tuition and fees per year (total minimum expenses USD 28,500 a year). International students pay non-resident tuition and general fees plus the activity fee."}, {"id": "deanza-automotive-technology-as", "institution": "De Anza College", "program_name": "Automotive Technology, Associate in Science (Daytime Program: Option A Machining and Engine Repair, B Engine Performance, or C Chassis and Powertrain)", "country": "United States", "campus": "Cupertino, California (Silicon Valley)", "program_url": "https://www.deanza.edu/autotech/degrees.html", "start_dates": "F-1 admission four times a year: Fall (late September), Winter (early January), Spring (early April), Summer", "application_deadline": "F-1 applications: Fall - 15 August; Winter - 15 November; Spring - 15 February; Summer - 15 April. The Auto Tech Daytime Program also has its own application.", "tuition_fees": "2026-27: USD 284 per unit; USD 10,224 tuition and fees for fall, winter and spring at 12 units per quarter; mandatory health insurance USD 1,665; total estimate USD 26,239."}, {"id": "gladstone-aur30620-light-vehicle", "institution": "Gladstone International College (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "1A Palmerston Grove, Oakleigh, Victoria", "program_url": "https://gladstone.edu.au/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "Tuition AUD 10,000; admission fee AUD 250; material fee AUD 750; total course fees AUD 11,000."}, {"id": "innovative-aur30620-light-vehicle", "institution": "Innovative Institute of Australia (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Main campus 1A Palmerston Grove, Oakleigh; automotive workshop 1/68 Fenton Street, Huntingdale, Victoria", "program_url": "https://innovative.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "Tuition AUD 13,500; admission fee AUD 250; material fee AUD 1,250; total course fees AUD 15,000."}, {"id": "aict-aur30620-light-vehicle", "institution": "Automotive International College of Trades (Aon International College of Trades, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Classroom Suite 5, Level 6, 68 Grenfell Street, Adelaide; automotive workshop at Panda Motors, Edwardstown, South Australia", "program_url": "https://aict.edu.au/courses/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "Tuition AUD 15,000; enrolment fee AUD 350; materials fee AUD 750. Non-tuition fees may apply (International Student Handbook)."}, {"id": "mmc-aur30620-light-vehicle", "institution": "Melbourne Metropolitan College (MMC, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Melbourne, Adelaide and Gold Coast campuses", "program_url": "https://mmc.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "Fees 2026: tuition AUD 16,700 (excludes material and enrolment fees)."}, {"id": "northampton-aur30620-light-vehicle", "institution": "Northampton College (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "1 & 10, 216 New Cleveland Rd, Tingalpa, Queensland", "program_url": "https://northampton.qld.edu.au/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "swann-aur30620-light-vehicle", "institution": "Swann College (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Adelaide (Kilkenny SA) and Sydney (Strathfield South NSW) campuses and workshops", "program_url": "https://swanncollege.edu.au/international-courses/aur30620-certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "Rolling intakes", "application_deadline": "", "tuition_fees": ""}, {"id": "swann-aur50116-diploma-automotive-management", "institution": "Swann College (private RTO)", "program_name": "Diploma of Automotive Management", "country": "Australia", "campus": "Adelaide (Kilkenny SA) and Sydney (Strathfield South NSW) campuses and workshops", "program_url": "https://swanncollege.edu.au/international-courses/aur50116-diploma-in-automotive-management/", "start_dates": "Rolling intakes", "application_deadline": "", "tuition_fees": ""}, {"id": "intech-aur30620-light-vehicle", "institution": "InTech Institute of Technology (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Brisbane (Milton QLD) and Sydney (Silverwater NSW) campuses with automotive workshop", "program_url": "https://www.intech.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 24,000 total for international students (includes PPE and resources; excludes OSHC, visa, accommodation)"}, {"id": "acumen-aur30620-light-vehicle", "institution": "Acumen Institute of Further Education (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "City campus, Level 8, 55 Swanston St, Melbourne VIC", "program_url": "https://acumen.edu.au/courses/automotive-courses/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 15,600 tuition (from the college's fees page)"}, {"id": "pax-aur30620-light-vehicle", "institution": "Pax Institute of Education (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Collins Street campus (Melbourne CBD) and Ascot Vale automotive campus", "program_url": "https://www.pax.edu.au/courses/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "glen-aur30620-light-vehicle", "institution": "Glen Institute (private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Collins Street, Melbourne (classes) and South Melbourne workshop (51 Brady Street)", "program_url": "https://glen.edu.au/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": ""}, {"id": "mcbt-aur30620-light-vehicle", "institution": "Melbourne College of Business and Technology (MCBT, private RTO)", "program_name": "Certificate III in Light Vehicle Mechanical Technology", "country": "Australia", "campus": "Level 9, 190 Queen St, Melbourne (classes); workshop at Truganina VIC", "program_url": "https://mcbt.vic.edu.au/our-courses/certificate-iii-in-light-vehicle-mechanical-technology/", "start_dates": "", "application_deadline": "", "tuition_fees": "AUD 11,500 tuition + AUD 1,500 materials + AUD 250 application fee (international onshore)"}, {"id": "wqcc-dep5798-automobile-mechanics", "institution": "Western Québec Career Centre (WQCC, Western Québec School Board)", "program_name": "Automobile Mechanics (DEP 5798)", "country": "Canada", "campus": "100 Frank Robinson, Gatineau (Aylmer), Quebec", "program_url": "https://www.wqcc.ca/automotive", "start_dates": "September and January starts listed on the course page; Inforoute FPT lists a day group starting 30 August 2027.", "application_deadline": "", "tuition_fees": "International fee not published. Course page: Quebec residents pay no tuition; textbooks and materials CAD 330."}, {"id": "lbpsb-wicc-dep5798-automobile-mechanics", "institution": "West Island Career Centre (WICC, Lester B. Pearson School Board)", "program_name": "Automobile Mechanics (DEP 5798)", "country": "Canada", "campus": "Pierrefonds, Montreal, Quebec", "program_url": "https://lbpsbintl.ca/program/automobile-mechanics/", "start_dates": "November 2026, January 2027, March 2027 and May 2027 (international page); Inforoute FPT lists day groups on 11 January, 23 March and 3 May 2027.", "application_deadline": "", "tuition_fees": "CAD 27,150 for the programme (including the CAD 300 application fee), per the LBPSB international page."}, {"id": "emsb-lmac-dep5798-automobile-mechanics", "institution": "Laurier Macdonald Career Centre (English Montreal School Board)", "program_name": "Automobile Mechanics (DEP 5798)", "country": "Canada", "campus": "Saint-Léonard, Montreal, Quebec", "program_url": "https://lmaccareercentre.com/career-programs/automotive-program/automobile-mechanics/", "start_dates": "Inforoute FPT day groups: 26 January 2027 and 8 April 2027 (an evening group starts 23 March 2027).", "application_deadline": "", "tuition_fees": "Full international fee not published; EMSB says to contact it or its representative. Application: CAD 500 non-refundable fee + CAD 4,500 tuition deposit (refunded if admission is denied or the study permit is refused with documentation)."}, {"id": "nfsb-nova-dep5798-automobile-mechanics", "institution": "Nova Career Centre (New Frontiers School Board)", "program_name": "Automobile Mechanics (DEP 5798)", "country": "Canada", "campus": "70 Maple, Châteauguay, Quebec", "program_url": "https://nfsb.me/vocational-training/learn-a-trade/automobile-mechanics/", "start_dates": "Inforoute FPT day groups: 18 January 2027 and 20 September 2027.", "application_deadline": "", "tuition_fees": "International tuition is on a separate 2026-2027 fee sheet that could not be read. Application fees CAD 1,250 (CAD 1,000 application + CAD 250 non-refundable admin), credited to tuition if accepted. The CAD 697.09 cost on the course page is the Quebec-resident cost."}, {"id": "waketech-a60160-automotive-systems-technology", "institution": "Wake Technical Community College (Wake Tech)", "program_name": "Automotive Systems Technology, AAS (A60160)", "country": "United States", "campus": "Scott Northern Wake Campus, Hendrick Center for Automotive Excellence (6851 Perry Creek Road, Raleigh)", "program_url": "https://www.waketech.edu/programs-courses/credit/automotive-systems-technology/degrees-programs/a60160", "start_dates": "Fall or Spring semester", "application_deadline": "", "tuition_fees": "International estimate USD 9,310 a year tuition and fees (USD 4,655 per semester); Wake Tech's I-20 budget totals USD 29,360 a year including living costs."}, {"id": "tric-automotive-technology-aas", "institution": "Cuyahoga Community College (Tri-C)", "program_name": "Automotive Technology, Associate of Applied Science", "country": "United States", "campus": "Advanced Automotive Technology Center, 11000 Pleasant Valley Road, Parma, Ohio", "program_url": "https://www.tri-c.edu/programs/automotive-technology/index.html", "start_dates": "Fall cohort (AAS)", "application_deadline": "", "tuition_fees": "2026-27 out-of-state rate USD 306.19 per credit (instruction + general/technology fee + out-of-state surcharge), about USD 4,899 for a 16-credit semester, plus a USD 70 institutional fee per semester and USD 50 lab fees on AUTO courses. Tri-C's F-1 pages read did not state the international rate, so confirm."}, {"id": "clc-master-automotive-service-aas", "institution": "College of Lake County (CLC)", "program_name": "Master Automotive Service Technology, A.A.S. (Plan 24AH)", "country": "United States", "campus": "Grayslake campus (19351 W. Washington St.)", "program_url": "https://www.clcillinois.edu/programs/egrdv/automotive-technology/master-automotive-service-technician-aas-career-degree", "start_dates": "Fall and Spring (spring 2027 classes start 19 January 2027)", "application_deadline": "", "tuition_fees": "International: USD 538.33 per credit (USD 505.10 tuition + USD 33.23 fees); CLC's I-20 budget shows USD 12,920 for 24 credits (one academic year). Total I-20 budget USD 28,322 a year."}, {"id": "occ-automobile-servicing-aas", "institution": "Oakland Community College (OCC)", "program_name": "Automobile Servicing, AAS (AUS.AAS)", "country": "United States", "campus": "Auburn Hills campus", "program_url": "https://www.oaklandcc.edu/programs/aus/", "start_dates": "", "application_deadline": "", "tuition_fees": "Programme page: in-district programme cost USD 7,259; out-of-district USD 13,664 (2026-27 out-of-district rate USD 224 per billable contact hour), plus USD 110 student fees per semester. The international/out-of-state rate was not found on pages read; confirm."}];
+  let S=null, CSRF="", dirty=false, tTimer=null, tab="vault";
+  function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2600); }
+  function setTheme(){ $("theme").textContent=document.documentElement.dataset.theme==="dark"?"🌙":"☀️"; }
+  $("theme").onclick=()=>{ const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=t; try{localStorage.setItem("hassan-theme",t)}catch(e){} setTheme(); }; setTheme();
+  const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+  const fmtDate=iso=>{ try{ return new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kuwait",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" (Kuwait)"; }catch(e){ return iso; } };
+  function today(){ const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kuwait"})); d.setHours(0,0,0,0); return d; }
+  function daysTo(ymd){ if(!ymd) return null; const [y,m,d]=ymd.split("-").map(Number); return Math.round((new Date(y,m-1,d)-today())/86400000); }
+  function expChip(ymd){ const n=daysTo(ymd); if(n==null) return ""; if(n<0) return `<span class="chip bad">Expired</span>`; if(n<183) return `<span class="chip warn">⚠ ${n<62?n+" days":Math.floor(n/30.4)+" months"} left</span>`; return `<span class="chip ok">Valid ${Math.floor(n/30.4)} mo+</span>`; }
+
+  async function api(body){ const r=await fetch(API,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":CSRF},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({error:"HTTP "+r.status})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }
+  async function load(){
+    const r=await fetch(API+"?a=state",{credentials:"same-origin",cache:"no-store"});
+    if(r.status===401||r.status===403){ showLock(); return; }
+    const j=await r.json(); if(!j.ok){ showLock(j.error); return; }
+    S=j; if(!S.applications) S.applications=[]; CSRF=j.csrf||""; $("lock").classList.add("hide"); $("app").classList.remove("hide");
+    renderVault(); renderProfile(); renderTracker(); renderApps();
+  }
+  function showLock(msg){ S=null; $("app").classList.add("hide"); $("lock").classList.remove("hide"); if(msg) $("lockmsg").textContent=msg; }
+  $("lockbtn").onclick=()=>{ if(window.HFAV&&HFAV.openLogin) HFAV.openLogin(); };
+  let wasSigned=null;
+  function onAuth(){ if(!window.HFAV||!HFAV.loaded()) return; const a=HFAV.isSignedIn?HFAV.isSignedIn():HFAV.isAdmin(); if(a===wasSigned) return; wasSigned=a; if(a) load().catch(e=>toast(e.message)); else showLock(); }
+  if(window.HFAV){ HFAV.onChange(onAuth); onAuth(); }
+  $("delacct").onclick=async()=>{
+    if(!confirm("This permanently deletes your profile, documents, applications, favourites and notes. This cannot be undone.")) return;
+    const w=prompt("Type DELETE to confirm");
+    if(w!=="DELETE"){ toast("Account not deleted"); return; }
+    try{
+      await api({a:"delete_account",confirm:"DELETE"});
+      toast("Your account and data have been deleted");
+      wasSigned=null; showLock("Your account and data have been deleted. You can sign in again with Google to start fresh.");
+      if(window.HFAV){ try{ await fetch("api.php",{credentials:"same-origin",cache:"no-store"}).then(r=>r.json()).then(function(){ /* refresh nav via logout state */ }); }catch(e){} }
+      // Force fav widget to signed-out state
+      if(window.HFAV){ location.reload(); }
+    }catch(e){ toast(e.message); }
+  };
+
+
+  // tabs
+  document.querySelectorAll(".atabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; document.querySelectorAll(".atabs button").forEach(x=>x.classList.toggle("on",x===b)); document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+tab)); try{history.replaceState(null,"","#"+tab)}catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
+  const h0=location.hash.slice(1); const hm=h0.match(/^apps-([a-z0-9-]+)$/);
+  if(hm){ openAppId=hm[1]; setTimeout(()=>document.querySelector('.atabs [data-tab=apps]').click(),0); }
+  else if(["prof","track","apps"].includes(h0)) setTimeout(()=>document.querySelector(`.atabs [data-tab=${h0}]`).click(),0);
+
+  // ---------- vault ----------
+  function hasDoc(k){ return S && (S.vault[k]||[]).length>0; }
+  function renderVault(){
+    const slots=S.slots, filled=slots.filter(s=>hasDoc(s.key)).length;
+    $("vsum").textContent=`${filled} of ${slots.length} filled`; $("vprog").style.width=(filled/slots.length*100)+"%"; $("tc-v").textContent=`${filled}/${slots.length}`;
+    $("slots").innerHTML=slots.map(s=>{
+      const docs=S.vault[s.key]||[]; const have=docs.length>0;
+      const warn=s.expiry&&docs.some(d=>{const n=daysTo(d.expiry);return n!=null&&n<183;});
+      const noexp=s.expiry&&have&&docs.some(d=>!d.expiry);
+      return `<div class="nt slot ${have?'ok':'miss'}" data-slot="${s.key}">
+        <div class="sh"><h3>${esc(s.label)}</h3>${have?`<span class="chip ${warn?'warn':'ok'}">✓ ${docs.length>1?docs.length+" files":"Uploaded"}</span>`:`<span class="chip miss">Missing</span>`}</div>
+        ${docs.map(d=>`<div class="doc"><div class="dn" title="${esc(d.name)}">${d.type==='pdf'?'📕':d.type==='docx'?'📘':'🖼'} ${esc(d.name)}</div>
+          <div class="mut">${fmtSize(d.size)} · uploaded ${fmtDate(d.uploaded)}</div>
+          ${s.expiry?`<div class="row"><label class="ex">Expiry <input type="date" value="${esc(d.expiry||"")}" data-exp="${d.id}"></label>${expChip(d.expiry)}${!d.expiry?'<span class="chip warn">Set expiry</span>':''}</div>`:""}
+          <div class="row"><a class="btn sm" href="${API}?a=dl&id=${d.id}">⬇ Download</a><button class="btn sm danger" type="button" data-del="${d.id}" data-name="${esc(d.name)}">🗑 Delete</button></div></div>`).join("")}
+        <div class="upbar"><i></i></div>
+        <div><span class="btn sm ${have&&!s.multi?'':'teal'} up">${have?(s.multi?"＋ Add another":"⟳ Replace"):"⬆ Upload"}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-up="${s.key}" aria-label="Upload ${esc(s.label)}"></span></div>
+      </div>`; }).join("");
+    document.querySelectorAll("[data-up]").forEach(i=>i.onchange=()=>{ if(i.files[0]) upload(i.dataset.up,i.files[0],i.closest(".slot")); i.value=""; });
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{ if(!confirm(`Delete “${b.dataset.name}”? This cannot be undone.`)) return; try{ const j=await api({a:"delete",id:b.dataset.del}); S.vault=j.vault; renderVault(); renderTracker(); toast("Deleted"); }catch(e){ toast(e.message); } });
+    document.querySelectorAll("[data-exp]").forEach(i=>i.onchange=async()=>{ try{ const j=await api({a:"expiry",id:i.dataset.exp,expiry:i.value}); S.vault=j.vault; renderVault(); toast("Expiry saved"); }catch(e){ toast(e.message); } });
+  }
+  function upload(slot,file,el){
+    const ext=(file.name.split(".").pop()||"").toLowerCase();
+    if(!S.types.includes(ext)){ toast("Allowed: PDF, JPG, PNG"); return; }
+    if(file.size>S.max_mb*1048576){ toast("File too large (max "+S.max_mb+" MB)"); return; }
+    const fd=new FormData(); fd.append("a","upload"); fd.append("slot",slot); fd.append("file",file);
+    const x=new XMLHttpRequest(); x.open("POST",API); x.setRequestHeader("X-CSRF-Token",CSRF); x.withCredentials=true;
+    el.classList.add("busy"); const bar=el.querySelector(".upbar i");
+    x.upload.onprogress=e=>{ if(e.lengthComputable) bar.style.width=(e.loaded/e.total*100)+"%"; };
+    x.onload=()=>{ el.classList.remove("busy"); let j={}; try{j=JSON.parse(x.responseText)}catch(e){}
+      if(x.status===200&&j.ok){ S.vault=j.vault; renderVault(); renderTracker(); toast("Uploaded ✓"); } else toast(j.error||("Upload failed (HTTP "+x.status+")")); };
+    x.onerror=()=>{ el.classList.remove("busy"); toast("Upload failed — network"); };
+    x.send(fd);
+  }
+
+  // ---------- profile ----------
+  const PF=[
+    ["Identity",[["full_name","Full name (exactly as passport)"],["other_names","Other / previous names"],["dob","Date of birth","date"],["gender","Gender","sel",["","Male","Female"]],["birth_place","Place / country of birth"],["nationality","Nationality"],["second_nationality","Other nationality (if any)"]]],
+    ["Passport",[["passport_no","Passport number"],["passport_issue","Issue date","date"],["passport_expiry","Expiry date","date"],["passport_place","Place of issue / authority"]]],
+    ["Contact & residence",[["residence_country","Country of residence"],["civil_id","Kuwait Civil ID number"],["address","Home address in Kuwait","ta"],["phone","Mobile phone (with +965)"],["whatsapp","WhatsApp (if different)"],["email","Email address","email"]]],
+    ["Parent / emergency contact",[["parent_name","Name"],["parent_relation","Relationship"],["parent_phone","Phone"],["parent_email","Email","email"],["parent_occupation","Occupation (often asked for funding)"]]],
+    ["OTHM Level 3 diploma",[["othm_title","Qualification title"],["othm_centre","Study centre / college"],["othm_country","Country of study"],["othm_start","Start date","date"],["othm_end","Completion / expected date","date"],["othm_grade","Grade / result"],["othm_units","Units / modules (if needed)","ta"]]],
+    ["School",[["school_name","School name"],["school_country","Country"],["school_curriculum","Curriculum / certificate (e.g. Kuwait secondary, IGCSE)"],["school_years","Years attended"],["school_grade","Final result / percentage"],["maths_result","Maths result (grade / mark)"]]],
+    ["English test",[["eng_type","Test type","sel",["","IELTS Academic","IELTS UKVI","PTE Academic","TOEFL iBT","Duolingo","Other","Not taken yet"]],["eng_score","Overall score"],["eng_bands","Band scores (L / R / W / S)"],["eng_date","Test date","date"],["eng_trf","Test report / reference no."]]],
+    ["Experience",[["experience","Work / workshop / garage experience (dates, place, tasks)","ta wide"],["skills","Skills, tools, licences (e.g. driving licence)","ta wide"]]],
+    ["Study plans",[["intended_start","Intended start (e.g. Sep 2027)"],["prefs","Programme preferences (order of choice)","ta wide"],["career_goal","Career goal (one or two lines)","ta wide"]]],
+    ["Visa & funding",[["visa_history","Previous visas (country, type, dates)","ta"],["visa_refusals","Any visa refusals? (details)","ta"],["travel_history","Travel history (last 10 years)","ta"],["funding","Funding source","sel",["","Parent / family","Personal savings","Scholarship","Sponsor / employer","Loan","Mixed"]],["sponsor_details","Sponsor details (name, relation, amount)","ta"]]],
+    ["Other",[["disability","Disability / support needs (or 'None')","ta"],["medical","Medical conditions to declare (optional)","ta"],["criminal","Criminal convictions? (Yes / No + details)"],["agent","Using an education agent? (name)"]]],
+    ["Personal statement",[["statement","Personal statement text","ta big wide"]]],
+  ];
+  function pval(k){ return (S.profile&&S.profile[k])||""; }
+  function renderProfile(){
+    $("pform").innerHTML=PF.map(([t,fs])=>`<div class="nt psec"><h3>${t}</h3><div class="fgrid">${fs.map(([k,l,ty,opt])=>{ ty=ty||"text"; const wide=/wide/.test(ty)?" wide":"";
+      if(/^ta/.test(ty)) return `<label class="fld${wide}"><span>${l}</span><textarea name="${k}" class="${/big/.test(ty)?'big':''}">${esc(pval(k))}</textarea></label>`;
+      if(ty==="sel") return `<label class="fld"><span>${l}</span><select name="${k}">${opt.map(o=>`<option ${o===pval(k)?"selected":""} value="${esc(o)}">${o||"—"}</option>`).join("")}</select></label>`;
+      return `<label class="fld${wide}"><span>${l}</span><input name="${k}" type="${ty}" value="${esc(pval(k))}"></label>`; }).join("")}</div></div>`).join("");
+    $("pform").oninput=()=>{ dirty=true; $("pst").textContent="Unsaved changes"; $("pst").classList.add("dirty"); };
+    profStats(); renderCopy();
+  }
+  function profStats(){ const keys=PF.flatMap(s=>s[1].map(f=>f[0])); const n=keys.filter(k=>pval(k)).length; $("tc-p").textContent=Math.round(n/keys.length*100)+"%"; $("psum").textContent=`${n} of ${keys.length} fields filled`+(S.profile&&S.profile._saved?` · saved ${fmtDate(S.profile._saved)}`:""); }
+  function collect(){ const o={}; new FormData($("pform")).forEach((v,k)=>{ o[k]=String(v).trim(); }); return o; }
+  async function saveProfile(){ $("psave").disabled=true; try{ const j=await api({a:"profile",profile:collect()}); S.profile=j.profile; dirty=false; $("pst").textContent="Saved ✓"; $("pst").classList.remove("dirty"); profStats(); renderCopy(); toast("Profile saved"); }catch(e){ toast(e.message); } $("psave").disabled=false; }
+  $("psave").onclick=saveProfile;
+  window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
+  function renderCopy(){
+    $("copyv").innerHTML=`<div class="mut" style="margin:0 2px 10px">Copy-ready: tap 📋 to copy a field into a college portal.</div>`+PF.map(([t,fs])=>{ const rows=fs.filter(f=>pval(f[0])); if(!rows.length) return ""; return `<div class="nt cv-sec"><h3 style="margin-bottom:6px">${t}</h3>${rows.map(([k,l])=>`<div class="cv-row"><div style="min-width:0"><div class="k">${l}</div><div class="v">${esc(pval(k))}</div></div><button type="button" class="cpy" data-cp="${k}">📋</button></div>`).join("")}</div>`; }).join("")+`<button class="btn sm" id="cpall" type="button">📋 Copy everything as text</button>`;
+    document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copy(pval(b.dataset.cp)));
+    const ca=$("cpall"); if(ca) ca.onclick=()=>copy(PF.map(([t,fs])=>{ const r=fs.filter(f=>pval(f[0])); return r.length?`== ${t} ==\n`+r.map(([k,l])=>`${l}: ${pval(k)}`).join("\n"):""; }).filter(Boolean).join("\n\n"));
+  }
+  function copy(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied"),()=>{ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); toast("Copied"); }); }
+  $("pcopy").onclick=()=>{ const on=!$("copyv").classList.contains("on"); if(on&&dirty) toast("Save first to include unsaved changes"); $("copyv").classList.toggle("on",on); document.querySelectorAll(".pform").forEach(x=>x.classList.toggle("hide",on)); $("pcopy").textContent=on?"✏️ Edit form":"📋 Copy-ready view"; };
+  $("pprint").onclick=()=>{ renderCopy(); window.print(); };
+
+  // ---------- tracker ----------
+  function cdChip(ymd){ const n=daysTo(ymd); if(n==null) return `<span class="cd" style="color:rgba(255,255,255,.55)">No deadline set</span>`; if(n<0) return `<span class="cd" style="color:#fda4af">Deadline passed</span>`; if(n===0) return `<span class="cd" style="color:#fda4af">Due today</span>`; return `<span class="cd" style="color:${n<=14?'#fda4af':n<=45?'#fcd34d':'#5eead4'}">⏳ ${n} day${n>1?"s":""} left</span>`; }
+  function renderTracker(){
+    if(!S) return; const R=S.tracker||[];
+    const sub=R.filter(r=>["Submitted","Offer","Conditional offer","Accepted","Visa"].includes(r.status)).length;
+    $("tc-t").textContent=R.length+" colleges"; $("tsum").textContent=`${R.length} colleges · ${sub} submitted or further`;
+    const slotLab=Object.fromEntries(S.slots.map(s=>[s.key,s.label.replace(/ \(.*\)/,"")]));
+    $("trows").innerHTML=R.map((r,i)=>`<div class="nt trow" data-i="${i}">
+      <div class="th"><div style="min-width:0"><h3>${FLAG[r.country]||"🎓"} ${esc(r.institution)}</h3><div class="pn">${esc(r.programme||"")}</div></div><span class="grp ${r.group==="Top 5"?"":"b"}">${r.group==="Top 5"&&r.rank?"#"+r.rank:esc(r.group||"Added")}</span></div>
+      <div class="tgrid">
+        <label class="fld"><span>Status</span><select data-f="status" class="st-${esc((r.status||"").split(" ")[0])}">${S.statuses.map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select></label>
+        <label class="fld"><span>Deadline</span><input type="date" data-f="deadline" value="${esc(r.deadline||"")}"></label>
+        <div class="fld wide" style="flex-direction:row;justify-content:space-between;align-items:center">${cdChip(r.deadline)}${r.deadline_note?`<span class="mut" style="text-align:right">${esc(r.deadline_note)}</span>`:""}</div>
+        <label class="fld wide"><span>Application portal URL</span><input type="url" data-f="portal" placeholder="https://…" value="${esc(r.portal||"")}"></label>
+        <label class="fld wide"><span>Fee (as published / application fee)</span><input data-f="fee" value="${esc(r.fee||"")}"></label>
+      </div>
+      <div><div class="mut" style="margin-bottom:5px">Documents required — tap to toggle</div><div class="dchips">${S.slots.map(s=>{ const req=(r.docs||[]).includes(s.key); return `<button type="button" class="dchip ${req?"req":""} ${req&&hasDoc(s.key)?"have":""}" data-doc="${s.key}">${req?(hasDoc(s.key)?"✓ ":"! "):""}${esc(slotLab[s.key])}</button>`; }).join("")}</div></div>
+      <label class="fld"><span>Notes</span><textarea data-f="notes" style="min-height:64px">${esc(r.notes||"")}</textarea></label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm teal" type="button" data-start="${esc(r.id)}">${(S.applications||[]).some(a=>a.program_id===r.id)?"📅 Open timeline":"📅 Start application"}</button></div>
+      <div class="tmeta"><span>${r.program_url?`<a href="./#p-${encodeURIComponent(r.id)}" style="color:#5eead4">Programme details</a> · <a href="${esc(r.program_url)}" target="_blank" rel="noopener" style="color:#5eead4">Official page ↗</a>`:""}${r.portal?` · <a href="${esc(r.portal)}" target="_blank" rel="noopener" style="color:#5eead4">Portal ↗</a>`:""}</span><span>Updated ${r.updated?fmtDate(r.updated):"—"}</span></div>
+      ${r.group?"":`<button class="btn sm danger" type="button" data-rm="${i}" style="align-self:flex-start">Remove</button>`}
+    </div>`).join("");
+    document.querySelectorAll(".trow [data-f]").forEach(el=>{ const ev=el.tagName==="SELECT"||el.type==="date"?"change":"input"; el.addEventListener(ev,()=>{ const i=+el.closest(".trow").dataset.i; R[i][el.dataset.f]=el.value; queueSave(ev==="change"); }); });
+    document.querySelectorAll(".trow [data-doc]").forEach(b=>b.onclick=()=>{ const r=R[+b.closest(".trow").dataset.i]; const k=b.dataset.doc; r.docs=(r.docs||[]).includes(k)?r.docs.filter(x=>x!==k):[...(r.docs||[]),k]; queueSave(true); });
+    document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ if(!confirm("Remove this college from the tracker?")) return; R.splice(+b.dataset.rm,1); queueSave(true); });
+    document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{ openAppsTab(); startFromProgram(b.dataset.start); });
+  }
+  function queueSave(rerender){ clearTimeout(tTimer); tTimer=setTimeout(saveTracker, rerender?50:900); }
+  async function saveTracker(){ try{ const j=await api({a:"tracker",rows:S.tracker}); const act=document.activeElement, f=act&&act.dataset&&act.dataset.f, ti=act&&act.closest&&act.closest(".trow")?act.closest(".trow").dataset.i:null; S.tracker=j.tracker;
+      if(f&&(act.tagName==="TEXTAREA"||act.type==="url"||act.type==="text"||!act.type)&&act.tagName!=="SELECT"){ document.querySelectorAll(".trow").forEach(t=>{ const r=S.tracker[+t.dataset.i]; const m=t.querySelector(".tmeta span:last-child"); if(r&&m) m.textContent="Updated "+fmtDate(r.updated); }); }
+      else renderTracker(); toast("Tracker saved"); }catch(e){ toast(e.message); } }
+  $("tadd").onclick=()=>{ const n=prompt("College / institution name"); if(!n) return; const p=prompt("Programme name (optional)")||""; const id=(n+"-"+Date.now().toString(36)).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,100);
+    S.tracker.push({id,group:"",institution:n.trim().slice(0,200),programme:p.trim().slice(0,300),country:"",status:"Not started",portal:"",deadline:"",fee:"",docs:["passport","photo","othm_cert","othm_transcript","english","statement"],notes:""}); saveTracker().then(()=>renderTracker()); };
+
+  // ---------- applications / timeline ----------
+  const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MN_FULL=["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const PROGS=typeof APPLY_PROGS!=="undefined"?APPLY_PROGS:[];
+  let pickId="", openAppId="", openStepId="", aTimer=null;
+  function openAppsTab(){ const b=document.querySelector('.atabs [data-tab=apps]'); if(b) b.click(); }
+  function ymdOk(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s||""); }
+  function firstFullDate(text){
+    const t=String(text||"");
+    const mon=n=>{ const k=n.toLowerCase(); const i=MN_FULL.indexOf(k); if(i>=0) return i+1; const j=MN.findIndex(x=>x.toLowerCase()===k.slice(0,3)); return j>=0?j+1:0; };
+    const pack=(y,m,d)=>{ if(y<2000||y>2040||m<1||m>12||d<1||d>31) return ""; return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"); };
+    let m=t.match(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{4})\b/i);
+    if(m) return pack(+m[3], mon(m[2]), +m[1]);
+    m=t.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(\d{4})\b/i);
+    if(m) return pack(+m[3], mon(m[1]), +m[2]);
+    m=t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+    if(m) return pack(+m[1], +m[2], +m[3]);
+    return "";
+  }
+  function addDays(ymd, n){ const [y,m,d]=ymd.split("-").map(Number); const dt=new Date(Date.UTC(y,m-1,d+n)); return dt.toISOString().slice(0,10); }
+  function stepKind(step){
+    const st=step.status||"upcoming";
+    if(st==="done"||st==="skipped") return st;
+    if(ymdOk(step.date) && daysTo(step.date)<0 && (st==="upcoming"||st==="current")) return "overdue";
+    return st;
+  }
+  function suggestResponse(item){
+    if(!item||!item.steps) return item;
+    const sub=item.steps.find(s=>s.id==="submitted");
+    const exp=item.steps.find(s=>s.id==="expected_response");
+    if(!sub||!exp||!ymdOk(sub.date)) return item;
+    if(exp.date && !exp.auto) return item;
+    exp.date=addDays(sub.date, 35);
+    exp.auto=true;
+    exp.note="Suggested: 5 weeks after the applied date (typical 4–6 weeks). Edit if the college has published a date.";
+    if(exp.status==="upcoming" && (sub.status==="done"||sub.status==="current")) exp.status="current";
+    return item;
+  }
+  function currentStage(item){
+    const steps=item.steps||[];
+    const over=steps.find(s=>stepKind(s)==="overdue");
+    if(over) return over;
+    const cur=steps.find(s=>stepKind(s)==="current");
+    if(cur) return cur;
+    const next=steps.find(s=>stepKind(s)==="upcoming");
+    if(next) return next;
+    const last= [...steps].reverse().find(s=>s.status==="done");
+    return last||null;
+  }
+  function nextDateInfo(item){
+    const cand=(item.steps||[]).filter(s=>{
+      const k=stepKind(s); return ymdOk(s.date) && (k==="upcoming"||k==="current"||k==="overdue");
+    }).sort((a,b)=>a.date.localeCompare(b.date));
+    const first=cand[0];
+    if(!first && ymdOk(item.deadline) && daysTo(item.deadline)>=0) return {date:item.deadline, label:"Deadline", days:daysTo(item.deadline)};
+    if(!first) return null;
+    return {date:first.date, label:first.title, days:daysTo(first.date), overdue:stepKind(first)==="overdue"};
+  }
+  function sortApps(list){
+    return list.slice().sort((a,b)=>{
+      const na=nextDateInfo(a), nb=nextDateInfo(b);
+      if(!na&&!nb) return (a.institution||"").localeCompare(b.institution||"");
+      if(!na) return 1; if(!nb) return -1;
+      const da=na.overdue?-10000+na.days:na.days, db=nb.overdue?-10000+nb.days:nb.days;
+      return da-db;
+    });
+  }
+  function progById(id){ return PROGS.find(p=>p.id===id); }
+  function snapshotFromProgram(id){
+    const p=progById(id)||{};
+    const tr=(S.tracker||[]).find(r=>r.id===id);
+    const start_note=p.start_dates||tr&&tr.start_note||"";
+    const deadline_note=p.application_deadline||tr&&tr.deadline_note||"";
+    return {
+      program_id:id,
+      institution:p.institution||tr&&tr.institution||id,
+      programme:p.program_name||tr&&tr.programme||"",
+      country:p.country||tr&&tr.country||"",
+      program_url:p.program_url||tr&&tr.program_url||"",
+      start_date:firstFullDate(start_note),
+      start_note,
+      deadline:ymdOk(tr&&tr.deadline)?tr.deadline:firstFullDate(deadline_note),
+      deadline_note: deadline_note || (tr&&tr.deadline?"":""),
+      shortlisted: !!(tr && (tr.group==="Top 5"||tr.group==="Backup"))
+    };
+  }
+  function renderApps(){
+    if(!S) return;
+    const apps=S.applications||[];
+    $("tc-a").textContent=apps.length?String(apps.length):"0";
+    $("asum").textContent=apps.length?(apps.length+" application"+(apps.length>1?"s":"")+" · nearest date first"):"No applications yet — start one below";
+    const sorted=sortApps(apps);
+    $("asummary").innerHTML=sorted.length?sorted.map(item=>{
+      const st=currentStage(item); const nx=nextDateInfo(item);
+      const dcls=nx?(nx.overdue?"over":nx.days<=14?"soon":""):"";
+      const dtxt=nx?(nx.overdue?`Overdue: ${nx.label}`:(nx.days===0?`Due today: ${nx.label}`:`${nx.days} day${nx.days===1?"":"s"} · ${nx.label}`)):"No upcoming date set";
+      return `<button type="button" class="acard${item.id===openAppId?" on":""}" data-open="${item.id}">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><span class="an">${flag(item.country)} ${esc(item.institution)}</span>${item.demo?'<span class="demo-banner">Demo</span>':""}</div>
+        <div class="ap">${esc(item.programme||"")}</div>
+        <div class="as">${st?esc(st.title):"Not started"}</div>
+        <div class="ad ${dcls}">${esc(dtxt)}${ymdOk(item.deadline)?` · deadline ${esc(item.deadline)}`:""}</div>
+      </button>`;
+    }).join(""):`<p class="empty-apps">Started applications will appear here, sorted by the nearest next date.</p>`;
+    document.querySelectorAll("#asummary [data-open]").forEach(b=>b.onclick=()=>{ openAppId=b.dataset.open; showPick=false; renderAppView(); renderAppsList(); renderPick(); document.getElementById("appview").scrollIntoView({behavior:"smooth",block:"start"}); });
+    renderAppsList();
+    renderAppView();
+    renderPick();
+  }
+  let showPick=true;
+  function renderPick(){
+    const has=!!openAppId;
+    $("apick").classList.toggle("hide", has && !showPick);
+    $("ashowpick").classList.toggle("hide", !has || showPick);
+  }
+  function renderAppsList(){
+    const q=($("aq").value||"").trim().toLowerCase();
+    const started=new Set((S.applications||[]).map(a=>a.program_id));
+    const trIds=new Set((S.tracker||[]).map(r=>r.id));
+    const rows=PROGS.slice().sort((a,b)=>{
+      const as=started.has(a.id), bs=started.has(b.id);
+      if(as!==bs) return as?1:-1;
+      const at=trIds.has(a.id), bt=trIds.has(b.id);
+      if(at!==bt) return at?-1:1;
+      return (a.institution||"").localeCompare(b.institution||"")||(a.program_name||"").localeCompare(b.program_name||"");
+    }).filter(p=>{
+      if(!q) return true;
+      const hay=(p.institution+" "+p.program_name+" "+p.country+" "+p.campus).toLowerCase();
+      return hay.includes(q);
+    });
+    $("alist").innerHTML=rows.length?rows.map(p=>{
+      const on=started.has(p.id); const sl=trIds.has(p.id);
+      return `<button type="button" class="apick-item${p.id===pickId?" on":""}" data-pid="${p.id}">
+        <div class="pi">${flag(p.country)} ${esc(p.institution)}${on?'<span class="pb">Already started</span>':sl?'<span class="pb">On shortlist</span>':""}</div>
+        <div class="pp">${esc(p.program_name)}</div>
+      </button>`;
+    }).join(""):`<p class="mut">No programme matches that search.</p>`;
+    document.querySelectorAll("#alist [data-pid]").forEach(b=>b.onclick=()=>{ pickId=b.dataset.pid; $("astart").disabled=false; $("astart").textContent=started.has(pickId)?"Open timeline":"Apply / Start application"; renderAppsList(); });
+    if(pickId) $("astart").disabled=false;
+  }
+  $("aq").addEventListener("input", renderAppsList);
+  $("astart").onclick=()=>{ if(pickId) startFromProgram(pickId); };
+  $("ashowpick").onclick=()=>{ showPick=true; renderPick(); $("apick").scrollIntoView({behavior:"smooth",block:"start"}); };
+  async function startFromProgram(id){
+    const existing=(S.applications||[]).find(a=>a.program_id===id);
+    if(existing){ openAppId=existing.id; openAppsTab(); renderApps(); toast("Opened existing timeline"); return; }
+    const body=Object.assign({a:"app_start"}, snapshotFromProgram(id));
+    try{
+      const j=await api(body);
+      S.applications=j.applications; openAppId=j.item.id; pickId=id; showPick=false;
+      openAppsTab(); renderApps(); renderTracker(); toast("Application started");
+    }catch(e){
+      if(e.message==="already started" || /already/.test(e.message)){ await load().catch(()=>{}); const ex=(S.applications||[]).find(a=>a.program_id===id); if(ex) openAppId=ex.id; openAppsTab(); renderApps(); }
+      else toast(e.message);
+    }
+  }
+  function fmtStepDate(ymd){
+    if(!ymd) return {cls:"tbc", html:"—"};
+    if(/^\d{4}-\d{2}$/.test(ymd)){ const [y,m]=ymd.split("-"); return {cls:"", html:`${MN[+m-1]} ${y}`}; }
+    if(!ymdOk(ymd)) return {cls:"tbc", html:"—"};
+    const [y,m,d]=ymd.split("-");
+    return {cls:"", html:`${+d} ${MN[+m-1]}<span class="y">${y}</span>`};
+  }
+  function renderAppView(){
+    const box=$("appview");
+    const item=(S.applications||[]).find(a=>a.id===openAppId);
+    if(!item){ box.innerHTML=""; return; }
+    const st=currentStage(item); const nx=nextDateInfo(item);
+    const dl=ymdOk(item.deadline)?daysTo(item.deadline):null;
+    box.innerHTML=`<div class="nt apphead" style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div style="min-width:0"><h3>${flag(item.country)} ${esc(item.institution)}</h3>
+            <div class="mut" style="margin-top:4px">${esc(item.programme||"")}</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${item.demo?'<span class="demo-banner">Demo — example only</span>':""}
+            <button class="btn sm danger" type="button" id="adel">🗑 Remove</button></div>
+        </div>
+        <div class="meta">
+          <span>Current: <b>${st?esc(st.title):"—"}</b></span>
+          ${nx?`<span>${nx.overdue?"Overdue":(nx.days===0?"Due today":nx.days+" days left")}: ${esc(nx.label)} (${esc(nx.date)})</span>`:""}
+          ${item.deadline||item.deadline_note?`<span>Deadline: ${item.deadline?esc(item.deadline)+(dl!=null?` · ${dl<0?"passed":dl+" days"}`:"") : "date not published"}${item.deadline_note?` — ${esc(item.deadline_note)}`:""}</span>`:""}
+          ${item.start_note?`<span>Intake (as published): ${esc(item.start_note)}</span>`:""}
+          ${item.program_id?`<a href="./#p-${encodeURIComponent(item.program_id)}" style="color:#5eead4">Programme details</a>`:""}
+          ${item.program_url?`<a href="${esc(item.program_url)}" target="_blank" rel="noopener" style="color:#5eead4">Official page ↗</a>`:""}
+        </div>
+      </div>
+      <div class="twrap">
+        <div class="tline" id="tline">${(item.steps||[]).map((step,i)=>stepHtml(step,i)).join("")}</div>
+        <button type="button" class="tadd" id="aadd">Add step</button>
+      </div>`;
+    document.getElementById("adel").onclick=()=>deleteApp(item);
+    document.getElementById("aadd").onclick=(e)=>{ e.stopPropagation(); addCustomStep(item); };
+    box.querySelectorAll(".tstep").forEach(el=>{
+      const i=+el.dataset.i;
+      el.addEventListener("click",(e)=>{ if(e.target.closest(".tedit")) return; openStepId=openStepId===item.steps[i].id?"":item.steps[i].id; renderAppView(); });
+      el.querySelectorAll("[data-sf]").forEach(inp=>{
+        const ev=inp.tagName==="SELECT"||inp.type==="date"?"change":"input";
+        inp.addEventListener(ev,()=>{ const st=item.steps[i]; const f=inp.dataset.sf; st[f]=inp.type==="checkbox"?inp.checked:inp.value; if(f==="date"||f==="status") st.auto=false; if(st.id==="submitted") suggestResponse(item); queueApp(item, ev==="change"); });
+      });
+      const rm=el.querySelector("[data-srm]");
+      if(rm) rm.onclick=()=>{ if(!confirm("Remove this step?")) return; item.steps.splice(i,1); queueApp(item,true); };
+    });
+  }
+  function stepHtml(step,i){
+    const k=stepKind(step); const dt=fmtStepDate(step.date);
+    const open=openStepId===step.id?" open":"";
+    return `<div class="tstep ${k}${open}" data-i="${i}">
+      <div class="tdate ${dt.cls}">${dt.html}</div>
+      <div class="tdot" aria-hidden="true"></div>
+      <div class="tbody">
+        <h4 class="ttitle">${esc(step.title)}</h4>
+        ${step.note?`<p class="tnote">${esc(step.note)}</p>`:""}
+        <div class="tedit">
+          ${step.optional||step.custom?`<div class="thint">${step.optional?"Optional step":""}${step.optional&&step.custom?" · ":""}${step.custom?"Custom step":""}</div>`:""}
+          <label class="fld"><span>Step title</span><input data-sf="title" value="${esc(step.title)}"></label>
+          <div class="fgrid" style="grid-template-columns:1fr 1fr">
+            <label class="fld"><span>Date</span><input type="date" data-sf="date" value="${esc(step.date||"")}"></label>
+            <label class="fld"><span>Status</span><select data-sf="status">
+              ${["upcoming","current","done","skipped"].map(v=>`<option value="${v}" ${v===step.status?"selected":""}>${v==="upcoming"?"Upcoming":v==="current"?"Current":v==="done"?"Done":"Skipped"}</option>`).join("")}
+            </select></label>
+          </div>
+          <label class="fld"><span>Note</span><textarea data-sf="note" style="min-height:64px">${esc(step.note||"")}</textarea></label>
+          <button class="btn sm danger" type="button" data-srm>Delete step</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  function queueApp(item, now){ clearTimeout(aTimer); aTimer=setTimeout(()=>saveApp(item), now?80:800); renderAppView(); renderApps(); }
+  async function saveApp(item){
+    try{ const j=await api({a:"app_save", item}); const i=S.applications.findIndex(x=>x.id===j.item.id); if(i>=0) S.applications[i]=j.item; else S.applications=j.applications; renderApps(); toast("Timeline saved"); }
+    catch(e){ toast(e.message); }
+  }
+  async function deleteApp(item){
+    if(!confirm(`Remove the application timeline for ${item.institution}? This cannot be undone.`)) return;
+    try{ const j=await api({a:"app_delete", id:item.id}); S.applications=j.applications; if(openAppId===item.id) openAppId=""; renderApps(); renderTracker(); toast("Application removed"); }
+    catch(e){ toast(e.message); }
+  }
+  function addCustomStep(item){
+    const title=prompt("Name of the new step"); if(!title||!title.trim()) return;
+    const id="c"+Date.now().toString(36);
+    item.steps=item.steps||[];
+    item.steps.push({id, title:title.trim().slice(0,120), note:"", date:"", status:"upcoming", optional:true, custom:true});
+    openStepId=id; queueApp(item,true);
+  }
+
+})();
+</script>
+<script>window.RUN_CFG=[];</script>
+<script>
+(function(){
+  var CFG = window.RUN_CFG || []; var root = document.documentElement;
+  if (!(window.CSS && CSS.supports && CSS.supports("background","conic-gradient(red,blue)") && window.CSS.registerProperty)) root.classList.add("nrp");
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("rvis", e.isIntersecting); }); }, {rootMargin:"60px"}) : null;
+  var n = 0;
+  function tag(el, mode){
+    if (el.hasAttribute("data-run")) { if (mode === "always") el.classList.add("ron"); return; }
+    el.setAttribute("data-run", mode);
+    var g = document.createElement("span"); g.className = "rglow"; g.setAttribute("aria-hidden","true"); el.insertBefore(g, el.firstChild);
+    var dur = 2.8 + ((n * 0.37) % 1.6); n++;
+    el.style.setProperty("--rdur", dur.toFixed(2) + "s");
+    el.style.setProperty("--rdelay", (-(Math.random() * dur)).toFixed(2) + "s");
+    if (mode === "always") el.classList.add("ron");
+    else {
+      var t; var on = function(){ clearTimeout(t); el.classList.add("ron"); };
+      var off = function(){ clearTimeout(t); t = setTimeout(function(){ el.classList.remove("ron"); }, 600); };
+      el.addEventListener("mouseenter", on); el.addEventListener("mouseleave", off);
+      el.addEventListener("focusin", on); el.addEventListener("focusout", off);
+      el.addEventListener("pointerdown", function(){ on(); t = setTimeout(function(){ el.classList.remove("ron"); }, 2600); });
+    }
+    if (io) io.observe(el); else el.classList.add("rvis");
+  }
+  function scan(){
+    CFG.forEach(function(c){ document.querySelectorAll(c[0]).forEach(function(el){
+      var mode = c[1] === "auto-new" ? (el.querySelector(".badge.new,.tag.new,.pill-new") ? "always" : "hover") : c[1];
+      tag(el, mode); }); });
+  }
+  scan();
+  var pend = false;
+  new MutationObserver(function(){ if (pend) return; pend = true; requestAnimationFrame(function(){ pend = false; scan(); }); }).observe(document.body, {childList:true, subtree:true});
+  window.hassanPulse = function(el){ if (!el) return; tag(el, el.getAttribute("data-run") || "hover"); el.classList.add("ron"); setTimeout(function(){ if (el.getAttribute("data-run") !== "always") el.classList.remove("ron"); }, 3000); };
+})();
+</script>
+</body>
+</html>

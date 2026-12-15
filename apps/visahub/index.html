@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Immigration & Visa Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            sidebar: '#0F172A',
+            sidebarHover: '#1E293B',
+            canvas: '#F8FAFC',
+            card: '#FFFFFF',
+            hairline: '#E2E8F0',
+            tealAccent: '#0D9488',
+            indigoAccent: '#4F46E5',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .latex-paper {
+      font-family: 'Newsreader', Georgia, serif;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-latex-doc, #printable-latex-doc * { visibility: visible; }
+      #printable-latex-doc {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 20px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-canvas text-slate-900">
+
+  <!-- MOBILE HEADER -->
+  <div class="lg:hidden bg-sidebar text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-teal-600/20 border border-teal-500/40 flex items-center justify-center text-teal-400">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <span class="font-semibold text-sm tracking-tight">Visa Intelligence Hub</span>
+    </div>
+    <button id="mobile-menu-btn" class="p-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar-nav" class="hidden lg:flex flex-col w-full lg:w-72 bg-sidebar text-slate-200 shrink-0 lg:sticky lg:top-0 lg:h-screen border-r border-slate-800 z-30">
+    <!-- Brand Block -->
+    <div class="p-5 border-b border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-teal-950/50 shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-white leading-snug">Global Immigration</div>
+          <div class="text-[11px] font-mono text-teal-400">INTELLIGENCE HUB v2.6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+      <div class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">Intelligence Modules</div>
+
+      <button data-view="explorer" class="nav-tab active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium bg-teal-600/15 text-teal-300 border border-teal-500/30 transition">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <div>
+          <div>Visa & Pathway Explorer</div>
+          <div class="text-[10px] text-slate-400 font-normal">111+ Routes • 8 Categories</div>
+        </div>
+      </button>
+
+      <button data-view="matrix" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-sidebarHover border border-transparent transition">
+        <svg class="w-4 h-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <div>
+          <div>Regional & EU Matrix</div>
+          <div class="text-[10px] text-slate-400 font-normal">RUN 36 EU + 13 Global Hubs</div>
+        </div>
+      </button>
+
+      <button data-view="roadmap" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-sidebarHover border border-transparent transition">
+        <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <div class="flex-1">
+          <div class="flex items-center justify-between">
+            <span>4-Stage Roadmap</span>
+            <span id="sidebar-roadmap-pct" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-emerald-400">0%</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-normal">AwesomeVisa Lifecycle</div>
+        </div>
+      </button>
+
+      <button data-view="latex" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-sidebarHover border border-transparent transition">
+        <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <div>
+          <div>LaTeX Packet Studio</div>
+          <div class="text-[10px] text-slate-400 font-normal">deepmancer/canada-visa</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Synthesized Repositories Metadata Card -->
+    <div class="p-4 m-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5 text-xs">
+      <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Synthesized Knowledge Graph</div>
+      <div class="space-y-1.5 text-[11px]">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300 font-medium">BryceYuuu/RUN</span>
+          <span class="font-mono text-[10px] text-teal-400">49 Regions</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300 font-medium">AwesomeVisa</span>
+          <span class="font-mono text-[10px] text-indigo-400">102 Visas</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300 font-medium">deepmancer/canada-visa</span>
+          <span class="font-mono text-[10px] text-amber-400">.tex Engine</span>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <span>POLICY EDITION</span>
+        <span class="text-emerald-400">DEC 2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- TOP EDITORIAL HEADER BAR -->
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-hairline px-4 sm:px-6 py-3.5">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Global Immigration & Visa Intelligence Hub</h1>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-teal-50 text-teal-700 border border-teal-200">
+              BryceYuuu/RUN • 111+ Routes
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-indigo-50 text-indigo-700 border border-indigo-200">
+              AwesomeVisa • 102 Visas / 8 Categories
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-50 text-amber-700 border border-amber-200">
+              deepmancer/canada-visa • LaTeX Packet Builder
+            </span>
+          </div>
+        </div>
+
+        <!-- Global Search & Shortlist Drawer Trigger -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="global-search-input" type="text" placeholder="Quick search visas, countries..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 border border-hairline text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition" />
+          </div>
+
+          <button id="open-shortlist-btn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shadow-sm transition shrink-0">
+            <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Saved Shortlist</span>
+            <span id="shortlist-count-badge" class="font-mono text-[11px] px-1.5 py-0.2 rounded-full bg-teal-500 text-slate-950 font-bold">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT CONTAINER -->
+    <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: VISA & PATHWAY EXPLORER (BryceYuuu/RUN + AwesomeVisa)         -->
+      <!-- ===================================================================== -->
+      <section id="view-explorer" class="space-y-5">
+        <!-- Top KPI Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-card rounded-xl p-4 border border-hairline shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Global Coverage</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span class="text-2xl font-bold font-mono text-slate-900">49+</span>
+              <span class="text-[11px] font-mono text-teal-600 bg-teal-50 px-2 py-0.5 rounded-md">36 EU + 13 Global</span>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-4 border border-hairline shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Curated Pathways</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span class="text-2xl font-bold font-mono text-slate-900">111+</span>
+              <span class="text-[11px] font-mono text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">Verified Routes</span>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-4 border border-hairline shadow-sm">
+            <div class="text-xs font-medium text-slate-500">AwesomeVisa Taxonomy</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span class="text-2xl font-bold font-mono text-slate-900">8</span>
+              <span class="text-[11px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">Long-Term Tracks</span>
+            </div>
+          </div>
+          <div class="bg-card rounded-xl p-4 border border-hairline shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Policy Baseline</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span class="text-2xl font-bold font-mono text-teal-600">Dec 2026</span>
+              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Up-to-Date</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Filter Control Card -->
+        <div class="bg-card rounded-xl p-4 border border-hairline shadow-sm space-y-3.5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <!-- Region Select -->
+            <div class="md:col-span-3">
+              <label class="block text-[11px] font-mono uppercase text-slate-500 mb-1">Region (RUN Index)</label>
+              <select id="filter-region" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-hairline text-sm text-slate-800 focus:outline-none focus:border-teal-500">
+                <option value="ALL">All Regions (49+ Hubs)</option>
+                <option value="Europe">Europe (RUN 36)</option>
+                <option value="North America">North America</option>
+                <option value="Asia-Pacific">Asia-Pacific</option>
+                <option value="Middle East">Middle East</option>
+              </select>
+            </div>
+
+            <!-- Category Select -->
+            <div class="md:col-span-4">
+              <label class="block text-[11px] font-mono uppercase text-slate-500 mb-1">Visa Category (AwesomeVisa)</label>
+              <select id="filter-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-hairline text-sm text-slate-800 focus:outline-none focus:border-teal-500">
+                <option value="ALL">All 8 Categories</option>
+                <option value="Study & Post-Study">Study & Post-Study</option>
+                <option value="Skilled & EU Blue Card">Skilled & EU Blue Card</option>
+                <option value="Job Seeker">Job Seeker</option>
+                <option value="Digital Nomad">Digital Nomad</option>
+                <option value="Entrepreneur & Self-Employed">Entrepreneur & Self-Employed</option>
+                <option value="Working Holiday">Working Holiday</option>
+                <option value="Retirement & PR">Retirement & PR</option>
+              </select>
+            </div>
+
+            <!-- Max Proof of Funds Slider -->
+            <div class="md:col-span-5">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-mono uppercase text-slate-500">Max Upfront Proof of Funds / Annual Req</label>
+                <span id="budget-slider-label" class="font-mono text-xs font-semibold text-teal-700">Up to $150,000 USD</span>
+              </div>
+              <input id="filter-budget" type="range" min="2000" max="150000" step="1000" value="150000" class="w-full accent-teal-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+            </div>
+          </div>
+
+          <!-- Active Filter Summary & Compare Toggle -->
+          <div class="pt-2.5 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span>Showing <strong id="visible-visa-count" class="font-mono text-slate-900">24</strong> curated pathways</span>
+              <button id="reset-filters-btn" class="text-teal-600 hover:text-teal-700 font-medium underline text-xs ml-2">Reset filters</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="toggle-compare-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-sm transition">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7" />
+                </svg>
+                <span id="compare-btn-text">Compare Shortlisted (2)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Table (Toggled when 2+ visas bookmarked) -->
+        <div id="comparison-panel" class="hidden bg-card rounded-xl border border-indigo-200 shadow-md overflow-hidden">
+          <div class="px-4 py-3 bg-indigo-50/70 border-b border-indigo-100 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              <h3 class="font-semibold text-sm text-indigo-950">Side-by-Side Shortlisted Visa Comparison</h3>
+            </div>
+            <button id="close-compare-btn" class="text-xs font-medium text-indigo-700 hover:text-indigo-900">Close Comparison ✕</button>
+          </div>
+          <div id="comparison-table-container" class="overflow-x-auto p-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Pathway Cards Grid -->
+        <div id="visa-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: REGIONAL & EUROPEAN MATRIX (BryceYuuu/RUN Focus)              -->
+      <!-- ===================================================================== -->
+      <section id="view-matrix" class="hidden space-y-5">
+        <div class="bg-card rounded-xl p-5 border border-hairline shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-hairline">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-teal-600 font-semibold">BryceYuuu/RUN Intelligence Matrix</span>
+              <h2 class="text-lg font-bold text-slate-900 mt-0.5">European 36 & Global 13 Migration Hub Comparison</h2>
+              <p class="text-xs text-slate-600 mt-1">Benchmark permanent residency timelines, English workplace friendliness, and minimum financial thresholds across leading destinations.</p>
+            </div>
+
+            <!-- Persona Quick Filters -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-persona="ALL" class="persona-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white transition">All Profiles</button>
+              <button data-persona="GRAD" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Recent Graduate / Study-to-Work</button>
+              <button data-persona="TECH" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Tech & Skilled Professional</button>
+              <button data-persona="REMOTE" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Remote Worker / Freelancer</button>
+              <button data-persona="LOWCAP" class="persona-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Low Upfront Capital</button>
+            </div>
+          </div>
+
+          <!-- Visual SVG/CSS Minimum Income & Financial Threshold Bar Chart -->
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">Annual Minimum Income / Savings Requirement (USD Equivalent)</h3>
+              <span class="text-[11px] font-mono text-slate-400">Sorted by Filtered Persona</span>
+            </div>
+            <div id="matrix-bar-chart" class="space-y-2.5 bg-slate-50/80 p-4 rounded-xl border border-hairline">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Country Matrix Table -->
+        <div class="bg-card rounded-xl border border-hairline shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-hairline text-[11px] font-mono uppercase text-slate-500">
+                  <th class="py-3 px-4">Country / Hub</th>
+                  <th class="py-3 px-4">Region</th>
+                  <th class="py-3 px-4">Path to PR</th>
+                  <th class="py-3 px-4">English Friendliness</th>
+                  <th class="py-3 px-4">Min Financial Req</th>
+                  <th class="py-3 px-4">Top RUN / AwesomeVisa Tracks</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-table-body" class="divide-y divide-hairline text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: 4-STAGE IMMIGRATION ROADMAP & CHECKLIST (AwesomeVisa)         -->
+      <!-- ===================================================================== -->
+      <section id="view-roadmap" class="hidden space-y-5">
+        <!-- Overall Progress Header -->
+        <div class="bg-card rounded-xl p-5 border border-hairline shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 font-semibold">AwesomeVisa/awesome-immigration Lifecycle</span>
+              <h2 class="text-lg font-bold text-slate-900 mt-0.5">4-Stage Immigration Preparation & Relocation Checklist</h2>
+              <p class="text-xs text-slate-600 mt-1">Track every milestone from pre-application language & apostille prep to post-landing residence registration. Progress saves automatically.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="text-xs text-slate-500">Overall Completion</div>
+                <div id="overall-roadmap-stats" class="font-mono text-lg font-bold text-teal-600">0 / 19 Tasks (0%)</div>
+              </div>
+              <button id="reset-roadmap-btn" class="px-3 py-1.5 rounded-lg border border-hairline text-xs text-slate-600 hover:bg-slate-100 transition">Reset</button>
+            </div>
+          </div>
+
+          <!-- Master Progress Bar -->
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-4">
+            <div id="overall-roadmap-bar" class="h-full bg-gradient-to-r from-teal-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Add Custom Task Bar -->
+          <form id="add-custom-task-form" class="mt-4 pt-4 border-t border-hairline flex flex-col sm:flex-row gap-2">
+            <select id="custom-task-stage" class="px-3 py-2 rounded-xl bg-slate-50 border border-hairline text-xs font-medium text-slate-700">
+              <option value="stage1">Stage 1: Before Applying</option>
+              <option value="stage2">Stage 2: Applying for a Visa</option>
+              <option value="stage3">Stage 3: After Getting Visa</option>
+              <option value="stage4">Stage 4: After Landing</option>
+            </select>
+            <input id="custom-task-title" type="text" required placeholder="Add a custom checklist milestone (e.g., Book VFS biometrics slot, Request police clearance)..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-hairline text-xs text-slate-800 focus:outline-none focus:border-teal-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition shrink-0">
+              + Add Milestone
+            </button>
+          </form>
+        </div>
+
+        <!-- 4 Stage Cards Grid -->
+        <div id="roadmap-stages-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: VISA DOCUMENT & LATEX PACKET STUDIO (deepmancer/canada-visa)  -->
+      <!-- ===================================================================== -->
+      <section id="view-latex" class="hidden space-y-4">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Left Form Panel: Modular Variables & Document Selector -->
+          <div class="xl:col-span-5 bg-card rounded-xl p-5 border border-hairline shadow-sm space-y-4">
+            <div class="pb-3 border-b border-hairline">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 font-semibold">deepmancer/canada-visa Architecture</span>
+              <h2 class="text-base font-bold text-slate-900 mt-0.5">Modular LaTeX Visa & Study Packet Studio</h2>
+              <p class="text-xs text-slate-500 mt-1">Customize variables once to dynamically compile formal Cover Letters, Study Plans, and Financial Support schedules.</p>
+            </div>
+
+            <!-- Document Template Switcher -->
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-500 mb-1.5">Active .tex Module</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button data-doc="cover" class="latex-doc-btn active px-2.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white text-left transition">
+                  cover-letter.tex
+                </button>
+                <button data-doc="study" class="latex-doc-btn px-2.5 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 text-left transition">
+                  study-plan.tex
+                </button>
+                <button data-doc="finance" class="latex-doc-btn px-2.5 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 text-left transition">
+                  proof-of-financial-support.tex
+                </button>
+                <button data-doc="variables" class="latex-doc-btn px-2.5 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 text-left transition">
+                  variables.tex (Config)
+                </button>
+              </div>
+            </div>
+
+            <!-- Applicant & Program Variables Form -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Applicant Full Name</label>
+                <input id="tex-name" type="text" value="Alexandar Chen" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900 font-medium" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Passport / UCI Ref ID</label>
+                <input id="tex-passport" type="text" value="E84920145 / UCI-1149-8820" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline font-mono text-slate-900" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Target Country & Authority</label>
+                <input id="tex-country" type="text" value="Canada (IRCC Visa Office)" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Intake / Arrival Term</label>
+                <input id="tex-intake" type="text" value="May 2027 (Spring/Summer Intake)" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Designated Institution & Program</label>
+                <input id="tex-program" type="text" value="University of Waterloo — Master of Data Science & AI (MDSAI)" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Currency & Total Liquid Funds</label>
+                <input id="tex-funds" type="text" value="CAD $68,500" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline font-mono text-teal-700 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Primary Funding Source</label>
+                <input id="tex-sponsor" type="text" value="Personal Savings + GIC ($20,635 CAD)" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">First-Year Tuition</label>
+                <input id="tex-tuition" type="text" value="CAD $34,200" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline font-mono text-slate-900" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Living & Health Reserve</label>
+                <input id="tex-living" type="text" value="CAD $22,800" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline font-mono text-slate-900" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Statement of Purpose / Career Objective</label>
+                <textarea id="tex-objective" rows="3" class="tex-input w-full px-3 py-2 rounded-lg bg-slate-50 border border-hairline text-slate-900 leading-relaxed">Building on four years as a quantitative software engineer, this graduate program equips me with production machine-learning governance skills to lead enterprise AI infrastructure teams upon completion.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Split-View Panel: Formatted PDF Preview vs Raw .tex Source -->
+          <div class="xl:col-span-7 space-y-3">
+            <!-- Toolbar -->
+            <div class="bg-card rounded-xl p-3 border border-hairline shadow-sm flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center bg-slate-100 p-1 rounded-lg">
+                <button id="preview-mode-formatted" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+                  Formatted Document Preview
+                </button>
+                <button id="preview-mode-raw" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                  Raw LaTeX (.tex) Source
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="copy-tex-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium transition">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  Copy .tex
+                </button>
+                <button id="download-tex-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium shadow-sm transition">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Download .tex
+                </button>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shadow-sm transition">
+                  Print / PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Formatted Typeset Preview Page -->
+            <div id="printable-latex-doc" class="latex-paper bg-white rounded-xl border border-slate-200 p-6 sm:p-10 text-slate-900 min-h-[600px]">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Raw LaTeX Source Code Panel -->
+            <div id="raw-latex-panel" class="hidden bg-slate-950 rounded-xl border border-slate-800 p-4 overflow-x-auto">
+              <pre id="raw-latex-code" class="font-mono text-xs text-emerald-300 leading-relaxed"></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER PATHWAY DOSSIER MODAL -->
+  <div id="dossier-modal" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
+    <div class="w-full max-w-xl bg-white h-full shadow-2xl border-l border-hairline flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-50 border-b border-hairline flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="modal-repo-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">BryceYuuu/RUN</span>
+            <span id="modal-category-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Skilled & EU Blue Card</span>
+          </div>
+          <h2 id="modal-title" class="text-lg font-bold text-slate-900 mt-1.5">Germany EU Blue Card</h2>
+          <p id="modal-country" class="text-xs font-medium text-slate-500">Germany • Europe (RUN 36)</p>
+        </div>
+        <button id="close-dossier-modal" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="flex-1 p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-hairline flex items-center justify-between gap-3">
+        <button id="modal-bookmark-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs shadow-sm transition">
+          + Bookmark to My Shortlist
+        </button>
+        <button id="modal-open-latex-btn" class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-hairline font-semibold text-xs transition">
+          Draft Packet in LaTeX Studio &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED SHORTLIST DRAWER MODAL -->
+  <div id="shortlist-modal" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl border-l border-hairline flex flex-col">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm">Saved Visa Shortlist</h3>
+          <p class="text-[11px] text-slate-400">Compare up to 4 bookmarked pathways side-by-side</p>
+        </div>
+        <button id="close-shortlist-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
+      </div>
+      <div id="shortlist-drawer-items" class="flex-1 p-4 overflow-y-auto space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="p-4 border-t border-hairline bg-slate-50 flex items-center justify-between gap-2">
+        <button id="clear-shortlist-btn" class="px-3 py-2 rounded-lg text-xs text-slate-600 hover:bg-slate-200 transition">Clear All</button>
+        <button id="drawer-compare-now-btn" class="flex-1 py-2 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+          Open Comparison Table
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700">
+    Saved!
+  </div>
+
+  <script>
+    // =========================================================================
+    // CURATED DATASET SYNTHESIZED FROM BryceYuuu/RUN, AwesomeVisa & deepmancer
+    // =========================================================================
+
+    const VISAS = [
+      {
+        id: 'de-chancenkarte',
+        country: 'Germany',
+        flag: '🇩🇪',
+        region: 'Europe',
+        title: 'Opportunity Card (Chancenkarte)',
+        category: 'Job Seeker',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '1 Year (Extendable up to 2 yrs with job offer)',
+        financialDisplay: '€13,092 / yr (~$14,200)',
+        financialUsd: 14200,
+        languageReq: 'German A1 OR English B2 (IELTS 5.5+)',
+        degreeReq: 'Recognized 2+ yr vocational or university degree',
+        prTimeline: '21–33 Months (after converting to EU Blue Card / Skilled Visa)',
+        prYears: 2.5,
+        englishScore: 82,
+        personas: ['GRAD', 'TECH', 'LOWCAP'],
+        highlights: [
+          'Points-based entry without a prior German job offer',
+          'Permits up to 20 hours/week part-time work + 2-week trial jobs',
+          'Seamless in-country conversion to EU Blue Card or §18b Skilled Worker'
+        ],
+        portal: 'make-it-in-germany.com / digital.diplo.de'
+      },
+      {
+        id: 'de-bluecard',
+        country: 'Germany',
+        flag: '🇩🇪',
+        region: 'Europe',
+        title: 'EU Blue Card (2026 Threshold)',
+        category: 'Skilled & EU Blue Card',
+        repo: 'BryceYuuu/RUN',
+        stay: 'Up to 4 Years',
+        financialDisplay: '€43,759/yr STEM/Shortage (€48,300 Gen)',
+        financialUsd: 47500,
+        languageReq: 'No German required for visa; B1 speeds PR to 21 mos',
+        degreeReq: 'University degree OR 3+ yrs IT experience (no degree needed)',
+        prTimeline: '21 Months (with German B1) / 27 Months (with German A1)',
+        prYears: 1.8,
+        englishScore: 86,
+        personas: ['TECH'],
+        highlights: [
+          'Fastest Permanent Residency pathway in the European Union (21 months)',
+          'IT specialists with 3+ years experience qualify without formal degree',
+          'Immediate family reunification with unrestricted spousal work rights'
+        ],
+        portal: 'make-it-in-germany.com/en/visa-residence/types/eu-blue-card'
+      },
+      {
+        id: 'nl-zoekjaar',
+        country: 'Netherlands',
+        flag: '🇳🇱',
+        region: 'Europe',
+        title: 'Orientation Year (Zoekjaar) & HSM',
+        category: 'Study & Post-Study',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '1 Year Search + 5 Yr Highly Skilled Migrant',
+        financialDisplay: 'No blocked account for Zoekjaar; €3,008/mo HSM',
+        financialUsd: 12500,
+        languageReq: 'English widely used in tech/multinationals (IELTS 6.0+ for grad)',
+        degreeReq: 'Dutch degree OR Top-200 global university Master/PhD (last 3 yrs)',
+        prTimeline: '5 Years (including student years counted at 50%)',
+        prYears: 5,
+        englishScore: 96,
+        personas: ['GRAD', 'TECH', 'LOWCAP'],
+        highlights: [
+          'Open to graduates of Top-200 QS/THE universities worldwide within 3 years',
+          'Unrestricted labor market access during the 1-year search period',
+          'Drastically reduced salary threshold when transitioning to Highly Skilled Migrant'
+        ],
+        portal: 'ind.nl/en/residence-permits/work/orientation-year'
+      },
+      {
+        id: 'ca-study-ee',
+        country: 'Canada',
+        flag: '🇨🇦',
+        region: 'North America',
+        title: 'Study Permit → PGWP → Express Entry',
+        category: 'Study & Post-Study',
+        repo: 'deepmancer/canada-visa + RUN',
+        stay: 'Program Duration + Up to 3-Year PGWP',
+        financialDisplay: 'CAD $20,635 Living + 1st Yr Tuition (~$38,000)',
+        financialUsd: 38000,
+        languageReq: 'IELTS 6.5+ / CELPIP 7+ (CLB 7–9 for Express Entry)',
+        degreeReq: 'DLI Admission + PAL + Study Plan & Financial Proof',
+        prTimeline: '3–4 Years (1 yr study + 1–2 yrs Canadian Work Experience CEC)',
+        prYears: 3.5,
+        englishScore: 98,
+        personas: ['GRAD', 'TECH'],
+        highlights: [
+          'Master’s graduates eligible for full 3-year Post-Graduation Work Permit (PGWP)',
+          'Canadian Experience Class (CEC) & STEM/Healthcare category-based draws',
+          'Modular LaTeX packet templates available in LaTeX Studio tab'
+        ],
+        portal: 'canada.ca/en/immigration-refugees-citizenship'
+      },
+      {
+        id: 'ca-express-entry',
+        country: 'Canada',
+        flag: '🇨🇦',
+        region: 'North America',
+        title: 'Federal Skilled Worker / Express Entry',
+        category: 'Skilled & EU Blue Card',
+        repo: 'AwesomeVisa + RUN',
+        stay: 'Direct Permanent Residency (PR)',
+        financialDisplay: 'CAD $14,690 Single Applicant (~$10,800)',
+        financialUsd: 10800,
+        languageReq: 'CLB 9 (IELTS 8.0 L, 7.0 R/W/S) or French NCLC 7+',
+        degreeReq: 'ECA Verified Degree + 1+ yr continuous skilled work',
+        prTimeline: 'Immediate PR upon landing (6–8 months processing)',
+        prYears: 0.5,
+        englishScore: 98,
+        personas: ['TECH', 'LOWCAP'],
+        highlights: [
+          'Direct Permanent Residence from outside Canada without a job offer',
+          'French-language proficiency draws offer significantly lower CRS cutoffs',
+          '3 years of physical presence in 5 years leads to Canadian citizenship'
+        ],
+        portal: 'canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry'
+      },
+      {
+        id: 'my-de-rantau',
+        country: 'Malaysia',
+        flag: '🇲🇾',
+        region: 'Asia-Pacific',
+        title: 'DE Rantau Nomad Pass & Study-to-Work',
+        category: 'Digital Nomad',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '12 Months (Renewable up to 24 Months)',
+        financialDisplay: '$24,000 / yr Remote Income (Tech/Digital)',
+        financialUsd: 24000,
+        languageReq: 'English widely spoken across KL, Penang & Johor',
+        degreeReq: 'Remote employment contract or freelance portfolio',
+        prTimeline: 'Long-term renewable passes (MM2H / Resident Pass-Talent 5–10 yrs)',
+        prYears: 10,
+        englishScore: 88,
+        personas: ['REMOTE', 'GRAD', 'LOWCAP'],
+        highlights: [
+          'Ultra-low cost of living in Kuala Lumpur & Penang with high-speed fiber',
+          'Covers both IT/digital professionals and non-tech remote executives ($60k+)',
+          'Strategic Southeast Asian springboard with direct flights across APAC'
+        ],
+        portal: 'mdec.my/derantau'
+      },
+      {
+        id: 'es-dnv',
+        country: 'Spain',
+        flag: '🇪🇸',
+        region: 'Europe',
+        title: 'Digital Nomad Visa (Teletrabajo)',
+        category: 'Digital Nomad',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '3 Years (when applied inside Spain) + 2 Yr Renewal',
+        financialDisplay: '€2,646 / mo (~$34,500 / yr)',
+        financialUsd: 34500,
+        languageReq: 'No Spanish required for visa; A2 for citizenship at 10 yrs',
+        degreeReq: 'University degree OR 3+ years professional experience',
+        prTimeline: '5 Years Permanent Residency (2 yrs citizenship for Ibero-Americans)',
+        prYears: 5,
+        englishScore: 68,
+        personas: ['REMOTE', 'TECH'],
+        highlights: [
+          'Beckham Law flat 24% income tax regime eligibility up to €600,000',
+          'Full Schengen Area visa-free travel across 29 European countries',
+          'Counts directly toward 5-year Spanish Permanent Residency'
+        ],
+        portal: 'exteriores.gob.es / inclusion.gob.es'
+      },
+      {
+        id: 'pt-d8-d7',
+        country: 'Portugal',
+        flag: '🇵🇹',
+        region: 'Europe',
+        title: 'D8 Digital Nomad & Job Seeker Visa',
+        category: 'Digital Nomad',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '2 Years Initial + 3 Years Renewal',
+        financialDisplay: '€3,480 / mo D8 (~$45,000 / yr) | €9,840 Savings D7',
+        financialUsd: 45000,
+        languageReq: 'Portuguese A2 required after 5 years for PR/Citizenship',
+        degreeReq: 'Remote contract + 3 months payslips & NIF tax number',
+        prTimeline: '5 Years Residency to PR / Citizenship eligibility',
+        prYears: 5,
+        englishScore: 84,
+        personas: ['REMOTE'],
+        highlights: [
+          'One of Europe’s most accessible 5-year pathways to EU citizenship',
+          'High English proficiency in Lisbon, Porto, and Madeira',
+          'Includes dependent family reunification and public healthcare access'
+        ],
+        portal: 'vistos.mne.gov.pt'
+      },
+      {
+        id: 'uk-hpi',
+        country: 'United Kingdom',
+        flag: '🇬🇧',
+        region: 'Europe',
+        title: 'High Potential Individual (HPI) & Skilled Worker',
+        category: 'Study & Post-Study',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '2 Years (Bachelor/Master) / 3 Years (PhD)',
+        financialDisplay: '£1,270 Savings (~$1,620) + IHS Healthcare Surcharge',
+        financialUsd: 4800,
+        languageReq: 'English B1 (IELTS 4.0+ or English-taught degree)',
+        degreeReq: 'Degree from eligible Top-50 global university in past 5 yrs',
+        prTimeline: '5 Years after switching to Skilled Worker or Global Talent',
+        prYears: 5,
+        englishScore: 100,
+        personas: ['GRAD', 'TECH', 'LOWCAP'],
+        highlights: [
+          'No UK job offer or sponsorship required for initial 2–3 years',
+          'Work in any role, switch employers freely, or launch a startup',
+          'Very low maintenance savings requirement (£1,270 held for 28 days)'
+        ],
+        portal: 'gov.uk/high-potential-individual-visa'
+      },
+      {
+        id: 'ae-green-visa',
+        country: 'United Arab Emirates',
+        flag: '🇦🇪',
+        region: 'Middle East',
+        title: 'UAE 5-Year Green Visa (Freelance / Skilled)',
+        category: 'Entrepreneur & Self-Employed',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '5 Years Self-Sponsored Residency',
+        financialDisplay: 'AED 360,000 / yr (~$98,000) or AED 15,000/mo Skilled',
+        financialUsd: 49000,
+        languageReq: 'English is primary business language in Dubai & Abu Dhabi',
+        degreeReq: 'Bachelor’s degree + MoHRE freelance permit or employment contract',
+        prTimeline: 'Renewable 5-yr / 10-yr Golden Visa (No permanent citizenship)',
+        prYears: 10,
+        englishScore: 92,
+        personas: ['REMOTE', 'TECH'],
+        highlights: [
+          '0% personal income tax with 100% self-sponsorship (no local employer needed)',
+          '6-month grace period upon visa expiry or cancellation',
+          'Sponsor parents and children up to age 25'
+        ],
+        portal: 'u.ae/en/information-and-services/visa-and-emirates-id'
+      },
+      {
+        id: 'jp-hsp',
+        country: 'Japan',
+        flag: '🇯🇵',
+        region: 'Asia-Pacific',
+        title: 'Highly Skilled Professional (HSP / J-Skip)',
+        category: 'Skilled & EU Blue Card',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '5 Years (Fast-Track PR in 1 or 3 Years)',
+        financialDisplay: '¥3,000,000+ / yr (~$20,500) + Job Offer',
+        financialUsd: 20500,
+        languageReq: 'JLPT N1/N2 adds bonus points; English tech roles exempt',
+        degreeReq: '70+ Points (3-yr PR) or 80+ Points (1-yr PR)',
+        prTimeline: '1 Year (80+ points) or 3 Years (70+ points)',
+        prYears: 1,
+        englishScore: 58,
+        personas: ['TECH', 'GRAD', 'LOWCAP'],
+        highlights: [
+          'World’s fastest Permanent Residency track (12 months at 80+ points)',
+          '20,000,000 JPY income J-Skip track bypasses point calculation entirely',
+          'Spouse permitted to work full-time without separate quota restrictions'
+        ],
+        portal: 'moj.go.jp/isa/publications/materials/newimmiact_3_index.html'
+      },
+      {
+        id: 'sg-ep-techpass',
+        country: 'Singapore',
+        flag: '🇸🇬',
+        region: 'Asia-Pacific',
+        title: 'Employment Pass (COMPASS) & Tech.Pass',
+        category: 'Skilled & EU Blue Card',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '2–5 Years Renewable',
+        financialDisplay: 'SGD $5,600/mo EP (~$50k/yr) | SGD $22,500/mo Tech.Pass',
+        financialUsd: 50000,
+        languageReq: 'English is official working language',
+        degreeReq: '40 COMPASS points (Salary, Qualifications, Diversity, Support)',
+        prTimeline: '2–4 Years before applying for Singapore PR',
+        prYears: 3,
+        englishScore: 99,
+        personas: ['TECH'],
+        highlights: [
+          'Asia’s premier wealth, AI, and fintech hub with capped 24% top tax rate',
+          'Tech.Pass allows founders/CTOs to operate multiple startups without employer tie',
+          'Strategic gateway to Southeast Asian markets'
+        ],
+        portal: 'mom.gov.sg/passes-and-permits/employment-pass'
+      },
+      {
+        id: 'au-189-485',
+        country: 'Australia',
+        flag: '🇦🇺',
+        region: 'Asia-Pacific',
+        title: 'Skilled Independent (189) & Temp Grad (485)',
+        category: 'Skilled & EU Blue Card',
+        repo: 'AwesomeVisa + RUN',
+        stay: 'Direct PR (189) or 2–3 Years Post-Study (485)',
+        financialDisplay: 'AUD $4,770 Visa Fee (~$3,150) — No Savings Lock for 189',
+        financialUsd: 5500,
+        languageReq: 'Competent/Superior English (IELTS 7.0–8.0 / PTE 65–79)',
+        degreeReq: 'Positive Skills Assessment (ACS, Engineers Australia, VETASSESS)',
+        prTimeline: 'Immediate PR (Subclass 189/190) | 4 Years to Citizenship',
+        prYears: 0.5,
+        englishScore: 100,
+        personas: ['TECH', 'GRAD', 'LOWCAP'],
+        highlights: [
+          'Direct Permanent Residency without state or employer sponsorship (189)',
+          'High wages and strong demand in IT, healthcare, civil engineering, and trades',
+          '4 years lawful residence (including 1 yr PR) leads to Australian citizenship'
+        ],
+        portal: 'immi.homeaffairs.gov.au'
+      },
+      {
+        id: 'ie-critical-skills',
+        country: 'Ireland',
+        flag: '🇮🇪',
+        region: 'Europe',
+        title: 'Critical Skills Employment Permit',
+        category: 'Skilled & EU Blue Card',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '2 Years → Stamp 4 Long-Term Residency',
+        financialDisplay: '€38,000/yr Eligible List (€64,000/yr General)',
+        financialUsd: 41000,
+        languageReq: 'English is official native language (Only native-English EU nation)',
+        degreeReq: 'Relevant degree + 2-year job offer on Critical Skills list',
+        prTimeline: '2 Years to Stamp 4 (unrestricted work) / 5 Years to Citizenship',
+        prYears: 2,
+        englishScore: 100,
+        personas: ['TECH', 'GRAD'],
+        highlights: [
+          'Only English-speaking country in the European Union (Common Travel Area with UK)',
+          'After 21–24 months, convert to Stamp 4 with zero employer sponsorship needed',
+          'European headquarters hub for Google, Meta, Apple, Stripe, and pharma leaders'
+        ],
+        portal: 'enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits'
+      },
+      {
+        id: 'se-jobseeker',
+        country: 'Sweden',
+        flag: '🇸🇪',
+        region: 'Europe',
+        title: 'Residence Permit to Look for Work / Start Business',
+        category: 'Job Seeker',
+        repo: 'BryceYuuu/RUN',
+        stay: '3 to 9 Months',
+        financialDisplay: 'SEK 13,000 / mo (~$11,200 for 9 months)',
+        financialUsd: 11200,
+        languageReq: 'English widely spoken in Swedish tech & engineering',
+        degreeReq: 'Advanced level degree (Master’s / PhD equivalent)',
+        prTimeline: '4 Years on Work Permit for Permanent Residency',
+        prYears: 4,
+        englishScore: 95,
+        personas: ['GRAD', 'TECH', 'LOWCAP'],
+        highlights: [
+          'Designed specifically for Master’s & PhD holders exploring Swedish jobs or startups',
+          'Switch directly to a Swedish Work Permit or Self-Employed permit from inside Sweden',
+          'High innovation ecosystem in Stockholm, Gothenburg, and Malmö'
+        ],
+        portal: 'migrationsverket.se'
+      },
+      {
+        id: 'ee-dnv',
+        country: 'Estonia',
+        flag: '🇪🇪',
+        region: 'Europe',
+        title: 'Estonia Digital Nomad & Startup Visa',
+        category: 'Digital Nomad',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '1 Year (DNV) / Up to 5 Years (Startup Visa)',
+        financialDisplay: '€4,500 / mo Gross (~$58,000 / yr) for DNV',
+        financialUsd: 58000,
+        languageReq: 'English universally spoken across Tallinn tech sector',
+        degreeReq: 'Location-independent remote employment or foreign company',
+        prTimeline: '5 Years on Temporary Residence (Startup/Work track)',
+        prYears: 5,
+        englishScore: 91,
+        personas: ['REMOTE', 'TECH'],
+        highlights: [
+          'World’s first official Digital Nomad Visa paired with e-Residency ecosystem',
+          '0% corporate tax on retained/reinvested earnings for Estonian startups',
+          'Full Schengen access and ultra-digital government services'
+        ],
+        portal: 'e-resident.gov.ee / workinestonia.com'
+      },
+      {
+        id: 'kr-workcation',
+        country: 'South Korea',
+        flag: '🇰🇷',
+        region: 'Asia-Pacific',
+        title: 'F-1-D Workcation & F-2-7 Points Resident Visa',
+        category: 'Digital Nomad',
+        repo: 'AwesomeVisa + RUN',
+        stay: '1 Year + 1 Year Extension (F-1-D) | 5 Yrs (F-2-7)',
+        financialDisplay: 'KRW 85M / yr (~$62,000) for F-1-D Workcation',
+        financialUsd: 62000,
+        languageReq: 'No Korean for F-1-D; TOPIK boosts F-2-7 points',
+        degreeReq: '1+ year remote experience in same industry + private health insurance',
+        prTimeline: '3–5 Years on F-2-7 Points Visa to F-5 Permanent Residency',
+        prYears: 4,
+        englishScore: 66,
+        personas: ['REMOTE', 'TECH'],
+        highlights: [
+          'Live in Seoul, Busan, or Jeju while working remotely for overseas employers',
+          'F-2-7 points system rewards young graduates with Korean or top global degrees',
+          'World-leading transit, healthcare, and gigabit connectivity'
+        ],
+        portal: 'visa.go.kr'
+      },
+      {
+        id: 'fi-specialist',
+        country: 'Finland',
+        flag: '🇫🇮',
+        region: 'Europe',
+        title: 'Specialist Fast-Track & Startup Permit',
+        category: 'Skilled & EU Blue Card',
+        repo: 'BryceYuuu/RUN',
+        stay: '2 Years Initial → Continuous A-Permit',
+        financialDisplay: '€3,638 / mo Specialist (~$47,500 / yr)',
+        financialUsd: 47500,
+        languageReq: 'English widely accepted in IT, gaming, and clean-tech',
+        degreeReq: 'Higher education degree + Specialist contract (14-day fast track)',
+        prTimeline: '4 Years on Continuous (A) Residence Permit',
+        prYears: 4,
+        englishScore: 93,
+        personas: ['TECH'],
+        highlights: [
+          '14-day fast-track D-visa processing for specialists and their families',
+          'Spouses receive immediate unrestricted right to work',
+          '4-year path to Permanent Residency (P-permit)'
+        ],
+        portal: 'migri.fi/en/specialist'
+      },
+      {
+        id: 'au-whv',
+        country: 'Australia / New Zealand',
+        flag: '🇳🇿',
+        region: 'Asia-Pacific',
+        title: 'Working Holiday Visa (Subclass 417 / 462 / NZ)',
+        category: 'Working Holiday',
+        repo: 'AwesomeVisa + RUN',
+        stay: '12 Months (Extendable up to 3 Years in Australia)',
+        financialDisplay: 'AUD $5,000 / NZD $4,200 (~$3,300)',
+        financialUsd: 3300,
+        languageReq: 'Functional English (IELTS 4.5+ for 462)',
+        degreeReq: 'Age 18–30 (or 18–35 for select partner passports)',
+        prTimeline: 'Springboard to Employer Sponsorship (482) or State Nomination',
+        prYears: 4,
+        englishScore: 100,
+        personas: ['GRAD', 'LOWCAP'],
+        highlights: [
+          'Lowest capital barrier to enter and earn Australian/NZ wages legally',
+          'Can transition onshore to Subclass 482 Skills in Demand sponsorship',
+          'Ideal gap-year or career-pivot launchpad'
+        ],
+        portal: 'immi.homeaffairs.gov.au / immigration.govt.nz'
+      },
+      {
+        id: 'th-ltr',
+        country: 'Thailand',
+        flag: '🇹🇭',
+        region: 'Asia-Pacific',
+        title: 'DTV Destination Thailand & 10-Yr LTR Visa',
+        category: 'Retirement & PR',
+        repo: 'AwesomeVisa + RUN',
+        stay: '5 Years Multiple-Entry (DTV) / 10 Years (LTR)',
+        financialDisplay: 'THB 500,000 Savings (~$14,500) for DTV | $80k/yr LTR',
+        financialUsd: 14500,
+        languageReq: 'No Thai required; strong expat infrastructure in Bangkok/Chiang Mai',
+        degreeReq: 'Remote work portfolio (DTV) or $80k income / pension (LTR)',
+        prTimeline: '5–10 Years Long-Term Residency with Digital Work Permit (LTR)',
+        prYears: 10,
+        englishScore: 72,
+        personas: ['REMOTE', 'LOWCAP'],
+        highlights: [
+          'DTV offers 180+180 days per entry over 5 years for just ~$14.5k savings',
+          'LTR visa includes fast-track airport VIP lanes and 17% flat tax for skilled pros',
+          'High quality of life, private healthcare, and low living costs'
+        ],
+        portal: 'ltr.boi.go.th / thaievisa.go.th'
+      },
+      {
+        id: 'fr-talent',
+        country: 'France',
+        flag: '🇫🇷',
+        region: 'Europe',
+        title: 'Passeport Talent (Qualified Employee / Startup)',
+        category: 'Entrepreneur & Self-Employed',
+        repo: 'BryceYuuu/RUN + AwesomeVisa',
+        stay: '4 Years Multi-Year Residence Card',
+        financialDisplay: '€43,243 / yr Qualified Employee (~$46,800)',
+        financialUsd: 46800,
+        languageReq: 'No French for initial card; French A2 for 10-yr card / B1 for citizenship',
+        degreeReq: 'Master’s degree (or French Master’s) + Innovative project/contract',
+        prTimeline: '5 Years Residency (or 2 Years after French Master’s for citizenship)',
+        prYears: 5,
+        englishScore: 74,
+        personas: ['TECH', 'GRAD'],
+        highlights: [
+          '4-year multi-year card from day one with automatic family work authorization',
+          'French Tech Visa track streamlines startup founders and scale-up hires',
+          'Graduates of French Master’s programs qualify for naturalization after 2 years'
+        ],
+        portal: 'france-visas.gouv.fr'
+      }
+    ];
+
+    // 4-STAGE ROADMAP DATA (AwesomeVisa/awesome-immigration)
+    const ROADMAP_STAGES = [
+      {
+        id: 'stage1',
+        badge: 'STAGE 01',
+        title: 'Before Applying',
+        subtitle: 'Language prep, credential evaluation, financial lock & springboard strategy',
+        tasks: [
+          { id: 't1-1', text: 'Language Proficiency Certification (IELTS / TOEFL / TestDaF / DELF)', tip: 'Aim for IELTS 6.5+ (Study) or CLB 9 / German B1 for maximum PR points.' },
+          { id: 't1-2', text: 'Academic Degree & Skills Evaluation (WES / ZAB Anabin / ACS)', tip: 'Verify your university degree equivalency early—ZAB and WES take 4–8 weeks.' },
+          { id: 't1-3', text: 'Financial Fund Seasoning & International Dual-Currency Credit Card', tip: 'Maintain liquid proof of funds for 3–6 months; open a Visa/Mastercard with zero FX fees.' },
+          { id: 't1-4', text: 'Target Country & Springboard Pathway Selection', tip: 'Compare direct Skilled PR vs. Study-to-Work or Job Seeker springboard routes.' },
+          { id: 't1-5', text: 'Master Timeline & Relocation Budget Allocation', tip: 'Buffer 15–20% above tuition/blocked-account minimums for flights, deposits, and insurance.' }
+        ]
+      },
+      {
+        id: 'stage2',
+        badge: 'STAGE 02',
+        title: 'Applying for a Visa',
+        subtitle: 'Official portals, apostille legalization, targeted CV & bank verification',
+        tasks: [
+          { id: 't2-1', text: 'Verify Official Government Portal & Biometrics Checklist', tip: 'Only rely on .gov / .gc.ca / .diplo.de official checklists for current fee & photo specs.' },
+          { id: 't2-2', text: 'Document Notarization, Certified Translation & Hague Apostille', tip: 'Apostille birth certificates, marriage certificates, degree diplomas, and police clearances.' },
+          { id: 't2-3', text: 'Tailor Resume/CV & Cover Letter for Target Market Standards', tip: 'Use ATS-clean formatting; adapt photo/date conventions (e.g., German Lebenslauf vs. North American 1-page).' },
+          { id: 't2-4', text: 'Overseas Job Hunting (LinkedIn, Wellfound, Indeed, StepStone)', tip: 'Filter for "Visa Sponsorship" or "English-speaking" roles; leverage alumni referrals.' },
+          { id: 't2-5', text: 'Bank Statement, GIC / Blocked Account & Financial Proof Lock', tip: 'Generate stamped bank statements within 14 days of submission; compile LaTeX financial summary.' }
+        ]
+      },
+      {
+        id: 'stage3',
+        badge: 'STAGE 03',
+        title: 'After Getting Visa',
+        subtitle: 'Vignette verification, flights, multi-currency prep & initial housing',
+        tasks: [
+          { id: 't3-1', text: 'Collect Passport Visa Vignette & Verify Entry Validity Dates', tip: 'Double-check passport number, name spelling, and entry window immediately upon pickup.' },
+          { id: 't3-2', text: 'Book International Flights & Relocation Luggage Logistics', tip: 'Check student/migrant extra baggage allowances; carry original apostilled docs in carry-on.' },
+          { id: 't3-3', text: 'Foreign Currency Exchange & Travel Health Insurance Activation', tip: 'Ensure incoming health insurance covers day 1 until statutory national insurance begins.' },
+          { id: 't3-4', text: 'Book Initial Accommodation Eligible for Address Registration', tip: 'Confirm the landlord provides a registration certificate (e.g., German Wohnungsgeberbestätigung).' }
+        ]
+      },
+      {
+        id: 'stage4',
+        badge: 'STAGE 04',
+        title: 'After Landing',
+        subtitle: 'Municipal registration, local banking, SIM card & employer/campus onboarding',
+        tasks: [
+          { id: 't4-1', text: 'Local Immigration & Municipal Residence Registration (Anmeldung / BRP / SIN)', tip: 'Book municipal registration within 7–14 days of arrival to unlock tax ID and banking.' },
+          { id: 't4-2', text: 'Finalize Long-Term Lease & Fixed Residential Address', tip: 'Inspect lease notice periods and utility inclusions (warm vs. cold rent).' },
+          { id: 't4-3', text: 'Open Local Bank Account & Activate Blocked Account / GIC Payouts', tip: 'Combine a traditional local bank with a fast fintech account (Wise / Revolut / N26).' },
+          { id: 't4-4', text: 'Register Local SIM / eSIM Mobile Number', tip: 'Required for 2FA banking codes, municipal portals, and employer HR systems.' },
+          { id: 't4-5', text: 'Complete Employer Onboarding / University Enrollment & Tax Class Setup', tip: 'Submit tax ID, health insurance membership certificate, and residence permit copy.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE
+    // =========================================================================
+    const APP_STATE = {
+      activeView: 'explorer',
+      searchQuery: '',
+      regionFilter: 'ALL',
+      categoryFilter: 'ALL',
+      maxBudget: 150000,
+      personaFilter: 'ALL',
+      shortlist: JSON.parse(localStorage.getItem('wm_visa_shortlist') || '["de-chancenkarte", "ca-study-ee"]'),
+      showComparison: false,
+      completedTasks: JSON.parse(localStorage.getItem('wm_roadmap_done') || '["t1-1", "t1-4"]'),
+      customTasks: JSON.parse(localStorage.getItem('wm_roadmap_custom') || '[]'),
+      selectedModalVisaId: null,
+      activeLatexDoc: 'cover',
+      latexPreviewMode: 'formatted',
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => t.classList.add('opacity-0'), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem('wm_visa_shortlist', JSON.stringify(APP_STATE.shortlist));
+      localStorage.setItem('wm_roadmap_done', JSON.stringify(APP_STATE.completedTasks));
+      localStorage.setItem('wm_roadmap_custom', JSON.stringify(APP_STATE.customTasks));
+    }
+
+    // =========================================================================
+    // NAVIGATION & VIEW SWITCHER
+    // =========================================================================
+    function switchView(viewName) {
+      APP_STATE.activeView = viewName;
+      ['explorer', 'matrix', 'roadmap', 'latex'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.view === viewName;
+        if (isActive) {
+          btn.className = 'nav-tab active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium bg-teal-600/15 text-teal-300 border border-teal-500/30 transition';
+        } else {
+          btn.className = 'nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-sidebarHover border border-transparent transition';
+        }
+      });
+
+      // Close mobile nav if open
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar-nav').classList.add('hidden');
+      }
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const sb = document.getElementById('sidebar-nav');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('flex');
+    });
+
+    // =========================================================================
+    // VIEW 1: VISA & PATHWAY EXPLORER
+    // =========================================================================
+    function getFilteredVisas() {
+      return VISAS.filter(v => {
+        const matchesRegion = APP_STATE.regionFilter === 'ALL' || v.region === APP_STATE.regionFilter;
+        const matchesCategory = APP_STATE.categoryFilter === 'ALL' || v.category === APP_STATE.categoryFilter;
+        const matchesBudget = v.financialUsd <= APP_STATE.maxBudget;
+        const q = APP_STATE.searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          v.country.toLowerCase().includes(q) ||
+          v.title.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q) ||
+          v.highlights.some(h => h.toLowerCase().includes(q));
+        return matchesRegion && matchesCategory && matchesBudget && matchesSearch;
+      });
+    }
+
+    function renderVisaGrid() {
+      const grid = document.getElementById('visa-cards-grid');
+      const filtered = getFilteredVisas();
+      document.getElementById('visible-visa-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-card rounded-xl p-10 border border-hairline text-center space-y-2">
+            <div class="text-sm font-semibold text-slate-800">No pathways match your exact filter criteria</div>
+            <p class="text-xs text-slate-500">Try increasing the Proof of Funds slider or resetting region/category filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const isBookmarked = APP_STATE.shortlist.includes(v.id);
+        return `
+          <article class="bg-card rounded-xl border border-hairline hover:border-teal-400/70 shadow-sm hover:shadow-md transition flex flex-col justify-between p-4 group">
+            <div>
+              <!-- Top Row: Country & Bookmark -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">${v.flag}</span>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-900">${v.country}</div>
+                    <div class="text-[10px] font-mono text-slate-400">${v.region}</div>
+                  </div>
+                </div>
+                <button data-bookmark-id="${v.id}" class="card-bookmark-btn p-1.5 rounded-lg border transition ${isBookmarked ? 'bg-teal-50 border-teal-200 text-teal-600' : 'bg-slate-50 border-hairline text-slate-400 hover:text-slate-700'}" title="Bookmark to Shortlist">
+                  <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Title & Category Pill -->
+              <h3 class="font-bold text-sm text-slate-900 mt-3 group-hover:text-teal-700 transition leading-snug">${v.title}</h3>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">${v.category}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-100 text-slate-600">${v.repo.split('+')[0].trim()}</span>
+              </div>
+
+              <!-- Key Metrics Box -->
+              <div class="mt-3.5 p-2.5 rounded-lg bg-slate-50 border border-hairline/80 space-y-1.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-slate-500 shrink-0">Financial Req:</span>
+                  <span class="font-mono text-[11px] font-semibold text-slate-800 text-right">${v.financialDisplay}</span>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-slate-500 shrink-0">PR Timeline:</span>
+                  <span class="font-medium text-[11px] text-teal-700 text-right">${v.prTimeline.split('(')[0].trim()}</span>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-slate-500 shrink-0">Stay Duration:</span>
+                  <span class="text-[11px] text-slate-700 text-right">${v.stay.split('+')[0].trim()}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Action -->
+            <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+              <span class="text-[11px] text-slate-500 truncate max-w-[65%]">${v.languageReq.split(';')[0]}</span>
+              <button data-open-id="${v.id}" class="open-dossier-btn text-xs font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center gap-1">
+                Inspect Dossier &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach listeners
+      document.querySelectorAll('.open-dossier-btn').forEach(btn => {
+        btn.addEventListener('click', () => openVisaModal(btn.dataset.openId));
+      });
+      document.querySelectorAll('.card-bookmark-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleShortlist(btn.dataset.bookmarkId);
+        });
+      });
+    }
+
+    function updateShortlistUI() {
+      const count = APP_STATE.shortlist.length;
+      document.getElementById('shortlist-count-badge').textContent = count;
+
+      const compareBtn = document.getElementById('toggle-compare-btn');
+      if (count >= 2) {
+        compareBtn.classList.remove('hidden');
+        document.getElementById('compare-btn-text').textContent = `Compare Shortlisted (${count})`;
+      } else {
+        compareBtn.classList.add('hidden');
+        APP_STATE.showComparison = false;
+        document.getElementById('comparison-panel').classList.add('hidden');
+      }
+
+      renderComparisonTable();
+      renderShortlistDrawer();
+    }
+
+    function toggleShortlist(visaId) {
+      const idx = APP_STATE.shortlist.indexOf(visaId);
+      if (idx > -1) {
+        APP_STATE.shortlist.splice(idx, 1);
+        showToast('Removed from shortlist');
+      } else {
+        if (APP_STATE.shortlist.length >= 4) {
+          showToast('Shortlist supports up to 4 visas for side-by-side comparison');
+          return;
+        }
+        APP_STATE.shortlist.push(visaId);
+        showToast('Bookmarked to Saved Shortlist');
+      }
+      saveState();
+      updateShortlistUI();
+      renderVisaGrid();
+      if (APP_STATE.selectedModalVisaId === visaId) {
+        updateModalBookmarkButton(visaId);
+      }
+    }
+
+    function renderComparisonTable() {
+      const panel = document.getElementById('comparison-panel');
+      const container = document.getElementById('comparison-table-container');
+      if (!APP_STATE.showComparison || APP_STATE.shortlist.length < 2) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      const selected = APP_STATE.shortlist.map(id => VISAS.find(v => v.id === id)).filter(Boolean);
+
+      const rows = [
+        { label: 'Country & Region', render: v => `<span class="font-semibold">${v.flag} ${v.country}</span> <span class="text-xs text-slate-400">(${v.region})</span>` },
+        { label: 'Category', render: v => `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-medium">${v.category}</span>` },
+        { label: 'Financial Requirement', render: v => `<span class="font-mono text-xs font-semibold text-slate-900">${v.financialDisplay}</span>` },
+        { label: 'Initial Stay', render: v => `<span class="text-xs">${v.stay}</span>` },
+        { label: 'Language Requirement', render: v => `<span class="text-xs">${v.languageReq}</span>` },
+        { label: 'Degree / Experience', render: v => `<span class="text-xs">${v.degreeReq}</span>` },
+        { label: 'Path to Permanent Residency', render: v => `<span class="text-xs font-semibold text-teal-700">${v.prTimeline}</span>` }
+      ];
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="border-b border-hairline">
+              <th class="py-2.5 px-3 text-[11px] font-mono uppercase text-slate-400 w-44">Criteria</th>
+              ${selected.map(v => `
+                <th class="py-2.5 px-3 text-xs font-bold text-slate-900">
+                  <div class="flex items-center justify-between gap-2">
+                    <span>${v.title}</span>
+                    <button onclick="toggleShortlist('${v.id}')" class="text-slate-400 hover:text-rose-600 text-xs" title="Remove">✕</button>
+                  </div>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            ${rows.map(r => `
+              <tr>
+                <td class="py-2.5 px-3 text-xs font-medium text-slate-500 bg-slate-50/60">${r.label}</td>
+                ${selected.map(v => `<td class="py-2.5 px-3 text-slate-800 align-top">${r.render(v)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderShortlistDrawer() {
+      const list = document.getElementById('shortlist-drawer-items');
+      const items = APP_STATE.shortlist.map(id => VISAS.find(v => v.id === id)).filter(Boolean);
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">No visas bookmarked yet. Click the bookmark icon on any pathway card to save it here.</div>`;
+        return;
+      }
+      list.innerHTML = items.map(v => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-hairline flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${v.flag} ${v.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${v.country} • <span class="font-mono">${v.financialDisplay}</span></div>
+          </div>
+          <button onclick="toggleShortlist('${v.id}')" class="text-xs text-slate-400 hover:text-rose-600 p-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // Dossier Modal
+    function updateModalBookmarkButton(visaId) {
+      const btn = document.getElementById('modal-bookmark-btn');
+      const saved = APP_STATE.shortlist.includes(visaId);
+      btn.textContent = saved ? '✓ Bookmarked in Shortlist' : '+ Bookmark to My Shortlist';
+      btn.className = saved
+        ? 'flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-400 font-semibold text-xs shadow-sm transition'
+        : 'flex-1 py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs shadow-sm transition';
+    }
+
+    function openVisaModal(visaId) {
+      const v = VISAS.find(item => item.id === visaId);
+      if (!v) return;
+      APP_STATE.selectedModalVisaId = visaId;
+
+      document.getElementById('modal-repo-tag').textContent = v.repo;
+      document.getElementById('modal-category-tag').textContent = v.category;
+      document.getElementById('modal-title').textContent = `${v.flag} ${v.title}`;
+      document.getElementById('modal-country').textContent = `${v.country} • ${v.region}`;
+      updateModalBookmarkButton(visaId);
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-hairline">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Length of Stay</div>
+            <div class="font-semibold text-xs text-slate-900 mt-1">${v.stay}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-hairline">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Financial Requirement</div>
+            <div class="font-mono font-semibold text-xs text-teal-700 mt-1">${v.financialDisplay}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-hairline">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Language Requirement</div>
+            <div class="font-medium text-xs text-slate-800 mt-1">${v.languageReq}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-hairline">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Degree / Experience</div>
+            <div class="font-medium text-xs text-slate-800 mt-1">${v.degreeReq}</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <div class="text-[11px] font-mono uppercase text-teal-800 font-semibold">Path to Permanent Residency</div>
+          <div class="text-sm font-bold text-teal-950 mt-1">${v.prTimeline}</div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase text-slate-500 font-semibold mb-2">Key Strategic Highlights</h4>
+          <ul class="space-y-2">
+            ${v.highlights.map(h => `
+              <li class="flex items-start gap-2 text-xs text-slate-700">
+                <span class="text-teal-600 font-bold mt-0.5">✓</span>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-100 border border-hairline flex items-center justify-between text-xs">
+          <span class="text-slate-500 font-mono">OFFICIAL PORTAL REF:</span>
+          <span class="font-mono font-semibold text-indigo-700">${v.portal}</span>
+        </div>
+      `;
+
+      document.getElementById('dossier-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('close-dossier-modal').addEventListener('click', () => {
+      document.getElementById('dossier-modal').classList.add('hidden');
+    });
+    document.getElementById('modal-bookmark-btn').addEventListener('click', () => {
+      if (APP_STATE.selectedModalVisaId) toggleShortlist(APP_STATE.selectedModalVisaId);
+    });
+    document.getElementById('modal-open-latex-btn').addEventListener('click', () => {
+      const v = VISAS.find(item => item.id === APP_STATE.selectedModalVisaId);
+      if (v) {
+        document.getElementById('tex-country').value = `${v.country} (${v.title})`;
+        document.getElementById('tex-funds').value = v.financialDisplay;
+        renderLatexStudio();
+      }
+      document.getElementById('dossier-modal').classList.add('hidden');
+      switchView('latex');
+      showToast('Loaded pathway into LaTeX Packet Studio');
+    });
+
+    // Explorer Filter Listeners
+    document.getElementById('global-search-input').addEventListener('input', (e) => {
+      APP_STATE.searchQuery = e.target.value;
+      if (APP_STATE.activeView !== 'explorer') switchView('explorer');
+      renderVisaGrid();
+    });
+    document.getElementById('filter-region').addEventListener('change', (e) => {
+      APP_STATE.regionFilter = e.target.value;
+      renderVisaGrid();
+    });
+    document.getElementById('filter-category').addEventListener('change', (e) => {
+      APP_STATE.categoryFilter = e.target.value;
+      renderVisaGrid();
+    });
+    document.getElementById('filter-budget').addEventListener('input', (e) => {
+      APP_STATE.maxBudget = parseInt(e.target.value, 10);
+      document.getElementById('budget-slider-label').textContent = `Up to $${APP_STATE.maxBudget.toLocaleString()} USD`;
+      renderVisaGrid();
+    });
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      APP_STATE.searchQuery = '';
+      APP_STATE.regionFilter = 'ALL';
+      APP_STATE.categoryFilter = 'ALL';
+      APP_STATE.maxBudget = 150000;
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('filter-region').value = 'ALL';
+      document.getElementById('filter-category').value = 'ALL';
+      document.getElementById('filter-budget').value = 150000;
+      document.getElementById('budget-slider-label').textContent = 'Up to $150,000 USD';
+      renderVisaGrid();
+    });
+
+    document.getElementById('toggle-compare-btn').addEventListener('click', () => {
+      APP_STATE.showComparison = !APP_STATE.showComparison;
+      renderComparisonTable();
+    });
+    document.getElementById('close-compare-btn').addEventListener('click', () => {
+      APP_STATE.showComparison = false;
+      renderComparisonTable();
+    });
+
+    // Shortlist Drawer Controls
+    document.getElementById('open-shortlist-btn').addEventListener('click', () => {
+      document.getElementById('shortlist-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-shortlist-modal').addEventListener('click', () => {
+      document.getElementById('shortlist-modal').classList.add('hidden');
+    });
+    document.getElementById('clear-shortlist-btn').addEventListener('click', () => {
+      APP_STATE.shortlist = [];
+      saveState();
+      updateShortlistUI();
+      renderVisaGrid();
+    });
+    document.getElementById('drawer-compare-now-btn').addEventListener('click', () => {
+      document.getElementById('shortlist-modal').classList.add('hidden');
+      if (APP_STATE.shortlist.length < 2) {
+        showToast('Bookmark at least 2 visas to compare side-by-side');
+        return;
+      }
+      switchView('explorer');
+      APP_STATE.showComparison = true;
+      renderComparisonTable();
+    });
+
+    // =========================================================================
+    // VIEW 2: REGIONAL & EUROPEAN MATRIX (BryceYuuu/RUN)
+    // =========================================================================
+    function renderMatrix() {
+      const list = APP_STATE.personaFilter === 'ALL'
+        ? VISAS
+        : VISAS.filter(v => v.personas.includes(APP_STATE.personaFilter));
+
+      // Top 10 Bar Chart by Financial Threshold
+      const chartData = [...list].sort((a, b) => a.financialUsd - b.financialUsd).slice(0, 10);
+      const maxVal = Math.max(...chartData.map(d => d.financialUsd), 60000);
+
+      document.getElementById('matrix-bar-chart').innerHTML = chartData.map(d => {
+        const pct = Math.max(6, Math.round((d.financialUsd / maxVal) * 100));
+        return `
+          <div class="grid grid-cols-12 items-center gap-3 text-xs">
+            <div class="col-span-4 sm:col-span-3 font-medium text-slate-800 truncate">${d.flag} ${d.country} — <span class="text-slate-500">${d.title.split('(')[0].trim()}</span></div>
+            <div class="col-span-5 sm:col-span-7 bg-slate-200/70 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-teal-500 to-indigo-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="col-span-3 sm:col-span-2 text-right font-mono text-[11px] font-semibold text-slate-700">$${d.financialUsd.toLocaleString()}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Matrix Table
+      document.getElementById('matrix-table-body').innerHTML = list.map(v => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <td class="py-3 px-4 font-semibold text-slate-900">${v.flag} ${v.country}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${v.region}</td>
+          <td class="py-3 px-4">
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md ${v.prYears <= 2.5 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">
+              ${v.prYears < 1 ? 'Direct PR' : `${v.prYears} Yrs`}
+            </span>
+          </td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-500 rounded-full" style="width: ${v.englishScore}%"></div>
+              </div>
+              <span class="font-mono text-xs text-slate-600">${v.englishScore}%</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-800">${v.financialDisplay}</td>
+          <td class="py-3 px-4">
+            <button onclick="openVisaModal('${v.id}')" class="text-xs font-medium text-teal-600 hover:text-teal-800 underline">
+              ${v.title}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.persona-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.persona-btn').forEach(b => {
+          b.className = 'persona-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        });
+        btn.className = 'persona-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white transition';
+        APP_STATE.personaFilter = btn.dataset.persona;
+        renderMatrix();
+      });
+    });
+
+    // =========================================================================
+    // VIEW 3: 4-STAGE IMMIGRATION ROADMAP & CHECKLIST (AwesomeVisa)
+    // =========================================================================
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmap-stages-grid');
+      let totalTasks = 0;
+      let totalDone = 0;
+
+      grid.innerHTML = ROADMAP_STAGES.map(stage => {
+        const extra = APP_STATE.customTasks.filter(ct => ct.stage === stage.id);
+        const allTasks = [...stage.tasks, ...extra];
+        const stageDone = allTasks.filter(t => APP_STATE.completedTasks.includes(t.id)).length;
+        const stagePct = allTasks.length ? Math.round((stageDone / allTasks.length) * 100) : 0;
+
+        totalTasks += allTasks.length;
+        totalDone += stageDone;
+
+        return `
+          <div class="bg-card rounded-xl border border-hairline shadow-sm p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-hairline">
+                <div>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${stage.badge}</span>
+                  <h3 class="text-base font-bold text-slate-900 mt-1">${stage.title}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${stage.subtitle}</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-100">${stagePct}%</span>
+              </div>
+
+              <div class="mt-3.5 space-y-2.5">
+                ${allTasks.map(t => {
+                  const checked = APP_STATE.completedTasks.includes(t.id);
+                  return `
+                    <div class="p-2.5 rounded-xl border transition ${checked ? 'bg-slate-50/80 border-hairline/70' : 'bg-white border-hairline hover:border-teal-300'}">
+                      <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input type="checkbox" data-task-id="${t.id}" ${checked ? 'checked' : ''} class="roadmap-checkbox mt-0.5 w-4 h-4 accent-teal-600 rounded cursor-pointer" />
+                        <div class="flex-1">
+                          <div class="text-xs font-medium ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">${t.text}</div>
+                          ${t.tip ? `<div class="text-[11px] text-slate-500 mt-1 leading-relaxed">💡 ${t.tip}</div>` : ''}
+                        </div>
+                      </label>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const overallPct = totalTasks ? Math.round((totalDone / totalTasks) * 100) : 0;
+      document.getElementById('overall-roadmap-stats').textContent = `${totalDone} / ${totalTasks} Tasks (${overallPct}%)`;
+      document.getElementById('overall-roadmap-bar').style.width = `${overallPct}%`;
+      document.getElementById('sidebar-roadmap-pct').textContent = `${overallPct}%`;
+
+      document.querySelectorAll('.roadmap-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.taskId;
+          if (cb.checked) {
+            if (!APP_STATE.completedTasks.includes(id)) APP_STATE.completedTasks.push(id);
+          } else {
+            APP_STATE.completedTasks = APP_STATE.completedTasks.filter(item => item !== id);
+          }
+          saveState();
+          renderRoadmap();
+        });
+      });
+    }
+
+    document.getElementById('add-custom-task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const stage = document.getElementById('custom-task-stage').value;
+      const input = document.getElementById('custom-task-title');
+      const text = input.value.trim();
+      if (!text) return;
+
+      APP_STATE.customTasks.push({
+        id: 'custom-' + Date.now(),
+        stage,
+        text,
+        tip: 'Custom milestone added to your personal relocation checklist.'
+      });
+      input.value = '';
+      saveState();
+      renderRoadmap();
+      showToast('Custom milestone added');
+    });
+
+    document.getElementById('reset-roadmap-btn').addEventListener('click', () => {
+      APP_STATE.completedTasks = [];
+      APP_STATE.customTasks = [];
+      saveState();
+      renderRoadmap();
+      showToast('Checklist progress reset');
+    });
+
+    // =========================================================================
+    // VIEW 4: LATEX DOCUMENT & STUDY PERMIT PACKET STUDIO (deepmancer)
+    // =========================================================================
+    function getLatexVars() {
+      return {
+        name: document.getElementById('tex-name').value || 'Applicant Name',
+        passport: document.getElementById('tex-passport').value || 'N/A',
+        country: document.getElementById('tex-country').value || 'Canada (IRCC)',
+        intake: document.getElementById('tex-intake').value || 'May 2027',
+        program: document.getElementById('tex-program').value || 'Graduate Program',
+        funds: document.getElementById('tex-funds').value || 'CAD $68,500',
+        sponsor: document.getElementById('tex-sponsor').value || 'Personal Savings + GIC',
+        tuition: document.getElementById('tex-tuition').value || 'CAD $34,200',
+        living: document.getElementById('tex-living').value || 'CAD $22,800',
+        objective: document.getElementById('tex-objective').value || ''
+      };
+    }
+
+    function generateRawLatex(v, docType) {
+      if (docType === 'variables') {
+        return `% variables.tex — Modular Configuration (deepmancer/canada-visa schema)
+\\newcommand{\\ApplicantName}{${v.name}}
+\\newcommand{\\PassportRef}{${v.passport}}
+\\newcommand{\\TargetAuthority}{${v.country}}
+\\newcommand{\\IntakeTerm}{${v.intake}}
+\\newcommand{\\TargetProgram}{${v.program}}
+\\newcommand{\\TotalLiquidFunds}{${v.funds}}
+\\newcommand{\\FundingSource}{${v.sponsor}}
+\\newcommand{\\FirstYearTuition}{${v.tuition}}
+\\newcommand{\\LivingExpenseReserve}{${v.living}}`;
+      }
+
+      if (docType === 'cover') {
+        return `% cover-letter.tex — Formal Visa Submission Cover Letter
+\\documentclass[11pt,a4paper]{article}
+\\input{variables.tex}
+\\begin{document}
+
+\\begin{flushright}
+  \\textbf{\\ApplicantName} \\\\
+  Ref / Passport: \\texttt{\\PassportRef} \\\\
+  Target Intake: \\IntakeTerm
+\\end{flushright}
+
+\\noindent\\textbf{To: Visa Officer, \\TargetAuthority} \\\\
+\\textbf{Subject: Study / Long-Term Visa Application — \\TargetProgram}
+
+\\vspace{1em}
+Dear Visa Officer,
+
+I am submitting my complete application packet for admission into \\textbf{\\TargetProgram} commencing in \\textbf{\\IntakeTerm}. Enclosed are my notarized academic credentials, language proficiency scores, and verified financial documentation demonstrating liquid reserves of \\textbf{\\TotalLiquidFunds} (\\FundingSource).
+
+\\section*{Summary of Enclosed Packet}
+\\begin{itemize}
+  \\item \\textbf{Client Information \\& Study Plan:} Academic progression, curriculum alignment, and post-graduation career trajectory.
+  \\item \\textbf{Proof of Financial Support:} Unencumbered liquid funds covering first-year tuition (\\FirstYearTuition) and living reserves (\\LivingExpenseReserve).
+  \\item \\textbf{Compliance \\& Ties:} Full commitment to abide by all host-country immigration regulations.
+\\end{itemize}
+
+\\vspace{1.5em}
+Respectfully submitted, \\\\
+\\textbf{\\ApplicantName}
+\\end{document}`;
+      }
+
+      if (docType === 'study') {
+        return `% study-plan.tex — Statement of Purpose & Academic Plan
+\\documentclass[11pt,a4paper]{article}
+\\input{variables.tex}
+\\begin{document}
+
+\\section*{Statement of Purpose \\& Study Plan}
+\\textbf{Applicant:} \\ApplicantName \\hfill \\textbf{ID:} \\texttt{\\PassportRef} \\\\
+\\textbf{Program:} \\TargetProgram \\hfill \\textbf{Term:} \\IntakeTerm
+
+\\subsection*{1. Academic \\& Professional Background}
+${v.objective}
+
+\\subsection*{2. Rationale for Target Institution \\& Curriculum}
+\\TargetProgram offers specialized coursework, applied research laboratories, and industry-aligned capstone training that directly bridge my prior technical foundation with emerging global engineering standards.
+
+\\subsection*{3. Post-Completion Career Trajectory}
+Upon completing the program, I intend to leverage these advanced credentials to lead high-impact technical initiatives, ensuring a clear return on educational investment.
+
+\\end{document}`;
+      }
+
+      return `% proof-of-financial-support.tex — Liquid Funding & Cost Schedule
+\\documentclass[11pt,a4paper]{article}
+\\input{variables.tex}
+\\begin{document}
+
+\\section*{Proof of Financial Support \\& Expense Schedule}
+\\textbf{Applicant:} \\ApplicantName \\hfill \\textbf{Passport/UCI:} \\texttt{\\PassportRef}
+
+\\begin{tabular}{|l|r|}
+  \\hline
+  \\textbf{Expense / Asset Category} & \\textbf{Verified Amount} \\\\
+  \\hline
+  First-Year Academic Tuition & \\FirstYearTuition \\\\
+  Annual Living \\& Health Insurance Reserve & \\LivingExpenseReserve \\\\
+  \\hline
+  \\textbf{Total Verified Liquid Funds (\\FundingSource)} & \\textbf{\\TotalLiquidFunds} \\\\
+  \\hline
+\\end{tabular}
+
+\\vspace{1em}
+\\noindent All funds listed above are held in unencumbered, immediately accessible accounts accompanied by official bank certificates and Guaranteed Investment Certificate (GIC) confirmations.
+
+\\end{document}`;
+    }
+
+    function renderLatexStudio() {
+      const v = getLatexVars();
+      const docType = APP_STATE.activeLatexDoc;
+      const raw = generateRawLatex(v, docType);
+      document.getElementById('raw-latex-code').textContent = raw;
+
+      const paper = document.getElementById('printable-latex-doc');
+      const todayStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      if (docType === 'variables') {
+        paper.innerHTML = `
+          <div class="border-b border-slate-300 pb-4 mb-6 flex justify-between items-baseline">
+            <div>
+              <div class="font-mono text-xs uppercase text-teal-700 font-semibold">deepmancer/canada-visa // variables.tex</div>
+              <h2 class="text-xl font-bold text-slate-900 mt-1">Master Packet Variable Registry</h2>
+            </div>
+            <span class="font-mono text-xs text-slate-500">${todayStr}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 font-mono block">\\ApplicantName</span><strong class="text-slate-900">${v.name}</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 font-mono block">\\PassportRef</span><strong class="font-mono text-slate-900">${v.passport}</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 font-mono block">\\TargetAuthority</span><strong class="text-slate-900">${v.country}</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 font-mono block">\\IntakeTerm</span><strong class="text-slate-900">${v.intake}</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 sm:col-span-2"><span class="text-slate-400 font-mono block">\\TargetProgram</span><strong class="text-slate-900">${v.program}</strong></div>
+            <div class="p-3 rounded-lg bg-teal-50 border border-teal-200"><span class="text-teal-700 font-mono block">\\TotalLiquidFunds</span><strong class="font-mono text-teal-900">${v.funds}</strong></div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-400 font-mono block">\\FundingSource</span><strong class="text-slate-900">${v.sponsor}</strong></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (docType === 'cover') {
+        paper.innerHTML = `
+          <div class="text-right text-sm text-slate-700 leading-relaxed border-b border-slate-200 pb-4">
+            <div class="font-bold text-slate-900 text-base">${v.name}</div>
+            <div class="font-mono text-xs text-slate-500">Passport / UCI Ref: ${v.passport}</div>
+            <div class="text-xs text-slate-500">Target Term: ${v.intake} • ${todayStr}</div>
+          </div>
+
+          <div class="mt-6 text-sm space-y-1">
+            <div><strong>To:</strong> Visa Officer, ${v.country}</div>
+            <div><strong>Subject:</strong> Application for Entry & Study/Residence Permit — <em>${v.program}</em></div>
+          </div>
+
+          <div class="mt-6 space-y-4 text-[15px] leading-relaxed text-slate-800">
+            <p>Dear Visa Officer,</p>
+            <p>Please accept this formal submission packet in support of my application to pursue <strong>${v.program}</strong> commencing in <strong>${v.intake}</strong>. All supporting civil, academic, and financial records have been organized according to official verification standards.</p>
+
+            <div class="my-5 p-4 bg-slate-50 border-l-4 border-slate-800 font-sans text-xs space-y-2">
+              <div class="font-bold uppercase tracking-wider text-slate-700">Packet Table of Contents</div>
+              <div><strong>01. Client Information & Study Plan:</strong> Academic progression, curriculum alignment, and career objectives.</div>
+              <div><strong>02. Proof of Financial Support:</strong> Verified liquid funds totaling <span class="font-mono font-bold text-teal-700">${v.funds}</span> (${v.sponsor}), covering first-year tuition (${v.tuition}) and living expenses (${v.living}).</div>
+              <div><strong>03. Civil & Compliance Records:</strong> Valid passport, language test scorecards, and notarized academic transcripts.</div>
+            </div>
+
+            <p>I thank the Visa Office for its time and consideration of my application.</p>
+          </div>
+
+          <div class="mt-10 pt-4 border-t border-slate-200 text-sm">
+            <div>Respectfully submitted,</div>
+            <div class="font-bold text-slate-900 mt-4 text-base">${v.name}</div>
+            <div class="font-mono text-xs text-slate-500">${v.passport}</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (docType === 'study') {
+        paper.innerHTML = `
+          <div class="border-b-2 border-slate-900 pb-3 mb-6">
+            <h2 class="text-xl font-bold text-slate-900">Statement of Purpose & Study Plan</h2>
+            <div class="flex flex-wrap justify-between text-xs font-sans text-slate-500 mt-1">
+              <span><strong>Applicant:</strong> ${v.name} (${v.passport})</span>
+              <span><strong>Intake:</strong> ${v.intake}</span>
+            </div>
+          </div>
+
+          <div class="space-y-5 text-[15px] leading-relaxed text-slate-800">
+            <div>
+              <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-slate-900 mb-1.5">1. Academic & Professional Foundation</h3>
+              <p>${v.objective}</p>
+            </div>
+            <div>
+              <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-slate-900 mb-1.5">2. Program & Institutional Selection (${v.program})</h3>
+              <p>Selecting <strong>${v.program}</strong> under the jurisdiction of <strong>${v.country}</strong> provides specialized graduate coursework, applied laboratory methodology, and rigorous quantitative training unavailable in my local market.</p>
+            </div>
+            <div>
+              <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-slate-900 mb-1.5">3. Financial Preparedness & Post-Study Trajectory</h3>
+              <p>My studies are fully funded via <strong>${v.sponsor}</strong> with verified liquid reserves of <strong>${v.funds}</strong>, allowing me to dedicate 100% of my focus to academic excellence and subsequent career leadership.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Financial Support Document
+      paper.innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-3 mb-6">
+          <h2 class="text-xl font-bold text-slate-900">Proof of Financial Support & Cost Schedule</h2>
+          <div class="flex flex-wrap justify-between text-xs font-sans text-slate-500 mt-1">
+            <span><strong>Applicant:</strong> ${v.name}</span>
+            <span class="font-mono">${v.passport}</span>
+          </div>
+        </div>
+
+        <p class="text-[15px] leading-relaxed text-slate-800 mb-5">
+          This schedule summarizes the verified, unencumbered liquid assets available to cover full academic tuition, mandatory health insurance, and living expenses for <strong>${v.program}</strong> (${v.intake}).
+        </p>
+
+        <table class="w-full text-left border-collapse font-sans text-xs border border-slate-300">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300">
+              <th class="py-2.5 px-3 font-bold text-slate-800">Financial Line Item</th>
+              <th class="py-2.5 px-3 font-bold text-slate-800">Verification Instrument</th>
+              <th class="py-2.5 px-3 font-bold text-slate-800 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="py-2.5 px-3">First-Year Program Tuition</td>
+              <td class="py-2.5 px-3 text-slate-500">Official Institutional Fee Schedule</td>
+              <td class="py-2.5 px-3 font-mono text-right font-semibold">${v.tuition}</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">Annual Living & Settlement Reserve</td>
+              <td class="py-2.5 px-3 text-slate-500">GIC / Statutory Maintenance Standard</td>
+              <td class="py-2.5 px-3 font-mono text-right font-semibold">${v.living}</td>
+            </tr>
+            <tr class="bg-teal-50/70 font-bold">
+              <td class="py-3 px-3 text-teal-950">Total Available Liquid Funds</td>
+              <td class="py-3 px-3 text-teal-800">${v.sponsor}</td>
+              <td class="py-3 px-3 font-mono text-right text-teal-900">${v.funds}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-6 p-3.5 rounded-lg bg-slate-50 border border-slate-200 font-sans text-xs text-slate-600">
+          <strong>Attestation:</strong> Official stamped bank balance certificates, 4-month transaction histories, and GIC investment receipts are attached immediately following this summary sheet.
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.latex-doc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.latex-doc-btn').forEach(b => {
+          b.className = 'latex-doc-btn px-2.5 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 text-left transition';
+        });
+        btn.className = 'latex-doc-btn active px-2.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white text-left transition';
+        APP_STATE.activeLatexDoc = btn.dataset.doc;
+        renderLatexStudio();
+      });
+    });
+
+    document.querySelectorAll('.tex-input').forEach(inp => {
+      inp.addEventListener('input', renderLatexStudio);
+    });
+
+    document.getElementById('preview-mode-formatted').addEventListener('click', () => {
+      APP_STATE.latexPreviewMode = 'formatted';
+      document.getElementById('preview-mode-formatted').className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+      document.getElementById('preview-mode-raw').className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('printable-latex-doc').classList.remove('hidden');
+      document.getElementById('raw-latex-panel').classList.add('hidden');
+    });
+
+    document.getElementById('preview-mode-raw').addEventListener('click', () => {
+      APP_STATE.latexPreviewMode = 'raw';
+      document.getElementById('preview-mode-raw').className = 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+      document.getElementById('preview-mode-formatted').className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('printable-latex-doc').classList.add('hidden');
+      document.getElementById('raw-latex-panel').classList.remove('hidden');
+    });
+
+    document.getElementById('copy-tex-btn').addEventListener('click', () => {
+      const code = document.getElementById('raw-latex-code').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied LaTeX (.tex) source to clipboard');
+    });
+
+    document.getElementById('download-tex-btn').addEventListener('click', () => {
+      const code = document.getElementById('raw-latex-code').textContent;
+      const filenameMap = {
+        cover: 'cover-letter.tex',
+        study: 'study-plan.tex',
+        finance: 'proof-of-financial-support.tex',
+        variables: 'variables.tex'
+      };
+      const blob = new Blob([code], { type: 'application/x-tex' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filenameMap[APP_STATE.activeLatexDoc] || 'visa-packet.tex';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${a.download}`);
+    });
+
+    // =========================================================================
+    // INITIALIZE DASHBOARD ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVisaGrid();
+      updateShortlistUI();
+      renderMatrix();
+      renderRoadmap();
+      renderLatexStudio();
+    });
+  </script>
+</body>
+</html>

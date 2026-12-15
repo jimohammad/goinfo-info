@@ -145,7 +145,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/goinfo-shell.css" />
   <script src="../assets/js/goinfo-shell.js"></script>
-</head>
+<link rel="stylesheet" href="../assets/goinfo-inner-chrome.css"></head>
 <body class="gi-body">
   <header class="gi-topbar">
     <div class="gi-wrap gi-nav">
@@ -161,20 +161,20 @@
       <nav class="gi-nav-links" aria-label="Main navigation">
         <a href="../">Home</a>
         <a href="../automotive/">All auto pages</a>
-        <a href="../#tools">All tools</a>
+        <a href="../apps/">All tools</a> <a href="../study/">Study &amp; Careers</a> <a href="../immigration/">Immigration &amp; Visas</a> <a href="../auto-ev/">Auto &amp; EV Guides</a> <a href="../apps/">Tools &amp; Apps</a> <a href="../about/">About</a> <a href="../search/">Search</a> 
       </nav>
       <div class="gi-nav-actions">
         <button class="gi-icon-btn" id="giThemeBtn" type="button" aria-label="Switch theme"></button>
       </div>
     </div>
-  </header>
+  </header><nav class="gi2-crumbs" aria-label="Breadcrumb"><div class="gi2-wrap"><ol><li><a href="../">Home</a></li><li><a href="../auto-ev/">Auto & EV Guides</a></li><li aria-current="page">Malaysia</li></ol></div></nav>
 
   <div class="gi-wrap"><nav class="guide-subnav" aria-label="Sections"><a href="#ranking">Top 15</a><a href="#paths">Paths</a><a href="#cities">Locations</a><a href="#costs">Costs</a><a href="#compare">Countries</a></nav></div>
 
   <main>
     <section class="hero wrap">
       <p class="kicker"><i></i> Deep research · Interactive</p>
-      <h1 id="heroTitle">Best Automotive and EV Education Options in China</h1>
+      <h1 id="heroTitle">Best Automotive and EV Education Options in Malaysia</h1>
       <p class="lede" id="heroSub"></p>
       <div class="chips" id="profileChips"></div>
       <div class="summary-card">
@@ -290,7 +290,7 @@
     var empty = document.getElementById('empty');
     var shown = document.getElementById('shownCount');
 
-    document.getElementById('heroTitle').textContent = D.summary.title || 'China Auto & EV Guide';
+    document.getElementById('heroTitle').textContent = D.summary.title || 'Malaysia Auto & EV Guide';
     document.getElementById('heroSub').textContent = D.summary.subtitle || '';
     document.getElementById('mainConclusion').textContent = D.summary.mainConclusion || '';
     document.getElementById('limitation').textContent = D.summary.limitation || D.summary.evidenceRule || '';
@@ -481,5 +481,5 @@
     renderCards();
   })();
   </script>
-</body>
+<footer class="gi2-footbar"><div class="gi2-wrap gi2-footbar-in"><p>GoInfo v2.0 · December 2026 — An initiative and project of <strong>Iqbal Sons</strong>. <span class="gi2-counter" data-visitor-count hidden></span></p><nav aria-label="GoInfo sections"><a href="../study/">Study & Careers</a><a href="../immigration/">Immigration & Visas</a><a href="../auto-ev/">Auto & EV Guides</a><a href="../apps/">Tools & Apps</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../search/">Search</a></nav></div></footer><script src="../assets/goinfo-redesign.js" defer></script></body>
 </html>

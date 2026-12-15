@@ -1,0 +1,202 @@
+[
+ {
+  "url": "/study/",
+  "title": "Study & Careers",
+  "category": "study",
+  "description": "Study and training pathways explained honestly, with official sources.",
+  "meta": "Hub",
+  "keywords": "study careers courses university"
+ },
+ {
+  "url": "/study/nursing/",
+  "title": "Short nursing & health courses for Canada PR — from Pakistan",
+  "category": "study",
+  "description": "What a short course can and cannot do for licensing and permanent residence.",
+  "meta": "Last checked 29 Nov 2026",
+  "keywords": "nursing health canada pr pakistan licensing"
+ },
+ {
+  "url": "/study/automotive/",
+  "title": "Automotive study pathways",
+  "category": "study",
+  "description": "Automotive study and admissions programmes already published on GoInfo.",
+  "meta": "Guide / dashboard",
+  "keywords": "automotive admissions programmes dashboard"
+ },
+ {
+  "url": "/immigration/",
+  "title": "Immigration & Visas",
+  "category": "immigration",
+  "description": "Plain-language starter guides to official immigration processes.",
+  "meta": "Hub",
+  "keywords": "immigration visa canada"
+ },
+ {
+  "url": "/immigration/canada-express-entry/",
+  "title": "Canada Express Entry basics",
+  "category": "immigration",
+  "description": "How the federal skilled-worker selection system works and what an invitation means.",
+  "meta": "Last checked 1 Dec 2026",
+  "keywords": "express entry pr permanent residence skilled worker"
+ },
+ {
+  "url": "/immigration/canada-study-permit/",
+  "title": "Canada study permit basics",
+  "category": "immigration",
+  "description": "When a study permit is generally required, main documents, and applying online.",
+  "meta": "Last checked 1 Dec 2026",
+  "keywords": "study permit student visa canada documents"
+ },
+ {
+  "url": "/immigration/canada-visitor-visa/",
+  "title": "Canada visitor visa basics",
+  "category": "immigration",
+  "description": "What a visitor visa is, how it differs from an eTA, and where to check entry rules.",
+  "meta": "Last checked 1 Dec 2026",
+  "keywords": "visitor visa eta tourist canada"
+ },
+ {
+  "url": "/automotive/",
+  "title": "Automotive & vehicle degrees catalog",
+  "category": "auto",
+  "description": "Search automotive and vehicle-engineering options across GoInfo country guides.",
+  "meta": "Catalog + filters",
+  "keywords": "automotive catalog search agents degrees ev"
+ },
+ {
+  "url": "/uk-ireland-auto-guide/",
+  "title": "UK & Ireland Auto & EV Education Guide",
+  "category": "auto",
+  "description": "Automotive and EV study options in the UK and Ireland, costs and entry rules.",
+  "meta": "Country guide",
+  "keywords": "uk ireland automotive ev university"
+ },
+ {
+  "url": "/eu-auto-guide/",
+  "title": "EU / Schengen Auto & EV Education Guide",
+  "category": "auto",
+  "description": "English-taught automotive and EV study options across the EU.",
+  "meta": "Country guide",
+  "keywords": "eu europe schengen automotive ev"
+ },
+ {
+  "url": "/usa-auto-guide/",
+  "title": "USA Auto & EV Education Guide",
+  "category": "auto",
+  "description": "Automotive technology and EV study routes in the United States.",
+  "meta": "Country guide",
+  "keywords": "usa america automotive ev"
+ },
+ {
+  "url": "/china-auto-guide/",
+  "title": "China Auto & EV Education Guide",
+  "category": "auto",
+  "description": "English-taught automotive and EV degrees in China, fees and admissions.",
+  "meta": "Country guide",
+  "keywords": "china automotive ev changan"
+ },
+ {
+  "url": "/malaysia-auto-guide/",
+  "title": "Malaysia Auto & EV Education Guide",
+  "category": "auto",
+  "description": "Automotive and EV education options in Malaysia.",
+  "meta": "Country guide",
+  "keywords": "malaysia automotive ev"
+ },
+ {
+  "url": "/australia-nz-auto-guide/",
+  "title": "Australia & New Zealand Auto & EV Guide",
+  "category": "auto",
+  "description": "Automotive and EV study options in Australia and New Zealand.",
+  "meta": "Country guide",
+  "keywords": "australia new zealand automotive ev"
+ },
+ {
+  "url": "/china-vehicle-engineering/",
+  "title": "China Vehicle Engineering bachelor list (CUCAS)",
+  "category": "auto",
+  "description": "CUCAS-listed vehicle engineering bachelor options, filterable, with CSV download.",
+  "meta": "List + CSV",
+  "keywords": "cucas china vehicle engineering bachelor csv"
+ },
+ {
+  "url": "/apps/",
+  "title": "Tools & Apps",
+  "category": "tools",
+  "description": "Free browser-based tools — no sign-up, nothing to install.",
+  "meta": "Hub",
+  "keywords": "tools apps free"
+ },
+ {
+  "url": "/apps/mdfile/",
+  "title": "MDFile — Document to Markdown",
+  "category": "tools",
+  "description": "Convert PDF, Word, Excel, PowerPoint and HTML to clean Markdown in your browser. No files uploaded.",
+  "meta": "Free app",
+  "keywords": "mdfile markdown convert pdf docx xlsx pptx"
+ },
+ {
+  "url": "/apps/visahub/",
+  "title": "VisaHub",
+  "category": "tools",
+  "description": "Global immigration and visa intelligence hub covering 49+ countries.",
+  "meta": "Free app",
+  "keywords": "visahub visa countries finder"
+ },
+ {
+  "url": "/qr/",
+  "title": "QR code generator",
+  "category": "tools",
+  "description": "Create a QR code for a link, text, phone number or Wi-Fi details, with PNG export.",
+  "meta": "Free tool",
+  "keywords": "qr code generator png wifi"
+ },
+ {
+  "url": "/visaapp.html",
+  "title": "Schengen visa document checklist",
+  "category": "tools",
+  "description": "Interactive checklist of documents for a Schengen visa application, with completion tracking.",
+  "meta": "Free tool",
+  "keywords": "schengen visa checklist documents europe"
+ },
+ {
+  "url": "/about/",
+  "title": "About GoInfo",
+  "category": "site",
+  "description": "Our mission, independence, corrections policy, and what GoInfo is not.",
+  "meta": "About",
+  "keywords": "about mission independence corrections"
+ },
+ {
+  "url": "/contact/",
+  "title": "Contact",
+  "category": "site",
+  "description": "How to contact GoInfo, including corrections.",
+  "meta": "Contact",
+  "keywords": "contact corrections email"
+ },
+ {
+  "url": "/privacy/",
+  "title": "Privacy",
+  "category": "site",
+  "description": "How GoInfo handles privacy.",
+  "meta": "Privacy",
+  "keywords": "privacy policy data"
+ },
+ {
+  "url": "/auto-ev/",
+  "title": "Auto & EV Guides",
+  "category": "auto",
+  "description": "All automotive and EV country guides.",
+  "meta": "Hub",
+  "keywords": "auto ev guides countries"
+ },
+ {
+  "url": "/search/",
+  "title": "Search GoInfo",
+  "category": "site",
+  "description": "Search all guides and tools.",
+  "meta": "Search",
+  "keywords": "search find"
+ }
+]

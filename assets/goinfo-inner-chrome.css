@@ -1,0 +1,27 @@
+/* GoInfo inner-page chrome v2.0 — scoped gi2-* only, does not restyle page content */
+.gi2-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:1px solid #e2eaec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.gi2-wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.gi2-header-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}
+.gi2-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.45rem;color:#073f3e}
+.gi2-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#0e7c7b,#0a5f5e);color:#fff}
+.gi2-logo em{font-style:normal;color:#0e7c7b}
+.gi2-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.gi2-nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;color:#17252b}
+.gi2-nav a:hover{background:#e6f3f2;color:#073f3e}
+.gi2-search{background:#f5a623;color:#3a2a02;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:11px;min-height:42px;display:inline-flex;align-items:center}
+.gi2-crumbs{background:#f6f8f8;border-bottom:1px solid #e2eaec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.gi2-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:9px 0;font-size:.92rem}
+.gi2-crumbs li{display:flex;align-items:center;gap:6px;color:#5b6b72}
+.gi2-crumbs li+li:before{content:"›";color:#9db4b8}
+.gi2-crumbs a{color:#0a5f5e;font-weight:600;text-decoration:none}
+.gi2-crumbs a:hover{text-decoration:underline}
+.gi2-crumbs [aria-current]{color:#17252b;font-weight:600}
+.gi2-footbar{background:#073f3e;color:#d9efee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;margin-top:0}
+.gi2-footbar-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:16px 0;font-size:.94rem}
+.gi2-footbar p{margin:0}
+.gi2-footbar strong{color:#fff}
+.gi2-footbar nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+.gi2-footbar a{color:#d9efee;text-decoration:none;font-weight:600}
+.gi2-footbar a:hover{color:#fff;text-decoration:underline}
+.gi2-counter{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:640px){.gi2-nav{margin-left:0}.gi2-nav a{padding:8px 9px}}

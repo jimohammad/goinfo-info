@@ -11,3 +11,10 @@ config/database.php
 # OS junk
 .DS_Store
 Thumbs.db
+# Private / server-only — never commit
+diary/
+api/goinfo-visitor-count-data.php
+study/automotive/admin-config.php
+_root-backups/
+*.zip
+*.log

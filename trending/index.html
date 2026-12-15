@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GitHub Trending — Daily Diary · GoInfo</title>
+  <meta name="description" content="A daily diary of GitHub's top trending repositories, with short notes, star counts, and stars gained today. Newest day first.">
+  <link rel="canonical" href="https://goinfo.info/trending/">
+  <meta name="theme-color" content="#f6f4ef">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #fffcf7;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4ded3;
+      --accent: #5b3fd9;
+      --accent-soft: rgba(91, 63, 217, 0.1);
+      --today: #0f766e;
+      --shadow: 0 1px 2px rgba(28, 25, 21, 0.05);
+      --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --wrap: min(760px, calc(100% - 32px));
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    a:hover { text-decoration: underline; }
+    .wrap { width: var(--wrap); margin: 0 auto; }
+    header {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand a { color: var(--ink); text-decoration: none; }
+    h1 {
+      font-family: var(--font);
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .lede, .updated, .day-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .updated { margin-top: 6px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: 22px 0 8px;
+    }
+    .toolbar label { font-size: 14px; color: var(--muted); }
+    select {
+      font: inherit;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    main { padding: 8px 0 48px; }
+    .day { margin: 28px 0; }
+    .day > h2, details.day > summary h2 {
+      font-family: var(--font);
+      font-size: clamp(22px, 4vw, 28px);
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    details.day {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    details.day summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    details.day summary::-webkit-details-marker { display: none; }
+    details.day summary::before {
+      content: "▸";
+      color: var(--muted);
+      font-size: 14px;
+    }
+    details.day[open] summary::before { content: "▾"; }
+    details.day summary h2 { margin: 0; }
+    .repo {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      margin: 12px 0;
+      box-shadow: var(--shadow);
+    }
+    .repo.hidden { display: none; }
+    .repo h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+    .rank {
+      display: inline-block;
+      min-width: 1.5em;
+      margin-right: 4px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .blurb {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .stats {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .stats .label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .stats li {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      min-width: 72px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 36px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer p { margin: 0 0 6px; }
+  </style>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261215footer">
+<link rel="stylesheet" href="/assets/css/inner.css?v=20261215live">
+</head>
+<body class="gn-inner gn-prepend">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gn-header">
+  <div class="wrap gn-bar">
+    <a class="gn-logo" href="/" aria-label="GoInfo home"><span class="gn-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a>
+    <nav class="gn-nav" id="gn-nav" aria-label="Main sections"><ul><li><a href="/study/">Study & Careers</a></li><li><a href="/immigration/">Immigration & Visas</a></li><li><a href="/auto-ev/">Auto & EV Guides</a></li><li><a href="/apps/">Tools & Apps</a></li><li><a href="/about/">About</a></li></ul></nav>
+    <div class="gn-actions">
+      <a class="gn-icon-btn" href="/search/" aria-label="Search GoInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="gn-icon-btn gn-menu-btn" type="button" aria-expanded="false" aria-controls="gn-nav" aria-label="Menu">
+        <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="gn-crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li><a href="/diary/">Daily Diary</a></li><li aria-current="page">GitHub Trending</li></ol></div></nav>
+
+  <header>
+    <div class="wrap">
+      <p class="brand"><a href="/">GoInfo</a></p>
+      <h1>GitHub Trending — Daily Diary</h1>
+      <p class="lede">Today’s top trending repositories on GitHub, with short notes and star counts. Newest day first.</p>
+      <p class="updated">Last updated Friday, 27 Nov 2026, 9:19 AM, Asia/Kuwait (UTC+3)</p>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <div class="toolbar">
+      <label for="lang-filter">Language</label>
+      <select id="lang-filter">
+        <option value="all">All languages</option>
+        <option value="C">C</option>
+<option value="C++">C++</option>
+<option value="HTML">HTML</option>
+<option value="Python">Python</option>
+<option value="Shell">Shell</option>
+<option value="TypeScript">TypeScript</option>
+      </select>
+    </div>
+    <section class="day" id="2026-11-27" data-date="2026-11-27">
+<h2>Friday 27 Nov 2026</h2>
+<p class="day-meta">16 repos · 10,641 stars today · all languages</p>
+<div class="repos"><article class="repo" data-language="Python">
+<h3>
+<span class="rank">1</span> 
+<a href="https://github.com/elementalsouls/Claude-BugHunter" rel="noopener noreferrer">elementalsouls/Claude-BugHunter</a></h3>
+<p class="blurb">A skill pack that turns Claude Code into a structured bug-hunting and red-team assistant. It bundles dozens of skills and slash commands with curated vulnerability patterns and enterprise attack matrices, so agents can work through common web and identity issues more systematically.</p>
+<ul class="stats"><li><span class="label">Stars</span> 24,959</li><li><span class="label">Today</span> +1,597</li><li><span class="label">Forks</span> 2,526</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="Shell">
+<h3>
+<span class="rank">2</span> 
+<a href="https://github.com/obra/superpowers" rel="noopener noreferrer">obra/superpowers</a></h3>
+<p class="blurb">A skills framework and software-development method for coding agents, covering the path from brainstorming through implementation. It has become one of the most-starred agent-skills projects by offering a repeatable workflow rather than one-off prompts.</p>
+<ul class="stats"><li><span class="label">Stars</span> 327,677</li><li><span class="label">Today</span> +854</li><li><span class="label">Forks</span> 29,073</li><li><span class="label">Language</span> Shell</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">3</span> 
+<a href="https://github.com/HKUDS/CLI-Anything" rel="noopener noreferrer">HKUDS/CLI-Anything</a></h3>
+<p class="blurb">A HKUDS project that tries to make ordinary software usable by agents through a command-line interface. Its CLI-Hub catalogs tools so agents can drive apps that were never designed for them.</p>
+<ul class="stats"><li><span class="label">Stars</span> 66,525</li><li><span class="label">Today</span> +746</li><li><span class="label">Forks</span> 6,064</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">4</span> 
+<a href="https://github.com/jingyaogong/minimind" rel="noopener noreferrer">jingyaogong/minimind</a></h3>
+<p class="blurb">A compact teaching project for training a 64-million-parameter language model from scratch in about two hours. It is meant to show how pretraining works without needing a large cluster.</p>
+<ul class="stats"><li><span class="label">Stars</span> 71,836</li><li><span class="label">Today</span> +702</li><li><span class="label">Forks</span> 9,327</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="TypeScript">
+<h3>
+<span class="rank">5</span> 
+<a href="https://github.com/cursor/plugins" rel="noopener noreferrer">cursor/plugins</a></h3>
+<p class="blurb">The official Cursor plugin specification together with first-party plugins. It is the reference for how extensions and skills are packaged and distributed inside the Cursor editor.</p>
+<ul class="stats"><li><span class="label">Stars</span> 19,838</li><li><span class="label">Today</span> +270</li><li><span class="label">Forks</span> 2,149</li><li><span class="label">Language</span> TypeScript</li></ul></article>
+<article class="repo" data-language="TypeScript">
+<h3>
+<span class="rank">6</span> 
+<a href="https://github.com/firecrawl/firecrawl" rel="noopener noreferrer">firecrawl/firecrawl</a></h3>
+<p class="blurb">An API that turns websites and more than 550 data sources into clean, LLM-ready content. Agents use it to search, scrape, and extract structured knowledge without writing a custom crawler for each site.</p>
+<ul class="stats"><li><span class="label">Stars</span> 211,133</li><li><span class="label">Today</span> +1,046</li><li><span class="label">Forks</span> 11,063</li><li><span class="label">Language</span> TypeScript</li></ul></article>
+<article class="repo" data-language="C">
+<h3>
+<span class="rank">7</span> 
+<a href="https://github.com/nginx/nginx" rel="noopener noreferrer">nginx/nginx</a></h3>
+<p class="blurb">The official open-source repository for the NGINX web server and reverse proxy. It remains a core piece of internet infrastructure for HTTP, load balancing, and TLS termination.</p>
+<ul class="stats"><li><span class="label">Stars</span> 33,559</li><li><span class="label">Today</span> +150</li><li><span class="label">Forks</span> 8,431</li><li><span class="label">Language</span> C</li></ul></article>
+<article class="repo" data-language="C++">
+<h3>
+<span class="rank">8</span> 
+<a href="https://github.com/openvinotoolkit/openvino" rel="noopener noreferrer">openvinotoolkit/openvino</a></h3>
+<p class="blurb">Intel&#x27;s open-source toolkit for optimizing and deploying AI inference across CPUs, GPUs, and accelerators. It is built for getting models into production with lower latency, not for training them.</p>
+<ul class="stats"><li><span class="label">Stars</span> 12,849</li><li><span class="label">Today</span> +176</li><li><span class="label">Forks</span> 3,741</li><li><span class="label">Language</span> C++</li></ul></article>
+<article class="repo" data-language="HTML">
+<h3>
+<span class="rank">9</span> 
+<a href="https://github.com/cathrynlavery/diagram-design" rel="noopener noreferrer">cathrynlavery/diagram-design</a></h3>
+<p class="blurb">A library of 52 editorial diagram types, shipped as self-contained HTML and SVG for coding agents such as Claude Code, Codex, and Cursor. It aims for clean, publication-style diagrams rather than generic Mermaid output.</p>
+<ul class="stats"><li><span class="label">Stars</span> 74,033</li><li><span class="label">Today</span> +955</li><li><span class="label">Forks</span> 4,945</li><li><span class="label">Language</span> HTML</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">10</span> 
+<a href="https://github.com/mvanhorn/last30days-skill" rel="noopener noreferrer">mvanhorn/last30days-skill</a></h3>
+<p class="blurb">An agent skill that researches a topic across Reddit, X, YouTube, Hacker News, Polymarket, and the wider web, then writes a grounded summary. It is meant to give agents recent, multi-source context instead of a single search result.</p>
+<ul class="stats"><li><span class="label">Stars</span> 75,927</li><li><span class="label">Today</span> +759</li><li><span class="label">Forks</span> 6,696</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="TypeScript">
+<h3>
+<span class="rank">11</span> 
+<a href="https://github.com/google-labs-code/stitch-skills" rel="noopener noreferrer">google-labs-code/stitch-skills</a></h3>
+<p class="blurb">A Google Labs library of Agent Skills that plug into the Stitch MCP server. The skills follow the open Agent Skills standard so they can be reused in Gemini CLI, Claude Code, Cursor, and similar coding agents.</p>
+<ul class="stats"><li><span class="label">Stars</span> 13,369</li><li><span class="label">Today</span> +309</li><li><span class="label">Forks</span> 1,573</li><li><span class="label">Language</span> TypeScript</li></ul></article>
+<article class="repo" data-language="Shell">
+<h3>
+<span class="rank">12</span> 
+<a href="https://github.com/mjmirza/app-store-compliance" rel="noopener noreferrer">mjmirza/app-store-compliance</a></h3>
+<p class="blurb">A playbook and pre-submission guard for App Store and Google Play reviews. It documents common rejection patterns, privacy and data-safety checks, and upcoming regulatory deadlines, and exposes that knowledge as a skill for coding agents.</p>
+<ul class="stats"><li><span class="label">Stars</span> 7,152</li><li><span class="label">Today</span> +562</li><li><span class="label">Forks</span> 489</li><li><span class="label">Language</span> Shell</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">13</span> 
+<a href="https://github.com/Tracer-Cloud/opensre" rel="noopener noreferrer">Tracer-Cloud/opensre</a></h3>
+<p class="blurb">An open-source site-reliability agent focused on CI/CD. It is built to watch pipelines, help find root causes, and support remediation rather than only alerting after a failure.</p>
+<ul class="stats"><li><span class="label">Stars</span> 15,900</li><li><span class="label">Today</span> +327</li><li><span class="label">Forks</span> 2,073</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="TypeScript">
+<h3>
+<span class="rank">14</span> 
+<a href="https://github.com/toeverything/AFFiNE" rel="noopener noreferrer">toeverything/AFFiNE</a></h3>
+<p class="blurb">An open-source, privacy-first workspace that combines documents, whiteboards, and databases in one knowledge base. It positions itself as a customizable alternative to tools like Notion and Miro.</p>
+<ul class="stats"><li><span class="label">Stars</span> 79,086</li><li><span class="label">Today</span> +525</li><li><span class="label">Forks</span> 5,766</li><li><span class="label">Language</span> TypeScript</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">15</span> 
+<a href="https://github.com/XiaoYouChR/Ghost-Downloader-3" rel="noopener noreferrer">XiaoYouChR/Ghost-Downloader-3</a></h3>
+<p class="blurb">A cross-platform download manager written in Python and Qt, covering HTTP, FTP, BitTorrent, and magnet links. It aims to be a single desktop app for everyday and large-file downloads.</p>
+<ul class="stats"><li><span class="label">Stars</span> 19,357</li><li><span class="label">Today</span> +889</li><li><span class="label">Forks</span> 1,169</li><li><span class="label">Language</span> Python</li></ul></article>
+<article class="repo" data-language="Python">
+<h3>
+<span class="rank">16</span> 
+<a href="https://github.com/zhouxiaoka/autoclip" rel="noopener noreferrer">zhouxiaoka/autoclip</a></h3>
+<p class="blurb">A local-first, open-source alternative to OpusClip that turns long videos and podcasts into short clips, with subtitles, covers, and captions. It also ships an MCP server so agents can run the workflow without a subscription.</p>
+<ul class="stats"><li><span class="label">Stars</span> 17,150</li><li><span class="label">Today</span> +774</li><li><span class="label">Forks</span> 2,399</li><li><span class="label">Language</span> Python</li></ul></article></div>
+</section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Source: <a href="https://github.com/trending?since=daily">https://github.com/trending?since=daily</a>. Star and fork totals come from the GitHub API; stars today come from the trending page. Numbers are not invented.</p>
+      <p>A page on <a href="/">goinfo.info</a>.</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var select = document.getElementById("lang-filter");
+      if (!select) return;
+      select.addEventListener("change", function () {
+        var lang = select.value;
+        document.querySelectorAll("article.repo").forEach(function (el) {
+          el.classList.toggle("hidden", lang !== "all" && el.getAttribute("data-language") !== lang);
+        });
+      });
+    })();
+  </script>
+<footer class="gn-footer">
+  <div class="wrap gn-foot-grid">
+    <div>
+      <a class="gn-logo" href="/" aria-label="GoInfo home"><span class="gn-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a>
+      <p class="about-text">GoInfo publishes free, independent public-service information. We do not sell placements, charge referral fees, or provide legal, immigration, or admissions advice. Always confirm rules with official authorities.</p>
+    </div>
+    <div><h3>Study &amp; Careers</h3><ul><li><a href="/study/">Study &amp; Careers overview</a></li><li><a href="/study/nursing/">Nursing &amp; health courses</a></li><li><a href="/study/automotive/">Automotive study pathways</a></li><li><a href="/china/">China university directory</a></li><li><a href="/ayoon-bsc/">Online BSc Computer Science</a></li></ul></div>
+    <div><h3>Immigration &amp; Visas</h3><ul><li><a href="/immigration/">Immigration overview</a></li><li><a href="/immigration/canada-express-entry/">Canada Express Entry</a></li><li><a href="/immigration/canada-study-permit/">Canada study permit</a></li><li><a href="/immigration/canada-visitor-visa/">Canada visitor visa</a></li><li><a href="/visaapp.html">Schengen checklist</a></li></ul></div>
+    <div><h3>Auto &amp; EV</h3><ul><li><a href="/auto-ev/">Auto &amp; EV overview</a></li><li><a href="/automotive/">Degrees catalog</a></li><li><a href="/uk-ireland-auto-guide/">UK &amp; Ireland</a></li><li><a href="/usa-auto-guide/">USA</a></li><li><a href="/china-auto-guide/">China</a></li></ul></div>
+    <div><h3>More</h3><ul><li><a href="/apps/">Tools &amp; Apps</a></li><li><a href="/diary/">Daily Diary</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/search/">Search</a></li></ul></div>
+  </div>
+  <div class="wrap gn-foot-base">
+    <p>© <span data-year>2026</span> GoInfo. Research pages are dated when last checked. Content may change; official government pages take precedence. Not legal advice.</p>
+    <p>GoInfo — An initiative and project of <span class="gn-footer-brand">Iqbal Sons</span>. <span class="gn-counter" data-gn-counter hidden></span></p>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=20261215live" defer></script>
+</body>
+</html>

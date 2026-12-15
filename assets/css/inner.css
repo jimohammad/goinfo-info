@@ -1,0 +1,12 @@
+/* GoInfo redesign — harmonising styles for existing inner pages (preview).
+   Only the shared chrome and light page-level touches; page content keeps its own styling. */
+body.gn-inner{background-color:#f7f9fd}
+.gn-header,.gn-footer,.gn-crumbs,.preview-ribbon{font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;letter-spacing:normal}
+.gn-header *,.gn-footer *,.gn-crumbs *{box-sizing:border-box}
+.gn-header .wrap,.gn-footer .wrap,.gn-crumbs .wrap{width:min(1180px,calc(100% - 40px));max-width:none;margin-inline:auto;padding-left:0;padding-right:0}
+.gn-header ul,.gn-footer ul,.gn-crumbs ol{list-style:none;margin:0;padding:0}
+.gn-header a,.gn-crumbs a{text-decoration:none}
+.gn-header svg,.gn-footer svg{max-width:none}
+.gn-footer h3{margin-top:0}
+body.gn-inner .gn-crumbs{margin-bottom:6px}
+/* old page-level skip links are replaced by the shared one */

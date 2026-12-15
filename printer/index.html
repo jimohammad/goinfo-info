@@ -89,28 +89,27 @@
     .sub-label { color: var(--muted); }
     
   </style>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261215footer">
+<link rel="stylesheet" href="/assets/css/inner.css?v=20261215live">
 </head>
-<body class="gi-body">
-  <header class="gi-topbar">
-    <div class="gi-wrap gi-nav">
-      <a class="gi-brand" href="../" aria-label="GoInfo home">
-        <span class="gi-brand-mark" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-            <path d="M4 7.8 12 4l8 3.8-8 3.8-8-3.8Z" fill="currentColor"/>
-            <path d="M6.5 10.4v5.1L12 19l5.5-3.5v-5.1L12 13l-5.5-2.6Z" fill="currentColor" opacity=".85"/>
-          </svg>
-        </span>
-        <span class="gi-brand-name">Go<span>Info</span></span>
-      </a>
-      <nav class="gi-nav-links" aria-label="Main navigation">
-        <a href="../">Home</a>
-        <a href="../#tools">All tools</a>
-      </nav>
-      <div class="gi-nav-actions">
-        <button class="gi-icon-btn" id="giThemeBtn" type="button" aria-label="Switch theme"></button>
-      </div>
+<body class="gn-inner gn-replace gi-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="gn-header">
+  <div class="wrap gn-bar">
+    <a class="gn-logo" href="/" aria-label="GoInfo home"><span class="gn-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a>
+    <nav class="gn-nav" id="gn-nav" aria-label="Main sections"><ul><li><a href="/study/">Study & Careers</a></li><li><a href="/immigration/">Immigration & Visas</a></li><li><a href="/auto-ev/">Auto & EV Guides</a></li><li><a href="/apps/" aria-current="page">Tools & Apps</a></li><li><a href="/about/">About</a></li></ul></nav>
+    <div class="gn-actions">
+      <a class="gn-icon-btn" href="/search/" aria-label="Search GoInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="gn-icon-btn gn-menu-btn" type="button" aria-expanded="false" aria-controls="gn-nav" aria-label="Menu">
+        <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
+<nav class="gn-crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Home</a></li><li><a href="/apps/">Tools & Apps</a></li><li aria-current="page">Batch Document & Image Web Printer</li></ol></div></nav>
+
+  
 
 
   <div class="card">
@@ -190,10 +189,24 @@
       statusDiv.innerText = msg;
     }
   </script>
-  <footer class="gi-footer">
-    <div>© <span class="gi-year"></span> GoInfo. Useful tools, kept simple.</div>
-    <div>Free browser tools for visa, study, printing and QR tasks.</div>
-  </footer>
+  
   <script>document.querySelectorAll('.gi-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });</script>
+<footer class="gn-footer">
+  <div class="wrap gn-foot-grid">
+    <div>
+      <a class="gn-logo" href="/" aria-label="GoInfo home"><span class="gn-mark" aria-hidden="true">G</span><span>Go<em>Info</em></span></a>
+      <p class="about-text">GoInfo publishes free, independent public-service information. We do not sell placements, charge referral fees, or provide legal, immigration, or admissions advice. Always confirm rules with official authorities.</p>
+    </div>
+    <div><h3>Study &amp; Careers</h3><ul><li><a href="/study/">Study &amp; Careers overview</a></li><li><a href="/study/nursing/">Nursing &amp; health courses</a></li><li><a href="/study/automotive/">Automotive study pathways</a></li><li><a href="/china/">China university directory</a></li><li><a href="/ayoon-bsc/">Online BSc Computer Science</a></li></ul></div>
+    <div><h3>Immigration &amp; Visas</h3><ul><li><a href="/immigration/">Immigration overview</a></li><li><a href="/immigration/canada-express-entry/">Canada Express Entry</a></li><li><a href="/immigration/canada-study-permit/">Canada study permit</a></li><li><a href="/immigration/canada-visitor-visa/">Canada visitor visa</a></li><li><a href="/visaapp.html">Schengen checklist</a></li></ul></div>
+    <div><h3>Auto &amp; EV</h3><ul><li><a href="/auto-ev/">Auto &amp; EV overview</a></li><li><a href="/automotive/">Degrees catalog</a></li><li><a href="/uk-ireland-auto-guide/">UK &amp; Ireland</a></li><li><a href="/usa-auto-guide/">USA</a></li><li><a href="/china-auto-guide/">China</a></li></ul></div>
+    <div><h3>More</h3><ul><li><a href="/apps/">Tools &amp; Apps</a></li><li><a href="/diary/">Daily Diary</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/search/">Search</a></li></ul></div>
+  </div>
+  <div class="wrap gn-foot-base">
+    <p>© <span data-year>2026</span> GoInfo. Research pages are dated when last checked. Content may change; official government pages take precedence. Not legal advice.</p>
+    <p>GoInfo — An initiative and project of <span class="gn-footer-brand">Iqbal Sons</span>. <span class="gn-counter" data-gn-counter hidden></span></p>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=20261215live" defer></script>
 </body>
 </html>

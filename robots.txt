@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# LLM guide to this site: https://www.goinfo.info/llms.txt
 Sitemap: https://www.goinfo.info/sitemap.xml

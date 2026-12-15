@@ -226,7 +226,7 @@
 .cn-hero{padding:12px 0 6px}
 .cn-hero h1{margin:8px 0 6px;gap:10px;font-size:1.7rem;line-height:1.15}
 .cn-hero h1 .cn-hero-icon{width:40px;height:40px;border-radius:13px;font-size:1.35rem}
-.cn-hero .lede{font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cn-hero .lede{font-size:.92rem;line-height:1.45}
 .cn-hero-actions{display:none}
 .cn-hero-grid{grid-template-columns:minmax(0,1fr);gap:10px}
 .cn-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -297,7 +297,11 @@ body.cn-sheet-open{overflow:hidden}
 .cn-rating-more[open]>.cn-rd-summary::before{transform:rotate(90deg)}
 .cn-rd-summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
 .cn-crit{min-height:26px}
-.cn-ev-details summary{display:flex;align-items:center;min-height:44px;font-size:.88rem}
+.cn-ev-details summary{display:flex;align-items:center;min-height:44px;font-size:.88rem;list-style:none}
+.cn-ev-details summary::-webkit-details-marker{display:none}
+.cn-ev-details summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .18s}
+.cn-ev-details[open]>summary::before{transform:rotate(90deg)}
+.cn-rating .cn-mil-note{margin:6px 0 2px}
 .cn-evidence{max-width:100%;font-size:.86rem}
 
 /* ---------- "Load more" (phones render 20 at a time) ---------- */
@@ -339,7 +343,7 @@ body.cn-sheet-open{overflow:hidden}
   .cn-hero{padding:clamp(28px,5vw,60px) 0 clamp(24px,4vw,44px)}
   .cn-hero h1{margin:16px 0 12px;gap:14px;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1}
   .cn-hero h1 .cn-hero-icon{width:56px;height:56px;border-radius:18px;font-size:1.8rem}
-  .cn-hero .lede{font-size:1.08rem;line-height:1.6;display:block;overflow:visible}
+  .cn-hero .lede{font-size:1.08rem;line-height:1.6}
   .cn-hero-actions{display:flex}
   .cn-hero-grid{gap:32px}
   .cn-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -376,7 +380,7 @@ body.cn-sheet-open{overflow:hidden}
   .cn-rating.in-card{min-width:0}
   .cn-rd-summary{display:none}
   .cn-rating-more>.cn-rd-body{display:block!important}
-  .cn-ev-details summary{display:list-item;min-height:0;font-size:.78rem}
+  .cn-ev-details summary{display:block;min-height:0;font-size:.78rem}
   .cn-evidence{max-width:420px;font-size:.78rem}
   .cn-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 }

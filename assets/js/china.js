@@ -238,7 +238,14 @@ const universities = [
         const MILITARY_NOTE = 'May not admit regular international students — check first.';
         const expandedRatings = new Set();
         const expandedDetails = new Set();
-        const phoneMQ = window.matchMedia('(max-width: 760px)');
+        // One breakpoint source of truth, matching the CSS exactly: desktop/tablet styles start at
+        // min-width:761px, so "phone" is simply "not (min-width: 761px)" (covers fractional widths like 760.5px).
+        const desktopMQ = window.matchMedia('(min-width: 761px)');
+        const phoneMQ = {
+            get matches() { return !desktopMQ.matches; },
+            addEventListener: (t, f) => desktopMQ.addEventListener ? desktopMQ.addEventListener(t, f) : desktopMQ.addListener(f),
+            addListener: f => desktopMQ.addListener(f)
+        };
         function updateFilterCount() { if (typeof window.cnUpdateFilterCount === 'function') window.cnUpdateFilterCount(); }
 
         function ratingOf(u) { return RATINGS[u.name] || null; }
@@ -312,6 +319,7 @@ const universities = [
             const rdOpen = expandedDetails.has(u.name);
             return `<div class="cn-rating${where === 'card' ? ' in-card' : ''}">
                 <div class="cn-rating-head"><span class="cn-rating-label">Student comfort</span>${overall}</div>
+                ${MILITARY.has(u.name) ? `<p class="cn-mil-note">${MILITARY_NOTE}</p>` : ''}
                 <details class="cn-rating-more" data-uni="${esc(u.name)}"${rdOpen || !phoneMQ.matches ? ' open' : ''}>
                 <summary class="cn-rd-summary">Rating details &amp; evidence</summary>
                 <div class="cn-rd-body">
@@ -321,7 +329,6 @@ const universities = [
                     ${criterionRow('Accommodation', r.accommodation.stars, '', r.accommodation.thirdParty)}
                     ${criterionRow('Facilities', r.facilities.stars)}
                 </div>
-                ${MILITARY.has(u.name) ? `<p class="cn-mil-note">${MILITARY_NOTE}</p>` : ''}
                 <details class="cn-ev-details" data-uni="${esc(u.name)}"${open ? ' open' : ''}>
                     <summary aria-controls="${id}">Evidence &amp; sources</summary>
                     <div id="${id}">${evidenceBlock(r)}</div>
@@ -399,13 +406,20 @@ const universities = [
             tbody.innerHTML = '';
             cards.innerHTML = '';
 
-            if (count) {
-                count.textContent = filtered.length === universities.length
-                    ? `Showing all ${universities.length} universities`
-                    : `Showing ${filtered.length} of ${universities.length} universities`;
-            }
-
             const visible = phone ? filtered.slice(0, shownLimit) : filtered;
+            if (count) {
+                const all = filtered.length === universities.length;
+                if (visible.length < filtered.length) {
+                    // Phones render in pages of 20: say how many are actually on screen.
+                    count.textContent = all
+                        ? `Showing ${visible.length} of ${universities.length} universities`
+                        : `Showing ${visible.length} of ${filtered.length} matches`;
+                } else {
+                    count.textContent = all
+                        ? `Showing all ${universities.length} universities`
+                        : `Showing ${filtered.length} of ${universities.length} universities`;
+                }
+            }
             if (more) {
                 const paged = phone && filtered.length > PAGE;
                 more.hidden = !paged;
